@@ -38,7 +38,10 @@ struct TinnitusProfile: Codable, Equatable, Identifiable {
                         levelDBFS: standardLevelDBFS, date: date, isStandard: true)
     }
 
-    var pitchRange: PitchRange { PitchRange(frequencyHz: frequencyHz) }
+    /// The range the Ljud screen ranks for. Sus is broadband from its lower
+    /// edge (4 kHz) up, with most of its energy above 6 kHz, so it is high
+    /// whatever frequency it was saved with.
+    var pitchRange: PitchRange { kind == .hiss ? .high : PitchRange(frequencyHz: frequencyHz) }
 
     /// The frequency inside the generator's range and the level inside the
     /// matching range; a value that is not a number becomes the standard one.

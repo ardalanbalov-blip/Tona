@@ -1,6 +1,142 @@
 {
   "sourceLanguage" : "sv",
   "strings" : {
+    "%@ kHz" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kHz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kHz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kHz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kHz"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kHz"
+          }
+        }
+      }
+    },
+    "%@ kvar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noch %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ left"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "quedan %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ restant"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nog %@"
+          }
+        }
+      }
+    },
+    "%lld Hz" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Hz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Hz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Hz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Hz"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Hz"
+          }
+        }
+      }
+    },
+    "%lld dB upp eller ned" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dB lauter oder leiser"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dB up or down"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dB más o menos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dB en plus ou en moins"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dB harder of zachter"
+          }
+        }
+      }
+    },
     "%lld min" : {
       "localizations" : {
         "de" : {
@@ -35,6 +171,74 @@
         }
       }
     },
+    "Alternativ %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Option %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Option %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opción %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Option %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optie %@"
+          }
+        }
+      }
+    },
+    "Anpassat efter hur din tinnitus låter." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angepasst daran, wie dein Tinnitus klingt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailored to how your tinnitus sounds."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptado a cómo suenan tus acúfenos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adapté à la façon dont sonnent vos acouphènes."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgestemd op hoe je tinnitus klinkt."
+          }
+        }
+      }
+    },
     "Anslut hörlurar, eller tillåt telefonens högtalare under Mer." : {
       "localizations" : {
         "de" : {
@@ -65,6 +269,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sluit een koptelefoon aan of sta de luidspreker van de telefoon toe onder Meer."
+          }
+        }
+      }
+    },
+    "Används nu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In use"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En uso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisé"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In gebruik"
           }
         }
       }
@@ -134,6 +372,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Automatiskt: Tona följer iPhonens inställning för ljust och mörkt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch: Tona folgt der Hell-Dunkel-Einstellung des iPhone."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic: Tona follows the iPhone’s light and dark setting."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático: Tona sigue el ajuste claro u oscuro del iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique : Tona suit le réglage clair ou sombre de l’iPhone."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch: Tona volgt de licht/donker-instelling van de iPhone."
+          }
+        }
+      }
+    },
+    "Avbryt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuleer"
           }
         }
       }
@@ -208,6 +514,40 @@
         }
       }
     },
+    "Bara i hörlurar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur mit Kopfhörern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Headphones only."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo con auriculares."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uniquement avec des écouteurs."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen met een koptelefoon."
+          }
+        }
+      }
+    },
     "Bibliotek" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -277,6 +617,40 @@
         }
       }
     },
+    "Bra att veta" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gut zu wissen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good to know"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conviene saber"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon à savoir"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goed om te weten"
+          }
+        }
+      }
+    },
     "Brus" : {
       "localizations" : {
         "de" : {
@@ -307,6 +681,142 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ruis"
+          }
+        }
+      }
+    },
+    "Brusband" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rauschband"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noise band"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banda de ruido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bande de bruit"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruisband"
+          }
+        }
+      }
+    },
+    "Brusband runt din ton och ett naturljud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Rauschband um deinen Ton und ein Naturklang"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A noise band around your tone and a nature sound"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una banda de ruido en torno a tu tono y un sonido de la naturaleza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une bande de bruit autour de votre tonalité et un son de la nature"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een ruisband rond je toon en een natuurgeluid"
+          }
+        }
+      }
+    },
+    "Brusbandet ligger runt din ton, under den nivå du matchade. Det tjuter nu gör det lite starkare och Somna lite svagare." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Rauschband liegt um deinen Ton, unter dem Pegel deines Abgleichs. Es pfeift gerade macht es etwas stärker, Einschlafen etwas leiser."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The noise band sits around your tone, below the level you matched. It’s ringing now makes it a little stronger and Fall asleep a little softer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La banda de ruido está en torno a tu tono, por debajo del nivel que ajustaste. Me pitan los oídos la hace un poco más fuerte y Dormir un poco más suave."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La bande de bruit se situe autour de votre tonalité, sous le niveau que vous avez ajusté. Ça siffle maintenant la rend un peu plus forte et S’endormir un peu plus douce."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De ruisband ligt rond je toon, onder het niveau dat je hebt afgestemd. Het piept nu maakt hem iets sterker en Inslapen iets zachter."
+          }
+        }
+      }
+    },
+    "Brusbandet ligger runt standardljudets ton. Matcha din ton under Mer, så hamnar det runt din." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Rauschband liegt um den Ton des Standardklangs. Gleiche deinen Ton unter Mehr ab, dann liegt es um deinen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The noise band sits around the standard sound’s tone. Match your tone under More to centre it on yours."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La banda de ruido está en torno al tono del sonido estándar. Ajusta tu tono en Más para que quede en torno al tuyo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La bande de bruit se situe autour de la tonalité du son standard. Ajustez votre tonalité dans Plus pour la centrer sur la vôtre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De ruisband ligt rond de toon van het standaardgeluid. Stem je toon af onder Meer, dan ligt hij rond de jouwe."
           }
         }
       }
@@ -376,6 +886,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beide"
+          }
+        }
+      }
+    },
+    "Båda öronen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beide Ohren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both ears"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambos oídos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les deux oreilles"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beide oren"
+          }
+        }
+      }
+    },
+    "Börja tyst och höj sakta tills du hör ljudet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginne leise und erhöhe langsam, bis du den Klang hörst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start quiet and raise it slowly until you hear the sound."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza bajo y súbelo despacio hasta que oigas el sonido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencez doucement et montez lentement jusqu’à entendre le son."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin zacht en zet het langzaam harder tot je het geluid hoort."
           }
         }
       }
@@ -519,6 +1097,74 @@
         }
       }
     },
+    "Det gick inte att provlyssna" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hörprobe nicht möglich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t play the preview"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo escuchar la muestra"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’écouter l’extrait"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorbeeld kon niet worden afgespeeld"
+          }
+        }
+      }
+    },
+    "Det här liknar mitt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das klingt wie meiner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This sounds like mine"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se parece al mío"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ça ressemble au mien"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit lijkt op het mijne"
+          }
+        }
+      }
+    },
     "Det tjuter nu" : {
       "localizations" : {
         "de" : {
@@ -549,6 +1195,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Het piept nu"
+          }
+        }
+      }
+    },
+    "Din ton" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Ton"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your tone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu tono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre tonalité"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouw toon"
+          }
+        }
+      }
+    },
+    "Dina matchningar och inställningar sparas på telefonen, aldrig hos oss. Tar du bort appen raderas de." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Abgleiche und Einstellungen werden auf dem Telefon gespeichert, nie bei uns. Löschst du die App, sind sie weg."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your matches and settings are saved on your phone, never with us. If you delete the app, they are erased."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus ajustes del tono y tus preferencias se guardan en el teléfono, nunca con nosotros. Si eliminas la app, se borran."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos ajustements et réglages sont conservés sur votre téléphone, jamais chez nous. Si vous supprimez l’app, ils sont effacés."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je afstemmingen en instellingen worden op je telefoon bewaard, nooit bij ons. Verwijder je de app, dan worden ze gewist."
           }
         }
       }
@@ -622,6 +1336,74 @@
         }
       }
     },
+    "Ditt ljud följer din senaste matchning." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Klang folgt deinem neuesten Abgleich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sound follows your latest match."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu sonido sigue tu ajuste más reciente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre son suit votre dernier ajustement."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouw geluid volgt je laatste afstemming."
+          }
+        }
+      }
+    },
+    "Ditt ljud spelas" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Klang läuft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sound is playing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu sonido está sonando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre son est en lecture"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouw geluid speelt"
+          }
+        }
+      }
+    },
     "Dovt brum" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -657,6 +1439,40 @@
         }
       }
     },
+    "Du kan matcha din ton under Mer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst deinen Ton unter Mehr abgleichen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can match your tone under More."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes ajustar tu tono en Más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez ajuster votre tonalité dans Plus."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt je toon afstemmen onder Meer."
+          }
+        }
+      }
+    },
     "Dusch" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -688,6 +1504,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Douche"
+          }
+        }
+      }
+    },
+    "Då hör du ljudet tydligt och i rätt öra. Telefonens högtalare går också." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So hörst du den Klang deutlich und im richtigen Ohr. Der Lautsprecher des Telefons geht auch."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You hear the sound clearly and in the right ear. The phone’s speaker works too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Así oyes el sonido con claridad y en el oído correcto. El altavoz del teléfono también sirve."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous entendez ainsi le son clairement et dans la bonne oreille. Le haut-parleur du téléphone fonctionne aussi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dan hoor je het geluid duidelijk en in het juiste oor. De luidspreker van de telefoon kan ook."
+          }
+        }
+      }
+    },
+    "Ett brett standardljud. Du kan matcha din ton senare under Mer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein breiter Standardklang. Du kannst deinen Ton später unter Mehr abgleichen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A broad standard sound. You can match your tone later under More."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un sonido estándar amplio. Puedes ajustar tu tono más tarde en Más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un son standard large. Vous pourrez ajuster votre tonalité plus tard dans Plus."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een breed standaardgeluid. Je kunt je toon later afstemmen onder Meer."
           }
         }
       }
@@ -899,6 +1783,244 @@
         }
       }
     },
+    "Fortsätt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doorgaan"
+          }
+        }
+      }
+    },
+    "Följ rummet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dem Raum folgen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow the room"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir el ambiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre la pièce"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg de ruimte"
+          }
+        }
+      }
+    },
+    "Följ rummet behöver mikrofonen för att mäta ljudnivån i rummet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dem Raum folgen braucht das Mikrofon, um den Geräuschpegel im Raum zu messen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow the room needs the microphone to measure the sound level in the room."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir el ambiente necesita el micrófono para medir el nivel de ruido de la sala."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre la pièce a besoin du micro pour mesurer le niveau sonore de la pièce."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg de ruimte heeft de microfoon nodig om het geluidsniveau in de ruimte te meten."
+          }
+        }
+      }
+    },
+    "Följ rummet i" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dem Raum folgen in diesen Modi"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow the room in these modes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir el ambiente en estos modos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre la pièce dans ces modes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg de ruimte in deze modi"
+          }
+        }
+      }
+    },
+    "Följ rummet är av när ljudet spelas i telefonens högtalare." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dem Raum folgen ist aus, wenn der Klang über den Lautsprecher des Telefons spielt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow the room is off when the sound plays through the phone’s speaker."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir el ambiente se desactiva cuando el sonido sale por el altavoz del teléfono."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre la pièce est désactivé quand le son passe par le haut-parleur du téléphone."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg de ruimte staat uit als het geluid via de luidspreker van de telefoon speelt."
+          }
+        }
+      }
+    },
+    "Följer rummet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgt dem Raum"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Following the room"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue el ambiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suit la pièce"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgt de ruimte"
+          }
+        }
+      }
+    },
+    "Förläng med %lld minuter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %lld Minuten verlängern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extend by %lld minutes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alargar %lld minutos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prolonger de %lld minutes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met %lld minuten verlengen"
+          }
+        }
+      }
+    },
     "Glasharpa" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1039,6 +2161,40 @@
         }
       }
     },
+    "Har telefonen flera språk kan du också byta under Inställningar › Tona › Språk. Då startar Tona om med det nya språket." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hat dein Telefon mehrere Sprachen, kannst du sie auch unter Einstellungen › Tona › Sprache ändern. Tona startet dann in der neuen Sprache neu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If your phone has several languages, you can also change it under Settings › Tona › Language. Tona then restarts in the new language."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si tu teléfono tiene varios idiomas, también puedes cambiarlo en Ajustes › Tona › Idioma. Tona se reinicia entonces con el nuevo idioma."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si votre téléphone a plusieurs langues, vous pouvez aussi la changer dans Réglages › Tona › Langue. Tona redémarre alors dans la nouvelle langue."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heeft je telefoon meerdere talen, dan kun je die ook wijzigen via Instellingen › Tona › Taal. Tona start dan opnieuw in de nieuwe taal."
+          }
+        }
+      }
+    },
     "Harpa" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1143,6 +2299,40 @@
         }
       }
     },
+    "Hem" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accueil"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
     "Hemma" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1178,6 +2368,74 @@
         }
       }
     },
+    "Hitta din ton" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finde deinen Ton"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find your tone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuentra tu tono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvez votre tonalité"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vind je toon"
+          }
+        }
+      }
+    },
+    "Hoppa över" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überspringen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overslaan"
+          }
+        }
+      }
+    },
     "Hotellobby" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1209,6 +2467,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hotellobby"
+          }
+        }
+      }
+    },
+    "Hur mycket ljudet får ändras" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie stark sich der Klang ändern darf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much the sound may change"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto puede cambiar el sonido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De combien le son peut varier"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoeveel het geluid mag veranderen"
           }
         }
       }
@@ -1383,6 +2675,74 @@
         }
       }
     },
+    "Håll ljudet på en bekväm nivå." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte den Klang auf einem angenehmen Pegel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the sound at a comfortable level."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén el sonido a un nivel cómodo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardez le son à un niveau confortable."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd het geluid op een prettig niveau."
+          }
+        }
+      }
+    },
+    "Håll ljudet på en bekväm nivå. Det ska aldrig kännas obehagligt eller göra ont." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte den Klang auf einem angenehmen Pegel. Er sollte sich nie unangenehm anfühlen oder wehtun."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the sound at a comfortable level. It should never feel unpleasant or hurt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén el sonido a un nivel cómodo. Nunca debe resultar molesto ni doler."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardez le son à un niveau confortable. Il ne doit jamais être désagréable ni faire mal."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd het geluid op een prettig niveau. Het mag nooit onprettig voelen of pijn doen."
+          }
+        }
+      }
+    },
     "Hårfön" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1448,6 +2808,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechts"
+          }
+        }
+      }
+    },
+    "Höger öra" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtes Ohr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right ear"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oído derecho"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oreille droite"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechteroor"
+          }
+        }
+      }
+    },
+    "Högre ton" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höher"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Higher pitch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más agudo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus aigu"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoger"
           }
         }
       }
@@ -1554,6 +2982,74 @@
         }
       }
     },
+    "Hörlurar anslutna" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopfhörer verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Headphones connected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auriculares conectados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écouteurs connectés"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koptelefoon verbonden"
+          }
+        }
+      }
+    },
+    "Hörlurar ger bäst matchning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Kopfhörern gelingt der Abgleich am besten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Headphones give the best match"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con auriculares el ajuste sale mejor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les écouteurs donnent le meilleur ajustement"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met een koptelefoon stem je het best af"
+          }
+        }
+      }
+    },
     "Hörlurarna kom inte tillbaka. Starta ljudet igen när de är anslutna." : {
       "localizations" : {
         "de" : {
@@ -1618,6 +3114,278 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Je koptelefoon is losgekoppeld. Het geluid gaat verder als hij binnen twee minuten terugkomt."
+          }
+        }
+      }
+    },
+    "I Fokus och Det tjuter nu spelas bara jämna ljud, och i Somna bara långa inspelningar. Annars spelar läget sitt standardljud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fokus und Es pfeift gerade spielen nur gleichmäßige Klänge, Einschlafen nur lange Aufnahmen. Sonst spielt der Modus seinen Standardklang."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focus and It’s ringing now play only steady sounds, and Fall asleep only long recordings. Otherwise the mode plays its standard sound."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentración y Me pitan los oídos solo usan sonidos uniformes, y Dormir solo grabaciones largas. Si no, el modo usa su sonido estándar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentration et Ça siffle maintenant ne jouent que des sons réguliers, et S’endormir que de longs enregistrements. Sinon, le mode joue le son prévu par défaut."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focus en Het piept nu spelen alleen gelijkmatige geluiden, en Inslapen alleen lange opnames. Anders speelt de modus zijn standaardgeluid."
+          }
+        }
+      }
+    },
+    "Inga hörlurar anslutna" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Kopfhörer verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No headphones connected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay auriculares conectados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun écouteur connecté"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen koptelefoon verbonden"
+          }
+        }
+      }
+    },
+    "Ingen sparad matchning än. Tills du matchar spelar Tona ett brett standardljud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein gespeicherter Abgleich. Bis du abgleichst, spielt Tona einen breiten Standardklang."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No saved match yet. Until you match, Tona plays a broad standard sound."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay ningún ajuste guardado. Hasta que ajustes tu tono, Tona usa un sonido estándar amplio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun ajustement enregistré pour l’instant. D’ici là, Tona joue un son standard large."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen opgeslagen afstemming. Tot je afstemt, speelt Tona een breed standaardgeluid."
+          }
+        }
+      }
+    },
+    "Ingenting lämnar telefonen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts verlässt dein Telefon"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing leaves your phone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada sale de tu teléfono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien ne quitte votre téléphone"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets verlaat je telefoon"
+          }
+        }
+      }
+    },
+    "Inställningar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen"
+          }
+        }
+      }
+    },
+    "Inte starkare än så." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht lauter als das."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No louder than that."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No más fuerte que eso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas plus fort que ça."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet harder dan dat."
+          }
+        }
+      }
+    },
+    "Integritet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        }
+      }
+    },
+    "Jämnt ljud utan plötsliga inslag" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gleichmäßiger Klang ohne plötzliche Geräusche"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steady sound without sudden noises"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonido uniforme sin sobresaltos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un son régulier sans bruits soudains"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelijkmatig geluid zonder plotselinge uitschieters"
           }
         }
       }
@@ -1932,6 +3700,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zware regen"
+          }
+        }
+      }
+    },
+    "Kraschrapporter kommer bara via Apple, och bara om du har valt att dela dem med apputvecklare." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absturzberichte kommen nur über Apple, und nur, wenn du gewählt hast, sie mit App-Entwicklern zu teilen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crash reports only come through Apple, and only if you have chosen to share them with app developers."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los informes de fallos solo llegan a través de Apple, y solo si has elegido compartirlos con los desarrolladores de apps."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les rapports de plantage passent uniquement par Apple, et seulement si vous avez choisi de les partager avec les développeurs d’apps."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crashrapporten komen alleen via Apple, en alleen als je hebt gekozen ze met appontwikkelaars te delen."
           }
         }
       }
@@ -2280,6 +4082,40 @@
         }
       }
     },
+    "Lite starkare, i tio minuter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwas stärker, zehn Minuten lang"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A little stronger, for ten minutes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un poco más fuerte, durante diez minutos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un peu plus fort, pendant dix minutes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iets sterker, tien minuten lang"
+          }
+        }
+      }
+    },
     "Litet vattenfall" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2315,36 +4151,104 @@
         }
       }
     },
-    "Ljud för tinnitus" : {
+    "Ljud" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klang bei Tinnitus"
+            "value" : "Klänge"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sound for tinnitus"
+            "value" : "Sounds"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sonido para los acúfenos"
+            "value" : "Sonidos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du son pour les acouphènes"
+            "value" : "Sons"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geluid bij tinnitus"
+            "value" : "Geluiden"
+          }
+        }
+      }
+    },
+    "Ljud som gör tinnitus lättare att leva med, anpassat efter hur din tinnitus låter." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klang, der das Leben mit Tinnitus leichter macht, angepasst daran, wie dein Tinnitus klingt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound that makes tinnitus easier to live with, tailored to how your tinnitus sounds."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonido que hace más llevaderos los acúfenos, adaptado a cómo suenan los tuyos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du son pour vivre plus facilement avec les acouphènes, adapté à la façon dont sonnent les vôtres."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluid dat het leven met tinnitus makkelijker maakt, afgestemd op hoe jouw tinnitus klinkt."
+          }
+        }
+      }
+    },
+    "Ljud som gör tinnitus lättare att leva med." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klang, der das Leben mit Tinnitus leichter macht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound that makes tinnitus easier to live with."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonido que hace más llevaderos los acúfenos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du son pour vivre plus facilement avec les acouphènes."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluid dat het leven met tinnitus makkelijker maakt."
           }
         }
       }
@@ -2384,6 +4288,108 @@
         }
       }
     },
+    "Ljuden" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Klänge"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sounds"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los sonidos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les sons"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De geluiden"
+          }
+        }
+      }
+    },
+    "Ljuden som passar ditt tonläge bäst står först." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Klänge, die am besten zu deiner Tonlage passen, stehen oben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sounds that suit your pitch best come first."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los sonidos que mejor encajan con tu tono aparecen primero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les sons les mieux adaptés à votre tonalité apparaissent en premier."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De geluiden die het best bij je toonhoogte passen, staan bovenaan."
+          }
+        }
+      }
+    },
+    "Ljudet höjs långsamt när det blir tyst omkring dig och sänks när det blir bullrigt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Klang wird langsam lauter, wenn es um dich herum still wird, und leiser, wenn es laut wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sound rises slowly when it gets quiet around you and lowers when it gets noisy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sonido sube despacio cuando hay silencio a tu alrededor y baja cuando hay ruido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le son monte doucement quand le calme se fait autour de vous et baisse quand il y a du bruit."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het geluid wordt langzaam harder als het stil wordt om je heen en zachter als het rumoerig wordt."
+          }
+        }
+      }
+    },
     "Ljudet ingår i Tona Plus." : {
       "localizations" : {
         "de" : {
@@ -2418,6 +4424,40 @@
         }
       }
     },
+    "Ljudet just nu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Klang gerade"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sound right now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sonido ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le son en ce moment"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het geluid nu"
+          }
+        }
+      }
+    },
     "Ljudet kunde inte läsas. Välj ett annat ljud och försök igen." : {
       "localizations" : {
         "de" : {
@@ -2448,6 +4488,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Het geluid kon niet worden geladen. Kies een ander geluid en probeer het opnieuw."
+          }
+        }
+      }
+    },
+    "Ljudet kunde inte spelas" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Klang konnte nicht abgespielt werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sound couldn’t play"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo reproducir el sonido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le son n’a pas pu être lu"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het geluid kon niet worden afgespeeld"
           }
         }
       }
@@ -2795,6 +4869,40 @@
         }
       }
     },
+    "Lägen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modi"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modi"
+          }
+        }
+      }
+    },
     "Lägereld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2826,6 +4934,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kampvuur"
+          }
+        }
+      }
+    },
+    "Lägets standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard des Modus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode default"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Predeterminado del modo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par défaut du mode"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standaard van de modus"
+          }
+        }
+      }
+    },
+    "Lägger till en ny matchning. De tidigare sparas." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt einen neuen Abgleich hinzu. Die früheren bleiben gespeichert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds a new match. The earlier ones are kept."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade un ajuste nuevo. Los anteriores se conservan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute un nouvel ajustement. Les précédents sont conservés."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voegt een nieuwe afstemming toe. De eerdere blijven bewaard."
+          }
+        }
+      }
+    },
+    "Lägre ton" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiefer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower pitch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más grave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus grave"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lager"
           }
         }
       }
@@ -2933,6 +5143,108 @@
         }
       }
     },
+    "Matcha om" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu abgleichen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a ajustar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refaire l’ajustement"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw afstemmen"
+          }
+        }
+      }
+    },
+    "Matcha om lägger till en ny matchning och behåller de tidigare. Ditt ljud följer den senaste." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu abgleichen fügt einen neuen Abgleich hinzu und behält die früheren. Dein Klang folgt dem neuesten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match again adds a new match and keeps the earlier ones. Your sound follows the latest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a ajustar añade un ajuste nuevo y conserva los anteriores. Tu sonido sigue el más reciente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refaire l’ajustement en ajoute un nouveau et garde les précédents. Votre son suit le plus récent."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw afstemmen voegt een nieuwe afstemming toe en bewaart de eerdere. Jouw geluid volgt de laatste."
+          }
+        }
+      }
+    },
+    "Matchning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgleich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matching"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste del tono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustement"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afstemming"
+          }
+        }
+      }
+    },
     "Medelhögt tonläge" : {
       "localizations" : {
         "de" : {
@@ -2963,6 +5275,176 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Middelste toonhoogte"
+          }
+        }
+      }
+    },
+    "Mer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer"
+          }
+        }
+      }
+    },
+    "Mikrofon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofon"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microphone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Micrófono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Micro"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microfoon"
+          }
+        }
+      }
+    },
+    "Mikrofonen mäter bara hur högt det är i rummet, så att Följ rummet kan anpassa ljudet. Inget ljud spelas in, sparas eller skickas." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Mikrofon misst nur, wie laut es im Raum ist, damit Dem Raum folgen den Klang anpassen kann. Es wird kein Ton aufgenommen, gespeichert oder gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The microphone only measures how loud the room is, so Follow the room can adjust the sound. No audio is recorded, saved or sent."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El micrófono solo mide cuánto ruido hay en la sala, para que Seguir el ambiente pueda ajustar el sonido. No se graba, guarda ni envía ningún audio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le micro mesure seulement le niveau de bruit de la pièce, pour que Suivre la pièce puisse adapter le son. Aucun son n’est enregistré, conservé ni envoyé."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De microfoon meet alleen hoe luid het in de ruimte is, zodat Volg de ruimte het geluid kan aanpassen. Er wordt geen geluid opgenomen, bewaard of verstuurd."
+          }
+        }
+      }
+    },
+    "Mikrofonen mäter bara ljudnivån i rummet, så att ditt ljud kan följa den – inget spelas in, sparas eller skickas." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Mikrofon misst nur den Geräuschpegel im Raum, damit dein Klang ihm folgen kann – nichts wird aufgenommen, gespeichert oder gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The microphone only measures the sound level in the room so your sound can follow it – nothing is recorded, saved or sent."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El micrófono solo mide el nivel de ruido de la sala para que tu sonido pueda seguirlo; no se graba, guarda ni envía nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le micro mesure seulement le niveau sonore de la pièce pour que votre son puisse le suivre – rien n’est enregistré, conservé ni envoyé."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De microfoon meet alleen het geluidsniveau in de ruimte, zodat je geluid het kan volgen – er wordt niets opgenomen, bewaard of verstuurd."
+          }
+        }
+      }
+    },
+    "Mikrofonen mäter bara ljudnivån i rummet. Inget spelas in, sparas eller skickas. Medan den mäter visar iPhone en orange prick." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Mikrofon misst nur den Geräuschpegel im Raum. Nichts wird aufgenommen, gespeichert oder gesendet. Während es misst, zeigt das iPhone einen orangefarbenen Punkt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The microphone only measures the sound level in the room. Nothing is recorded, saved or sent. While it measures, the iPhone shows an orange dot."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El micrófono solo mide el nivel de ruido de la sala. No se graba, guarda ni envía nada. Mientras mide, el iPhone muestra un punto naranja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le micro mesure seulement le niveau sonore de la pièce. Rien n’est enregistré, conservé ni envoyé. Pendant la mesure, l’iPhone affiche un point orange."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De microfoon meet alleen het geluidsniveau in de ruimte. Er wordt niets opgenomen, bewaard of verstuurd. Terwijl hij meet, toont de iPhone een oranje stip."
           }
         }
       }
@@ -3107,6 +5589,40 @@
         }
       }
     },
+    "Mörkare och svagare, tills du stoppar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dunkler und leiser, bis du stoppst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darker and softer, until you stop it"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más oscuro y suave, hasta que lo detengas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus sombre et plus doux, jusqu’à ce que vous l’arrêtiez"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donkerder en zachter, tot je stopt"
+          }
+        }
+      }
+    },
     "Mörkt" : {
       "localizations" : {
         "de" : {
@@ -3210,6 +5726,40 @@
         }
       }
     },
+    "Naturlig rymd använder hörlurarnas rörelsesensorer för att hålla ljudbilden stilla när du vrider på huvudet. Inget sparas eller skickas." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natürlicher Raum nutzt die Bewegungssensoren der Kopfhörer, um das Klangbild ruhig zu halten, wenn du den Kopf drehst. Nichts wird gespeichert oder gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural space uses your headphones’ motion sensors to keep the sound stage still when you turn your head. Nothing is saved or sent."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio natural usa los sensores de movimiento de los auriculares para mantener fija la imagen sonora cuando giras la cabeza. No se guarda ni envía nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace naturel utilise les capteurs de mouvement de vos écouteurs pour garder l’image sonore immobile quand vous tournez la tête. Rien n’est conservé ni envoyé."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natuurlijke ruimte gebruikt de bewegingssensoren van je koptelefoon om het geluidsbeeld stil te houden als je je hoofd draait. Er wordt niets bewaard of verstuurd."
+          }
+        }
+      }
+    },
     "Naturlig rymd fungerar inte med de här hörlurarna. Stäng av Naturlig rymd." : {
       "localizations" : {
         "de" : {
@@ -3240,6 +5790,142 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Natuurlijke ruimte werkt niet met deze koptelefoon. Zet Natuurlijke ruimte uit."
+          }
+        }
+      }
+    },
+    "Naturljud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naturklang"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nature sound"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonido de la naturaleza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son de la nature"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natuurgeluid"
+          }
+        }
+      }
+    },
+    "Naturljuden kommer från Freesound, där de är märkta CC0 1.0, och från Mixkit, enligt Mixkit Sound Effects Free License." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Naturklänge stammen von Freesound, wo sie als CC0 1.0 gekennzeichnet sind, und von Mixkit gemäß der Mixkit Sound Effects Free License."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The nature sounds come from Freesound, where they are marked CC0 1.0, and from Mixkit, under the Mixkit Sound Effects Free License."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los sonidos de la naturaleza proceden de Freesound, donde están marcados como CC0 1.0, y de Mixkit, bajo la Mixkit Sound Effects Free License."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les sons de la nature viennent de Freesound, où ils sont marqués CC0 1.0, et de Mixkit, selon la Mixkit Sound Effects Free License."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De natuurgeluiden komen van Freesound, waar ze als CC0 1.0 zijn gemarkeerd, en van Mixkit, onder de Mixkit Sound Effects Free License."
+          }
+        }
+      }
+    },
+    "Naturljudets nivå" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegel des Naturklangs"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nature sound level"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nivel del sonido de la naturaleza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau du son de la nature"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau van het natuurgeluid"
+          }
+        }
+      }
+    },
+    "Nivå" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nivel"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau"
           }
         }
       }
@@ -3346,6 +6032,278 @@
         }
       }
     },
+    "Ny, ensidig eller pulserande tinnitus och plötslig hörselnedsättning ska undersökas av vården." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer, einseitiger oder pulsierender Tinnitus und plötzlicher Hörverlust sollten ärztlich untersucht werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New, one-sided or pulsing tinnitus and sudden hearing loss should be checked by a healthcare professional."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los acúfenos nuevos, de un solo lado o pulsátiles y la pérdida auditiva repentina deben revisarse con un profesional sanitario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des acouphènes nouveaux, d’un seul côté ou pulsatiles et une perte auditive soudaine doivent être examinés par un médecin."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe, eenzijdige of kloppende tinnitus en plotseling gehoorverlies moeten door een arts worden onderzocht."
+          }
+        }
+      }
+    },
+    "Ny, ensidig eller pulserande tinnitus och plötslig hörselnedsättning ska undersökas av vården. Hör du plötsligt sämre, sök vård så snart du kan." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer, einseitiger oder pulsierender Tinnitus und plötzlicher Hörverlust sollten ärztlich untersucht werden. Hörst du plötzlich schlechter, such so schnell wie möglich ärztliche Hilfe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New, one-sided or pulsing tinnitus and sudden hearing loss should be checked by a healthcare professional. If your hearing suddenly gets worse, seek care as soon as you can."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los acúfenos nuevos, de un solo lado o pulsátiles y la pérdida auditiva repentina deben revisarse con un profesional sanitario. Si de repente oyes peor, busca atención médica lo antes posible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des acouphènes nouveaux, d’un seul côté ou pulsatiles et une perte auditive soudaine doivent être examinés par un médecin. Si vous entendez soudain moins bien, consultez dès que possible."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe, eenzijdige of kloppende tinnitus en plotseling gehoorverlies moeten door een arts worden onderzocht. Hoor je plotseling slechter, zoek dan zo snel mogelijk zorg."
+          }
+        }
+      }
+    },
+    "Nästa" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende"
+          }
+        }
+      }
+    },
+    "Nästan klart" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almost done"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casi listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presque terminé"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bijna klaar"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Och bara när ditt ljud spelas i båda öronen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Und nur, wenn dein Klang auf beiden Ohren spielt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "And only when your sound plays in both ears."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Y solo cuando tu sonido suena en ambos oídos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et seulement quand votre son est joué dans les deux oreilles."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En alleen als je geluid in beide oren speelt."
+          }
+        }
+      }
+    },
+    "Om appen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über die App"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About the app"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de la app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de l’app"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over de app"
+          }
+        }
+      }
+    },
+    "Ordningen följer standardljudets ton. Matcha din ton under Mer, så ordnas ljuden efter din." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Reihenfolge richtet sich nach dem Ton des Standardklangs. Gleiche deinen Ton unter Mehr ab, dann werden die Klänge nach deinem geordnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The order follows the standard sound’s tone. Match your tone under More to order the sounds by yours."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El orden sigue el tono del sonido estándar. Ajusta tu tono en Más para ordenar los sonidos según el tuyo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ordre suit la tonalité du son standard. Ajustez votre tonalité dans Plus pour classer les sons selon la vôtre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De volgorde volgt de toon van het standaardgeluid. Stem je toon af onder Meer, dan worden de geluiden op de jouwe gerangschikt."
+          }
+        }
+      }
+    },
     "Orgelackord" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3411,6 +6369,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Origineel"
+          }
+        }
+      }
+    },
+    "Passar ditt tonläge" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passt zu deiner Tonlage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suits your pitch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encaja con tu tono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adapté à votre tonalité"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Past bij je toonhoogte"
+          }
+        }
+      }
+    },
+    "Pausa Ditt ljud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Klang pausieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause Your sound"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar Tu sonido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre Votre son en pause"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouw geluid pauzeren"
+          }
+        }
+      }
+    },
+    "Pausad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gepauzeerd"
           }
         }
       }
@@ -3481,6 +6541,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ritselende bladeren"
+          }
+        }
+      }
+    },
+    "Prova Sus" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zischen probieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Hiss"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probar Siseo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayer Souffle"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suizen proberen"
+          }
+        }
+      }
+    },
+    "Provlyssnar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hörprobe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previewing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuchando una muestra"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoute d’essai"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorbeeld"
+          }
+        }
+      }
+    },
+    "Provlyssnas" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird probegehört"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previewing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En escucha de prueba"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En écoute d’essai"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt beluisterd"
           }
         }
       }
@@ -3797,6 +6959,40 @@
         }
       }
     },
+    "Rumslig ljudbild" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Räumliches Klangbild"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spatial sound stage"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagen sonora espacial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image sonore spatiale"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruimtelijk geluidsbeeld"
+          }
+        }
+      }
+    },
     "Rytm och slagverk" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3863,6 +7059,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buisklok"
+          }
+        }
+      }
+    },
+    "Samma som telefonen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie auf dem Telefon"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same as the phone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igual que el teléfono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identique au téléphone"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hetzelfde als de telefoon"
           }
         }
       }
@@ -4040,6 +7270,74 @@
         }
       }
     },
+    "Spela Ditt ljud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Klang abspielen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Your sound"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir Tu sonido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire Votre son"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouw geluid afspelen"
+          }
+        }
+      }
+    },
+    "Spelar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En lecture"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speelt"
+          }
+        }
+      }
+    },
     "Speldosa" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4075,6 +7373,74 @@
         }
       }
     },
+    "Språk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langue"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taal"
+          }
+        }
+      }
+    },
+    "Språket byts när du startar om Tona. Stäng appen helt och öppna den igen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sprache wechselt, wenn du Tona neu startest. Schließe die App ganz und öffne sie wieder."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The language changes when you restart Tona. Close the app completely and open it again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El idioma cambia cuando reinicias Tona. Cierra la app por completo y vuelve a abrirla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La langue change quand vous redémarrez Tona. Fermez complètement l’app et rouvrez-la."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De taal verandert als je Tona opnieuw start. Sluit de app helemaal af en open hem opnieuw."
+          }
+        }
+      }
+    },
     "Stadspark" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4106,6 +7472,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stadspark"
+          }
+        }
+      }
+    },
+    "Standardljud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardklang"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard sound"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonido estándar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son standard"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standaardgeluid"
+          }
+        }
+      }
+    },
+    "Starta ljudet igen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klang wieder starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start the sound again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a iniciar el sonido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relancer le son"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluid opnieuw starten"
+          }
+        }
+      }
+    },
+    "Startar läget." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet den Modus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts the mode."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia el modo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lance le mode."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start de modus."
           }
         }
       }
@@ -4250,6 +7718,40 @@
         }
       }
     },
+    "Stoppa" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detener"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
     "Stoppa ljudet innan ljudbilden ändras." : {
       "localizations" : {
         "de" : {
@@ -4284,6 +7786,142 @@
         }
       }
     },
+    "Stoppar läget." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppt den Modus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops the mode."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detiene el modo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrête le mode."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopt de modus."
+          }
+        }
+      }
+    },
+    "Styrka" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärke"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strength"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensité"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sterkte"
+          }
+        }
+      }
+    },
+    "Ställ nivån så att ljudet precis täcker det du hör." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stell den Pegel so ein, dass der Klang das, was du hörst, gerade überdeckt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the level so the sound just covers what you hear."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajusta el nivel para que el sonido cubra justo lo que oyes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglez le niveau pour que le son couvre tout juste ce que vous entendez."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel het niveau zo in dat het geluid net bedekt wat je hoort."
+          }
+        }
+      }
+    },
+    "Stäng" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit"
+          }
+        }
+      }
+    },
     "Sus" : {
       "localizations" : {
         "de" : {
@@ -4314,6 +7952,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suizen"
+          }
+        }
+      }
+    },
+    "Sus är ett brett brus i höga toner, från 4 kHz och uppåt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zischen ist ein breites Rauschen in hohen Tönen, ab 4 kHz aufwärts."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiss is a broad, high-pitched noise, from 4 kHz upwards."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El siseo es un ruido amplio y agudo, desde 4 kHz hacia arriba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le souffle est un bruit large et aigu, à partir de 4 kHz."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suizen is brede ruis in hoge tonen, vanaf 4 kHz en hoger."
           }
         }
       }
@@ -4493,6 +8165,40 @@
         }
       }
     },
+    "Telefonens volym gäller också. Håll ljudet på en bekväm nivå." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Lautstärke des Telefons gilt auch. Halte den Klang auf einem angenehmen Pegel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The phone’s volume applies too. Keep the sound at a comfortable level."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El volumen del teléfono también cuenta. Mantén el sonido a un nivel cómodo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le volume du téléphone compte aussi. Gardez le son à un niveau confortable."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het volume van de telefoon telt ook mee. Houd het geluid op een prettig niveau."
+          }
+        }
+      }
+    },
     "Tibetanska cymbaler" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4524,6 +8230,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tibetaanse cimbalen"
+          }
+        }
+      }
+    },
+    "Tidigare matchningar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere Abgleiche"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earlier matches"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes anteriores del tono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustements précédents"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eerdere afstemmingen"
+          }
+        }
+      }
+    },
+    "Tillbaka" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terug"
+          }
+        }
+      }
+    },
+    "Tills du matchar din ton spelar Tona ett brett standardljud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis du deinen Ton abgleichst, spielt Tona einen breiten Standardklang."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until you match your tone, Tona plays a broad standard sound."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasta que ajustes tu tono, Tona usa un sonido estándar amplio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tant que vous n’avez pas ajusté votre tonalité, Tona joue un son standard large."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tot je je toon afstemt, speelt Tona een breed standaardgeluid."
           }
         }
       }
@@ -4596,6 +8404,108 @@
         }
       }
     },
+    "Tona ersätter inte vård." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona ersetzt keine medizinische Versorgung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona does not replace healthcare."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona no sustituye la atención sanitaria."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona ne remplace pas un suivi médical."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona vervangt geen zorg."
+          }
+        }
+      }
+    },
+    "Tona ersätter inte vård. Har du frågor om din tinnitus eller din hörsel, kontakta vården." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona ersetzt keine medizinische Versorgung. Hast du Fragen zu deinem Tinnitus oder deinem Gehör, wende dich an eine Ärztin oder einen Arzt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona does not replace healthcare. If you have questions about your tinnitus or your hearing, contact a healthcare professional."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona no sustituye la atención sanitaria. Si tienes dudas sobre tus acúfenos o tu audición, consulta con un profesional sanitario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona ne remplace pas un suivi médical. Si vous avez des questions sur vos acouphènes ou votre audition, consultez un professionnel de santé."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona vervangt geen zorg. Heb je vragen over je tinnitus of je gehoor, neem dan contact op met een zorgverlener."
+          }
+        }
+      }
+    },
+    "Tona får inte använda mikrofonen, så ljudet följer inte rummet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona darf das Mikrofon nicht verwenden, daher folgt der Klang nicht dem Raum."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona may not use the microphone, so the sound does not follow the room."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona no puede usar el micrófono, así que el sonido no sigue el ambiente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona n’a pas accès au micro, donc le son ne suit pas la pièce."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona mag de microfoon niet gebruiken, dus het geluid volgt de ruimte niet."
+          }
+        }
+      }
+    },
     "Tona får inte använda mikrofonen. Du kan tillåta den under Inställningar › Tona." : {
       "localizations" : {
         "de" : {
@@ -4626,6 +8536,142 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tona mag de microfoon niet gebruiken. Je kunt dit toestaan via Instellingen › Tona."
+          }
+        }
+      }
+    },
+    "Tona görs av Enovira AB." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona wird von Enovira AB entwickelt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona is made by Enovira AB."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona está hecha por Enovira AB."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona est conçue par Enovira AB."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona wordt gemaakt door Enovira AB."
+          }
+        }
+      }
+    },
+    "Tona har inget konto och ingen server. Inga uppgifter om dig samlas in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona hat kein Konto und keinen Server. Es werden keine Daten über dich erfasst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona has no account and no server. No data about you is collected."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona no tiene cuenta ni servidor. No se recopila ningún dato sobre ti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona n’a ni compte ni serveur. Aucune donnée vous concernant n’est collectée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona heeft geen account en geen server. Er worden geen gegevens over jou verzameld."
+          }
+        }
+      }
+    },
+    "Tona spelar ett ljud som är anpassat efter hur din tinnitus låter: ett naturljud och ett brusband runt din egen ton. Det finns lägen för när det tjuter, för att somna och för att fokusera." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona spielt einen Klang, der daran angepasst ist, wie dein Tinnitus klingt: einen Naturklang und ein Rauschband um deinen eigenen Ton. Es gibt Modi für Momente, in denen es pfeift, zum Einschlafen und zum Konzentrieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona plays a sound tailored to how your tinnitus sounds: a nature sound and a noise band around your own tone. There are modes for when it’s ringing, for falling asleep and for focusing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona reproduce un sonido adaptado a cómo suenan tus acúfenos: un sonido de la naturaleza y una banda de ruido en torno a tu propio tono. Hay modos para cuando te pitan los oídos, para dormir y para concentrarte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona joue un son adapté à la façon dont sonnent vos acouphènes : un son de la nature et une bande de bruit autour de votre propre tonalité. Il existe des modes pour quand ça siffle, pour vous endormir et pour vous concentrer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona speelt een geluid dat is afgestemd op hoe jouw tinnitus klinkt: een natuurgeluid en een ruisband rond je eigen toon. Er zijn modi voor als het piept, om in te slapen en om te focussen."
+          }
+        }
+      }
+    },
+    "Tonhöjd" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonhöhe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pitch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altura del tono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hauteur du son"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toonhoogte"
           }
         }
       }
@@ -4735,6 +8781,40 @@
         }
       }
     },
+    "Tryck på var och en och lyssna. Välj den som liknar det du hör mest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe jede an und hör zu. Wähle die, die dem, was du hörst, am meisten ähnelt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap each one and listen. Choose the one most like what you hear."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca cada una y escucha. Elige la que más se parezca a lo que oyes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez chacune et écoutez. Choisissez celle qui ressemble le plus à ce que vous entendez."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op elke optie en luister. Kies de optie die het meest lijkt op wat je hoort."
+          }
+        }
+      }
+    },
     "Tvättmaskin" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4770,6 +8850,40 @@
         }
       }
     },
+    "Typ" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soort"
+          }
+        }
+      }
+    },
     "Tågstation" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4801,6 +8915,142 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Treinstation"
+          }
+        }
+      }
+    },
+    "Utan mikrofon fungerar allt utom Följ rummet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Mikrofon funktioniert alles außer Dem Raum folgen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without the microphone, everything works except Follow the room."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin micrófono funciona todo excepto Seguir el ambiente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans micro, tout fonctionne sauf Suivre la pièce."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonder microfoon werkt alles behalve Volg de ruimte."
+          }
+        }
+      }
+    },
+    "Utan mikrofonen fungerar allt utom Följ rummet. Du kan ändra det när du vill i Inställningar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Mikrofon funktioniert alles außer Dem Raum folgen. Du kannst das jederzeit in den Einstellungen ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without the microphone, everything works except Follow the room. You can change this in Settings whenever you like."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin el micrófono funciona todo excepto Seguir el ambiente. Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans le micro, tout fonctionne sauf Suivre la pièce. Vous pouvez changer cela à tout moment dans Réglages."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonder microfoon werkt alles behalve Volg de ruimte. Je kunt dit altijd wijzigen in Instellingen."
+          }
+        }
+      }
+    },
+    "Utseende" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apariencia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apparence"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weergave"
+          }
+        }
+      }
+    },
+    "Varje läge spelar sitt eget ljud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Modus spielt seinen eigenen Klang."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each mode plays its own sound."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada modo usa su propio sonido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque mode joue son propre son."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elke modus speelt zijn eigen geluid."
           }
         }
       }
@@ -4910,6 +9160,40 @@
         }
       }
     },
+    "Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versie"
+          }
+        }
+      }
+    },
     "Vi hittade inget aktivt abonnemang på det här Apple-kontot." : {
       "localizations" : {
         "de" : {
@@ -4940,6 +9224,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "We hebben geen actief abonnement gevonden voor deze Apple-account."
+          }
+        }
+      }
+    },
+    "Vilken liknar mest?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welche ähnelt am meisten?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which is most alike?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cuál se parece más?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laquelle ressemble le plus ?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welke lijkt het meest?"
           }
         }
       }
@@ -5119,6 +9437,210 @@
         }
       }
     },
+    "Visa alla %lld ljud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %lld Klänge zeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all %lld sounds"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar los %lld sonidos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les %lld sons"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %lld geluiden tonen"
+          }
+        }
+      }
+    },
+    "Visa frågan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frage anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show the question"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar la pregunta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la question"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag tonen"
+          }
+        }
+      }
+    },
+    "Visa färre" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weniger zeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show fewer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar menos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher moins"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minder tonen"
+          }
+        }
+      }
+    },
+    "Volym" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautstärke"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volume"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volumen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volume"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volume"
+          }
+        }
+      }
+    },
+    "Välj det som liknar ljudet du hör." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle, was dem Klang ähnelt, den du hörst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose what sounds like the sound you hear."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige lo que se parezca al sonido que oyes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez ce qui ressemble au son que vous entendez."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies wat lijkt op het geluid dat je hoort."
+          }
+        }
+      }
+    },
+    "Välkommen till Tona" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei Tona"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to Tona"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te damos la bienvenida a Tona"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue dans Tona"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welkom bij Tona"
+          }
+        }
+      }
+    },
     "Vänster" : {
       "localizations" : {
         "de" : {
@@ -5149,6 +9671,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Links"
+          }
+        }
+      }
+    },
+    "Vänster öra" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkes Ohr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left ear"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oído izquierdo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oreille gauche"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkeroor"
+          }
+        }
+      }
+    },
+    "från %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ab %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desde %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "à partir de %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vanaf %@"
           }
         }
       }
@@ -5891,6 +10481,40 @@
         }
       }
     },
+    "±%lld dB" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±%lld dB"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±%lld dB"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±%lld dB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±%lld dB"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±%lld dB"
+          }
+        }
+      }
+    },
     "Ångtåg inifrån" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5922,6 +10546,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In een stoomtrein"
+          }
+        }
+      }
+    },
+    "Öppna Inställningar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Réglages"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Instellingen"
+          }
+        }
+      }
+    },
+    "Öra" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ear"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oído"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oreille"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oor"
+          }
+        }
+      }
+    },
+    "Över 12 kHz varierar både hörlurar och hörsel." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über 12 kHz unterscheiden sich Kopfhörer und Gehör stark."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Above 12 kHz, both headphones and hearing vary."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por encima de 12 kHz, tanto los auriculares como la audición varían."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au-dessus de 12 kHz, les écouteurs comme l’audition varient beaucoup."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boven 12 kHz verschillen koptelefoons en gehoor sterk."
           }
         }
       }

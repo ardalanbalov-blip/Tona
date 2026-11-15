@@ -60,6 +60,12 @@ import UIKit
     private(set) var spatialActive = false
     /// A localized problem for the listener; nil when all is well.
     private(set) var message: String? = nil
+    /// Paused (`.interrupted`) and nothing will resume it: iOS did not let it
+    /// resume after a call, the resume failed, or the app came back to the
+    /// foreground with no end from iOS (`becameActive`). A tap starts the mode again
+    /// (`TonaCommands.toggle`). False during a call and during the wait for
+    /// headphones, which resume by themselves.
+    private(set) var awaitsListener = false
 
     /// Set by the paywall: play and the previews throw `.locked` while true.
     var locked = false {
@@ -119,6 +125,9 @@ import UIKit
     static let crossfadeSeconds = 1.5
     /// Somna sessions shorter than this are not reported.
     static let sleepSessionMinimum: TimeInterval = 600
+    /// The previews (Ditt ljud after matching, a nature sound on Ljud) play
+    /// at full level and fade out over only their last seconds.
+    static let previewFadeSeconds: TimeInterval = 3
 
     // MARK: - Private state
 
@@ -161,6 +170,8 @@ import UIKit
     @ObservationIgnored private var sleepStart: Date?
     /// The next matching signal is the first since `startMatching`.
     @ObservationIgnored private var matchingFresh = false
+    /// `UIApplication.didBecomeActiveNotification` (`becameActive`).
+    @ObservationIgnored private var activeObserver: NSObjectProtocol?
     private let engine: TonaAudioEngine
     private let renderer: SoundRenderer
     private let loops: LoopCache
@@ -188,6 +199,12 @@ import UIKit
         meter.onLost = { [weak self] in
             self?.meterLost()
         }
+        activeObserver = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification,
+                                                                object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.becameActive()
+            }
+        }
         preloadModes()
     }
 
@@ -203,8 +220,11 @@ import UIKit
     }
 
     /// Fades out over 0.6 s; then the engine stops and the session is released.
+    /// A stop by the listener also dismisses the last problem message.
     func stop() {
         guard stopTask == nil else { return }
+        message = nil
+        awaitsListener = false
         guard engine.isRunning, graph != nil else {
             if status != .stopped || waitDeadline != nil || playback != nil { finish(deactivate: true) }
             return
@@ -243,6 +263,16 @@ import UIKit
         pushTimerGain()
     }
 
+    /// The listener has just allowed the microphone (Ljud): when the sound
+    /// that plays now would start with Följ rummet's meter, the graph
+    /// restarts briefly with it, as a start in the foreground would.
+    /// Nothing otherwise.
+    func microphoneAccessChanged() {
+        guard let current = playback, current.kind != .matching, let live = graph, engine.isRunning,
+              !live.stale, stopTask == nil, needsRestart(for: current, on: live) else { return }
+        restartGraph(fadeOutMs: Self.restartFadeMs)
+    }
+
     /// The engine without the microphone and without layers: silent until
     /// `updateMatching`. Matching starts quiet: the first signal plays no
     /// louder than `SoundSafety.matchingStartDBFS`, so start the level slider
@@ -270,12 +300,17 @@ import UIKit
         renderer.setTone(tone)
     }
 
+    /// Fades the matching sound out. When iOS has already stopped it, the
+    /// listener leaving matching dismisses the message about that.
     func stopMatching() {
-        guard status == .matching else { return }
+        guard status == .matching else {
+            if status == .stopped { message = nil }
+            return
+        }
         stop()
     }
 
-    /// "Ditt ljud" for `seconds` (the last half fades out), status `.previewing`.
+    /// "Ditt ljud" for `seconds` (the last `previewFadeSeconds` fade out), status `.previewing`.
     func preview(profile: TinnitusProfile, seconds: TimeInterval) throws {
         guard !locked else { throw SoundSessionError.locked }
         let nature = SoundSessionRules.natureSound(for: .yourSound, chosenID: settings.natureSoundID)
@@ -303,8 +338,12 @@ import UIKit
         let canSwitch = next.kind != .matching && isLiveGraph
         cancelPendingWork()
         message = nil
+        awaitsListener = false
         playback = next
-        timer = Self.makeTimer(timerSeconds, mode: next.mode)
+        // A mode fades as the mode does; a preview only over its last seconds.
+        timer = next.kind == .mode
+            ? Self.makeTimer(timerSeconds, mode: next.mode)
+            : Self.makePreviewTimer(timerSeconds)
         if canSwitch, let current = graph {
             if needsRestart(for: next, on: current) {
                 status = newStatus
@@ -634,6 +673,12 @@ import UIKit
         return SleepTimer(start: Date(), duration: seconds, fadeSeconds: mode.timerFadeSeconds)
     }
 
+    /// A preview's timer: full level until the last `previewFadeSeconds`.
+    private static func makePreviewTimer(_ seconds: TimeInterval?) -> SleepTimer? {
+        guard let seconds, seconds.isFinite, seconds > 0 else { return nil }
+        return SleepTimer(start: Date(), duration: seconds, fadeSeconds: previewFadeSeconds)
+    }
+
     private static func previewSeconds(_ seconds: TimeInterval) -> TimeInterval {
         seconds.isFinite && seconds > 0 ? seconds : 20
     }
@@ -709,9 +754,22 @@ import UIKit
         guard shouldResume, canResume(on: route) else {
             engine.stop(deactivateSession: true)
             message = Self.pausedText
+            awaitsListener = true
             return
         }
         resumeAfterInterruption(attempt: 0)
+    }
+
+    /// Back in the foreground and still paused by a call or other audio,
+    /// with nothing on its way to resume it: iOS does not always send an
+    /// interruption's end. The mode then waits for the listener as after an
+    /// end without resume, so its button starts it again. A late end that
+    /// lets it resume still does.
+    private func becameActive() {
+        guard case .interrupted = status, !awaitsListener, waitDeadline == nil, graph == nil,
+              restartTask == nil else { return }
+        message = Self.pausedText
+        awaitsListener = true
     }
 
     private func canResume(on route: AVAudioSessionRouteDescription) -> Bool {
@@ -727,11 +785,13 @@ import UIKit
             try startGraph(fadeInMs: HeadphoneReturn.fadeInMs, keepRoomOffset: follows(current))
             status = .playing(mode)
             message = nil
+            awaitsListener = false
         } catch {
             TonaLog.audio.error("resume after interruption failed, try \(attempt + 1): \(String(describing: error), privacy: .public)")
             guard let delay = InterruptionResume.retryDelay(after: attempt) else {
                 engine.stop(deactivateSession: true)
                 message = SoundSessionError(error).errorDescription
+                awaitsListener = true
                 return
             }
             let token = generation
@@ -833,6 +893,7 @@ import UIKit
             try startGraph(fadeInMs: HeadphoneReturn.fadeInMs, keepRoomOffset: follows(current))
             status = .playing(mode)
             message = nil
+            awaitsListener = false
         } catch {
             let failure = SoundSessionError(error)
             TonaLog.audio.error("automatic restart failed: \(String(describing: error), privacy: .public)")
@@ -933,6 +994,7 @@ import UIKit
         timer = nil
         followRoomActive = false
         roomOffsetDB = 0
+        awaitsListener = false
         status = .stopped
     }
 

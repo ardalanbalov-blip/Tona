@@ -1,10 +1,12 @@
-# Tona audio architecture
+# Tona architecture
 
-One page on how sound moves through Tona. Written 2026-11-15 for M0 and
-rewritten for M1 (Ljud) from the code that now exists in `Core/Audio` and
-`Core/Domain`. **Everything here is unbuilt:** the code is written but has
-never been compiled, its unit tests have never run, and nothing has played on
-a phone. When the chain changes, update this page in the same commit.
+How sound moves through Tona, and how the screens reach it. Written
+2026-11-15 for M0, rewritten for M1 (Ljud) from the code in `Core/Audio` and
+`Core/Domain`, and extended for M2 (Matchning och Hem) with the app layer:
+`App/`, `Core/Domain` and `Features/`. **Everything here is unbuilt:** the
+code is written but has never been compiled, its unit tests have never run,
+and nothing has played on a phone. When the chain changes, update this page
+in the same commit.
 Product rules and limits are in `SPEC.md`. This file sits in `Tona/`, which is
 not a source folder, so it is never bundled.
 
@@ -14,8 +16,8 @@ All sound is 48 kHz stereo float, rendered by one `AVAudioSourceNode` that
 `SoundRenderer` feeds.
 
 ```
- screens, widgets, Live Activity, Siri (M2, M3)
-            │
+ screens (M2), widgets, Live Activity, Siri (M3)
+            │  play and stop through TonaCommands.shared (see "App layer")
             ▼
  SoundSession  (@MainActor @Observable; the only entry point to sound)
    │ LoopCache: decodes nature loops off the main actor (5 kept)
@@ -199,17 +201,30 @@ the monitor's handlers, so `SoundSession` restarts on a later main-actor turn.
   tick that hands its gain to the renderer and stops the sound at the end,
   also while interrupted. A timer fades over at most five minutes, Det
   tjuter nu's over 30 s (`SoundMode.timerFadeSeconds`), and never over more
-  than half its length; previews fade over their last half.
+  than half its length; the previews (`preview`, `previewNature`) play at
+  full level and fade over their last 3 s (`previewFadeSeconds`).
 - **Microphone:** metering = Följ rummet on for the mode, permission,
-  headphones (not a line out) and a foreground start. The first matching
+  headphones (not a line out) and a foreground start (a permission given on
+  Ljud while a mode plays restarts the graph in the foreground,
+  `microphoneAccessChanged`). The first matching
   signal after `startMatching` plays at most `matchingStartDBFS`. Restarts keep the last offset and the
   meter re-anchors to it; a restart in the background plays without the
   microphone at the last level.
 - **Interruptions:** status `.interrupted(mode)`; resume when iOS says
   `shouldResume` and the outputs are the same (`HeadphoneReturn.sameHeadphones`,
   or a safe output when it played on the speaker), up to three tries
-  (`InterruptionResume.retryDelay`); otherwise the session is released and a
-  message waits for the user.
+  (`InterruptionResume.retryDelay`); otherwise the session is released, the
+  status stays `.interrupted(mode)` with `awaitsListener` true and a message
+  waits for the user. `TonaCommands.toggle` then starts the mode again (a
+  fresh `play`) instead of stopping it, and Hem shows play for it, plus
+  "Stoppa" (`TonaCommands.stop`) to end the pause without sound. iOS does not
+  promise an end for every begin, so the session also observes
+  `UIApplication.didBecomeActiveNotification`: still `.interrupted` with no
+  graph, no headphone wait and no restart or retry on its way, it sets
+  `awaitsListener` and the paused message itself. A late end with
+  `shouldResume` still resumes. A stop by the user (`stop()`, or
+  `stopMatching()` after iOS already stopped the matching) dismisses the
+  message.
 - **Route changes:** 0.5 s to settle; headphones present: restart; headphones
   taken out: wait up to two minutes with silence (`HeadphoneReturnHold`) for
   any headphones, never the speaker; on the speaker already: continue if it is
@@ -238,9 +253,101 @@ phone speaker, or a line out that may feed speakers in the room, the meter
 would hear Tona's own sound. The offset never waits above the session's
 headroom (`maxOffsetDB`), and a smaller range applies at once.
 
+## App layer (M2)
+
+```
+ TonaApp.init ─► TonaCommands.shared (created once, never by a view)
+                   ├── session: SoundSession
+                   └── profiles: ProfileStore ─► Application Support/Tona/profiles.json
+ WindowGroup: RootView
+   .environment(session) .environment(profiles) .environment(TonaPlusStore)
+   ├── first run (tona.firstrun.done absent): OnboardingView ─► MatchingFlowView(isFirstRun: true)
+   └── tabs: Hem (HomeView) · Ljud (SoundsView) · Mer (MoreView ─► MatchingFlowView in a cover,
+             MatchHistoryView, MoreLanguageView, PrivacyView, AboutView)
+```
+
+- **`TonaCommands`** (`App/TonaCommands.swift`, `@MainActor final class`,
+  `static let shared`) owns the one `SoundSession` and the one
+  `ProfileStore`, so a later widget or Siri intent can start sound with no
+  view on screen. `start(_:duration:)` plays a mode with `profiles.current`
+  (the newest match, else `TinnitusProfile.standard()`); `toggle(_:)` stops
+  the mode when it is the one playing or interrupted (`isActive`), and
+  otherwise starts it, which crossfades from another mode; `stop()`;
+  `setLocked(_:)` sets `session.locked` (M4's paywall). `TonaApp.init` touches
+  `shared` so both exist from launch.
+- **`ProfileStore`** (`Core/Domain`, `@MainActor @Observable`) holds the
+  saved `TinnitusProfile`s, oldest first, in one JSON file (ISO 8601 dates in
+  whole seconds, written `.atomic`, folder created on the first save; tests
+  pass their own folder). `add` ignores standard profiles and an id already
+  saved, and sanitizes values. `latest` is the newest saved profile and
+  `current` falls back to the standard one. A file that cannot be decoded
+  gives an empty list and is logged. Each element is decoded on its own
+  (a damaged one hides only itself); a file not read in full is copied to
+  `profiles.unreadable-<seconds>.json` by the next `add` before it writes
+  (if the copy fails, nothing is written). The `.atomic` write then replaces
+  the original only once the new file is complete, so a failed write leaves
+  it in place and the next launch reads the same profiles.
+- **`PitchFit`** (`Core/Domain`, `Decodable, Sendable`) reads
+  `Soundscapes/pitch_fit.json` from the bundle (the Soundscapes folder
+  reference ships it; `project.yml` is unchanged). `ranked(_:for:)` puts the
+  ids the file ranks for a `PitchRange` first, in its order, and the rest
+  after them in their own order; `isBest` marks its first three.
+  `Scripts/make_pitch_fit.py` writes the file offline (numpy, scipy,
+  ffmpeg) and is never bundled.
+- **`MatchingScale`** (pure) is the matching slider's maths: log position
+  ↔ Hz, the 1/24-octave grid from 250 Hz, steps, the octave choices and the
+  12 kHz note. **`MatchingStats`** counts started, completed and skipped
+  matchings in UserDefaults.
+
+How the screens reach sound:
+
+- Views read `@Environment(SoundSession.self)` and
+  `@Environment(ProfileStore.self)` and observe them; every `#Preview` injects
+  `TonaCommands.shared.session` and `.profiles`. Play and stop go through
+  `TonaCommands.shared` (Hem's large button and mode cards). The direct
+  session calls are the ones the contract gives the screens: Hem's
+  `extendTimer(minutes: 5)` and `volumeDB`, Ljud's `previewNature(_:seconds: 8)`
+  (only while nothing plays) and its writes to `settings` (copy, change one
+  field, assign back, skipped when nothing changed), and the matching flow.
+- **Matching** (`Features/Matching`): `MatchingFlowModel`
+  (`@MainActor @Observable`) holds the steps and choices and reaches sound,
+  storage and the counts only through `MatchingFlowModel.Actions`, a struct
+  of closures, so its tests record the calls instead of playing. `.live`
+  wires them to `TonaCommands.shared`: `startMatching` once on appear,
+  `updateMatching` for every change (slider moves throttled to about 30 a
+  second, the last one always sent), `stopMatching` only on the way to Ditt
+  ljud, on disappear or in the background, `preview(profile:seconds: 20)`,
+  `profiles.add` and `MatchingStats.record`. The view watches
+  `session.status`: leaving `.matching` on its own means iOS stopped the
+  sound (the model shows the session's message and "Starta ljudet igen"),
+  and "Fortsätt" appears once the status is no longer `.previewing`
+  (VoiceOver is told the layout changed). In Matcha om the view remembers
+  a mode that was `.playing` when it opened, and its timer's end, and starts
+  it again (through `TonaCommands.shared.start`) on "Avbryt": with the time
+  left rounded up to whole minutes, `.wholeNight` (no timer) when it had
+  none, and not at all when the end has passed. `heardSinceStart` is cleared
+  when, with the sound stopped, the current signal differs from the last one
+  sent (a change after the stop, or a throttled move the stop cancelled).
+  Hem's selection haptic counts its own successful taps, so a mode change
+  made elsewhere while Hem stays mounted under another tab gives none.
+- **Ljud** ranks `NatureSoundLibrary.all` for `profiles.current.pitchRange`
+  through `SoundsScreenRules.ranked`, which falls back to the library's order
+  when `pitch_fit.json` is missing or does not return every sound once. With
+  the standard profile it shows no pitch range and marks no sound as the best
+  fit. The Följ rummet rows read `session.followRoomActive` and
+  `session.roomOffsetDB` (the room's own level is not shown); the
+  permission comes from `TonaAudioEngine.microphoneAllowed`. When the
+  permission turns to allowed, the view calls
+  `SoundSession.microphoneAccessChanged()` once the app is active (iOS's
+  question makes it inactive); the session restarts the running graph only
+  when `needsRestart` says the meter can start now. No screen reads microphone samples.
+- **Onboarding** only reads `TonaAudioEngine.hasHeadphones()` (refreshed on
+  route changes) and asks for the microphone with
+  `AVAudioApplication.requestRecordPermission`; it starts no sound.
+
 ## What is unbuilt
 
-All of M1, in particular:
+All of M1 and M2, in particular:
 
 - Nothing has been compiled. The riskiest spots are the Swift Testing
   `@Test(arguments:)` tests, `didSet` on tracked properties of the
@@ -253,8 +360,16 @@ All of M1, in particular:
   a locked screen, background starts of a recording session, route settling,
   interruption resume, the media services reset path and Naturlig rymd are
   all untested.
-- No screen uses the session yet (M2). `TonaCommands` (M2) will own the one
-  `SoundSession`.
+- M2's screens have never been drawn. The calls least certain to compile:
+  `TonaFlow { … }` (a `Layout` called with a trailing closure, as Misoki's
+  `MisokiFlow`), `.symbolEffect(.variableColor.iterative, isActive:)`,
+  `TimelineView(.periodic(from:by:))`, `.alert(_:isPresented:presenting:…)`,
+  the `@MainActor` closure types in `MatchingFlowModel.Actions`, the views'
+  initialisers that read `TonaCommands.shared` (main-actor isolated through
+  `View`), and `#expect(throws:)` in the tests.
+- Not tried on a phone: the first run under three minutes, the octave check
+  by ear, VoiceOver order and slider steps, the largest Dynamic Type sizes,
+  and the microphone question's flow.
 
 ## What does not ship
 
@@ -277,8 +392,9 @@ All of M1, in particular:
 The project builds with Swift 5.10 and `SWIFT_STRICT_CONCURRENCY: minimal`,
 so the compiler checks almost none of this. The rules, as M1 follows them:
 
-1. **Main actor for state.** `SoundSession` and `AmbientLevelMeter` are
-   `@MainActor @Observable final class`; `TonaAudioEngine` and `LoopCache` are
+1. **Main actor for state.** `SoundSession`, `AmbientLevelMeter`,
+   `ProfileStore` and `MatchingFlowModel` are `@MainActor @Observable final
+   class`; `TonaAudioEngine`, `LoopCache` and `TonaCommands` are
    `@MainActor final class`. Screens, widgets and intents call `SoundSession`
    on the main actor. `TonaAudioEngine.hasHeadphones()` and
    `microphoneAllowed` are `nonisolated` (they only read the audio session).
@@ -315,5 +431,6 @@ so the compiler checks almost none of this. The rules, as M1 follows them:
    `@unchecked Sendable` is on the same line as its declaration and has an
    entry in `Scripts/concurrency_escapes.json` with its status and invariant.
    M1 adds two: `RoomLevelTap` (atomic) and `LoopCache`'s private
-   `DecodedLoop` box (immutable). Prefer `@MainActor`, `OSAllocatedUnfairLock`
-   or `Synchronization.Atomic` (iOS 18) to a new escape.
+   `DecodedLoop` box (immutable); M2 adds none. Prefer `@MainActor`,
+   `OSAllocatedUnfairLock` or `Synchronization.Atomic` (iOS 18) to a new
+   escape.

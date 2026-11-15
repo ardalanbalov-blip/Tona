@@ -42,6 +42,10 @@ filerna kan behöva rättas i den andra appen också.
 | `Misoki/Core/Purchases/MisokiPlusStore.swift` | `Tona/Core/Purchases/TonaPlusStore.swift` | källrad överst |
 | `Misoki/App/MisokiApp.swift` | `Tona/App/TonaApp.swift` | källrad överst |
 | `Misoki/Features/Home/HomeRootView.swift` | `Tona/App/RootView.swift` | källrad överst |
+| `Misoki/Features/Home/HomeTatamiView.swift` | `Tona/App/RootView.swift` | mönster (flikvärden: sidor som behålls efter första besöket, flikraden i safeAreaInset, döljs när tangentbordet är uppe); filen har HomeRootView:s källrad (M2) |
+| `Misoki/Features/Home/HomeTatamiView.swift` | `Tona/Features/More/MoreView.swift`, `Tona/Features/More/AboutView.swift` | mönster för några rader (Mer:s språkrad och utseendeväljare, versionsraden), ingen kod kopierad, ingen källrad (M2) |
+| `Misoki/Features/Home/MoreLanguageView.swift` | `Tona/Features/More/MoreLanguageView.swift` | källrad överst (M2) |
+| `Misoki/Features/Onboarding/OnboardingScreen.swift` | `Tona/Features/Onboarding/OnboardingView.swift` | mönster (sidramen: toppraden, bläddrade sidor, prickarna, kapselknappen, rutten som följs för hörlurarna), källrad överst (M2) |
 | `Misoki/DesignSystem/MisokiTheme.swift` | `Tona/DesignSystem/TonaTheme.swift` | källrad överst |
 | `Misoki/DesignSystem/MisokiComponents.swift` | `Tona/DesignSystem/TonaComponents.swift` | källrad överst |
 | `Misoki/DesignSystem/MisokiVolumeSlider.swift` | `Tona/DesignSystem/TonaVolumeSlider.swift` | källrad överst |

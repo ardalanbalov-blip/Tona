@@ -8,6 +8,18 @@
       "type": "String (TonaAppearance raw value)",
       "default": "system"
     },
+    "tona.firstrun.done": {
+      "kind": "marker",
+      "owner": "FirstRun.key (@AppStorage in RootView)",
+      "type": "Bool",
+      "default": "absent: false (RootView shows the first run: onboarding, then the first matching)"
+    },
+    "tona.matching.stats.v1": {
+      "kind": "setting",
+      "owner": "MatchingStats.key",
+      "type": "Data (JSON MatchingStats: started, completed, skipped Int)",
+      "default": "absent: all zero (a missing or broken field is zero; negative counts become zero)"
+    },
     "tona.microphone.declined": {
       "kind": "setting",
       "owner": "AutomaticMicrophone.declinedKey",

@@ -77,13 +77,14 @@ targets:
       # source folder of the app excludes it, and nothing loads an .md at
       # runtime. It also keeps Xcode's flattened Copy Bundle Resources phase
       # from producing several Tona.app/README.md.
-      # Features/ (the screens) is added here in M2, when the folder exists:
-      # XcodeGen stops on a source path that does not exist.
       - path: App
         excludes: ["**/*.md"]
       - path: Core
         excludes: ["**/*.md"]
       - path: DesignSystem
+        excludes: ["**/*.md"]
+      # The screens (Onboarding, Matching, Home, Sounds, More, ...).
+      - path: Features
         excludes: ["**/*.md"]
       - path: Utilities
         excludes: ["**/*.md"]

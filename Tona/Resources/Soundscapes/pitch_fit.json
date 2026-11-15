@@ -1,0 +1,1988 @@
+{
+  "about": "Tona's nature sounds ranked per pitch range (PitchRange low/mid/high) by the steady level they keep in that band at the level Tona plays them. Read by PitchFit.swift (version, ranges: best, order, excluded ids); the rest documents the measurement.",
+  "analysis": {
+    "bands": {
+      "high": [
+        6000,
+        12000
+      ],
+      "low": [
+        250,
+        2000
+      ],
+      "mid": [
+        2000,
+        6000
+      ]
+    },
+    "decode": "ffmpeg to 48 kHz float, native channels; mono copied to both ears",
+    "excerpts": "a background longer than 30 s: 5 evenly spaced 30 s excerpts, each softened and scaled on its own, frames pooled",
+    "frame": 4800,
+    "hop": 2400,
+    "level": {
+      "background": "RecordedMaskLoop.load: <= 30 s excerpt at 48 kHz, soften(rumble 100 Hz, cutoff 5000 Hz), gain min(10^(-32/20)/rms, 0.10/peak incl. the 1 s crossfade peak); NatureSound.gain 10^(levelDB/20)",
+      "lab": "RecordedMaskLoop.loadLab(room: false): loop window; rms 10^((-26-gainDBHeadphones)/20); NatureSound.gain 10^((-32+levelDB)/20)/rms",
+      "mask": "RecordedMaskLoop.loadSeamless: whole file; NatureSound.gain 10^((-32+levelDB)/20)/rms"
+    },
+    "notSimulated": "Somna's darker decode (cutoff 2500 Hz), the phone speaker (lab gainDB), the loop seam crossfade and shuffle (except in the peak bound)",
+    "percentile": 10,
+    "playback": {
+      "darker": false,
+      "natureLevelDB": 0.0,
+      "note": "the nature level is the same for every sound, so it does not change the ranking",
+      "output": "headphones (lab: gainDBHeadphones, room false)"
+    },
+    "rank": "per range: p10 descending, then share descending, then id (rounded values); best = the first 3; lab events excluded",
+    "sampleRate": 48000,
+    "shareFromHz": 20,
+    "window": "hann (periodic), power scaled so the bins sum to the mean square; channels averaged"
+  },
+  "method": "stft-p10",
+  "ranges": {
+    "high": {
+      "best": [
+        "lab.476851",
+        "lab.443338",
+        "lab.454340"
+      ],
+      "excluded": [
+        {
+          "id": "lab.165331",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.211624",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.218354",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.218524",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.361704",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.39664",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.435074",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.436129",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.449952",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.462095",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.486234",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.578803",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.578805",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.683096",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.685256",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.699895",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.735855",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        }
+      ],
+      "order": [
+        "lab.476851",
+        "lab.443338",
+        "lab.454340",
+        "lab.470600",
+        "lab.474288",
+        "lab.501243",
+        "lab.161083",
+        "lab.168651",
+        "lab.564436",
+        "lab.383344",
+        "lab.98794",
+        "lab.239639",
+        "lab.329546",
+        "lab.231536",
+        "lab.158692",
+        "lab.420557",
+        "lab.338115",
+        "lab.182011",
+        "lab.363721",
+        "mask.sniff_02_leaves",
+        "lab.451225",
+        "lab.192353",
+        "mask.chew_02_stream",
+        "mask.throat_clear_01_stream",
+        "mask.chew_03_leaves",
+        "lab.488032",
+        "lab.191454",
+        "lab.478414",
+        "lab.146436",
+        "mask.cough_02_stream",
+        "mask.sneeze_03_window_rain",
+        "background.jungleRain",
+        "background.heavyRain",
+        "lab.522299",
+        "mask.sniff_03_window_rain",
+        "lab.456092",
+        "lab.408514",
+        "background.forestRain",
+        "lab.433690",
+        "mask.sneeze_01_soft_rain",
+        "lab.455820",
+        "lab.117618",
+        "lab.316781",
+        "lab.556932",
+        "mask.sniff_01_soft_rain",
+        "lab.20350",
+        "background.rain",
+        "mask.cough_03_window_rain",
+        "mask.throat_clear_03_window_rain",
+        "lab.263996",
+        "mask.breath_01_leaves",
+        "mask.chew_01_soft_rain",
+        "mask.sneeze_02_waterfall",
+        "lab.541117",
+        "mask.breath_02_shore",
+        "lab.166014",
+        "lab.400900",
+        "lab.483573",
+        "lab.504930",
+        "lab.133099",
+        "mask.cough_01_waterfall",
+        "lab.455732",
+        "lab.237999",
+        "lab.394678",
+        "lab.827530",
+        "mask.throat_clear_02_waterfall",
+        "lab.515859",
+        "lab.509950",
+        "mask.breath_03_soft_rain",
+        "lab.808032",
+        "background.lightRain",
+        "lab.567356",
+        "background.nightForest",
+        "background.windySea",
+        "lab.251233",
+        "lab.361891",
+        "lab.435147",
+        "lab.437337",
+        "lab.195355",
+        "lab.460416",
+        "lab.382286",
+        "lab.278903",
+        "lab.629136",
+        "lab.263885",
+        "lab.206065"
+      ]
+    },
+    "low": {
+      "best": [
+        "lab.456092",
+        "lab.237999",
+        "lab.338115"
+      ],
+      "excluded": [
+        {
+          "id": "lab.165331",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.211624",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.218354",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.218524",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.361704",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.39664",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.435074",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.436129",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.449952",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.462095",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.486234",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.578803",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.578805",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.683096",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.685256",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.699895",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.735855",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        }
+      ],
+      "order": [
+        "lab.456092",
+        "lab.237999",
+        "lab.338115",
+        "lab.316781",
+        "lab.363721",
+        "lab.192353",
+        "lab.808032",
+        "lab.522299",
+        "lab.158692",
+        "lab.451225",
+        "lab.166014",
+        "mask.cough_03_window_rain",
+        "mask.throat_clear_03_window_rain",
+        "lab.420557",
+        "mask.sniff_03_window_rain",
+        "mask.sneeze_03_window_rain",
+        "lab.504930",
+        "lab.20350",
+        "lab.460416",
+        "lab.278903",
+        "mask.breath_02_shore",
+        "mask.breath_03_soft_rain",
+        "mask.chew_01_soft_rain",
+        "mask.sniff_01_soft_rain",
+        "lab.501243",
+        "mask.sneeze_01_soft_rain",
+        "lab.394678",
+        "lab.564436",
+        "lab.146436",
+        "lab.488032",
+        "lab.455820",
+        "lab.383344",
+        "mask.cough_02_stream",
+        "lab.509950",
+        "mask.throat_clear_02_waterfall",
+        "mask.cough_01_waterfall",
+        "mask.sneeze_02_waterfall",
+        "mask.chew_02_stream",
+        "mask.throat_clear_01_stream",
+        "lab.478414",
+        "lab.541117",
+        "mask.breath_01_leaves",
+        "lab.329546",
+        "lab.117618",
+        "lab.231536",
+        "mask.chew_03_leaves",
+        "mask.sniff_02_leaves",
+        "lab.435147",
+        "lab.455732",
+        "lab.483573",
+        "lab.474288",
+        "lab.382286",
+        "lab.133099",
+        "lab.515859",
+        "lab.191454",
+        "background.jungleRain",
+        "background.forestRain",
+        "lab.454340",
+        "lab.443338",
+        "lab.408514",
+        "lab.437337",
+        "lab.239639",
+        "lab.168651",
+        "lab.567356",
+        "background.heavyRain",
+        "lab.470600",
+        "lab.827530",
+        "background.rain",
+        "lab.182011",
+        "background.windySea",
+        "background.lightRain",
+        "lab.206065",
+        "lab.263996",
+        "lab.161083",
+        "lab.98794",
+        "lab.195355",
+        "background.nightForest",
+        "lab.400900",
+        "lab.361891",
+        "lab.476851",
+        "lab.251233",
+        "lab.433690",
+        "lab.629136",
+        "lab.263885",
+        "lab.556932"
+      ]
+    },
+    "mid": {
+      "best": [
+        "lab.474288",
+        "lab.476851",
+        "lab.454340"
+      ],
+      "excluded": [
+        {
+          "id": "lab.165331",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.211624",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.218354",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.218524",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.361704",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.39664",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.435074",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.436129",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.449952",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.462095",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.486234",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.578803",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.578805",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.683096",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.685256",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.699895",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        },
+        {
+          "id": "lab.735855",
+          "reason": "one-shot gesture, not continuous: NatureSoundLibrary does not offer lab events"
+        }
+      ],
+      "order": [
+        "lab.474288",
+        "lab.476851",
+        "lab.454340",
+        "lab.231536",
+        "lab.158692",
+        "lab.191454",
+        "lab.501243",
+        "lab.383344",
+        "mask.chew_02_stream",
+        "mask.throat_clear_01_stream",
+        "mask.sniff_02_leaves",
+        "mask.cough_02_stream",
+        "lab.488032",
+        "mask.chew_03_leaves",
+        "lab.420557",
+        "lab.329546",
+        "lab.239639",
+        "mask.breath_01_leaves",
+        "lab.451225",
+        "lab.564436",
+        "lab.478414",
+        "lab.443338",
+        "lab.20350",
+        "lab.363721",
+        "mask.sneeze_01_soft_rain",
+        "mask.sniff_01_soft_rain",
+        "mask.chew_01_soft_rain",
+        "lab.522299",
+        "mask.breath_02_shore",
+        "mask.sneeze_03_window_rain",
+        "mask.sniff_03_window_rain",
+        "mask.breath_03_soft_rain",
+        "background.jungleRain",
+        "lab.192353",
+        "mask.cough_03_window_rain",
+        "mask.throat_clear_03_window_rain",
+        "lab.168651",
+        "lab.470600",
+        "lab.161083",
+        "background.forestRain",
+        "lab.182011",
+        "background.heavyRain",
+        "lab.338115",
+        "mask.sneeze_02_waterfall",
+        "background.nightForest",
+        "lab.316781",
+        "mask.cough_01_waterfall",
+        "mask.throat_clear_02_waterfall",
+        "background.rain",
+        "lab.456092",
+        "lab.117618",
+        "lab.237999",
+        "lab.541117",
+        "lab.394678",
+        "lab.166014",
+        "lab.98794",
+        "lab.408514",
+        "lab.455820",
+        "lab.808032",
+        "lab.509950",
+        "lab.504930",
+        "lab.133099",
+        "lab.515859",
+        "lab.455732",
+        "background.lightRain",
+        "lab.146436",
+        "lab.827530",
+        "lab.263996",
+        "lab.483573",
+        "background.windySea",
+        "lab.567356",
+        "lab.556932",
+        "lab.437337",
+        "lab.433690",
+        "lab.400900",
+        "lab.251233",
+        "lab.361891",
+        "lab.435147",
+        "lab.278903",
+        "lab.460416",
+        "lab.382286",
+        "lab.629136",
+        "lab.195355",
+        "lab.206065",
+        "lab.263885"
+      ]
+    }
+  },
+  "sounds": {
+    "background.forestRain": {
+      "file": "Soundscapes/Background/forest_rain.m4a",
+      "high": {
+        "p10": -56.61,
+        "share": 0.022
+      },
+      "kind": "background",
+      "levelDB": -38.62,
+      "low": {
+        "p10": -41.4,
+        "share": 0.6658
+      },
+      "mid": {
+        "p10": -46.03,
+        "share": 0.2238
+      }
+    },
+    "background.heavyRain": {
+      "file": "Soundscapes/Background/heavy_rain.m4a",
+      "high": {
+        "p10": -54.6,
+        "share": 0.068
+      },
+      "kind": "background",
+      "levelDB": -41.24,
+      "low": {
+        "p10": -44.73,
+        "share": 0.5257
+      },
+      "mid": {
+        "p10": -46.8,
+        "share": 0.3512
+      }
+    },
+    "background.jungleRain": {
+      "excerpts": 5,
+      "file": "Soundscapes/Background/jungle_rain.m4a",
+      "high": {
+        "p10": -54.45,
+        "share": 0.029
+      },
+      "kind": "background",
+      "levelDB": -37.17,
+      "low": {
+        "p10": -40.8,
+        "share": 0.6772
+      },
+      "mid": {
+        "p10": -44.13,
+        "share": 0.2851
+      }
+    },
+    "background.lightRain": {
+      "file": "Soundscapes/Background/light_rain.m4a",
+      "high": {
+        "p10": -67.74,
+        "share": 0.0143
+      },
+      "kind": "background",
+      "levelDB": -45.04,
+      "low": {
+        "p10": -47.28,
+        "share": 0.7387
+      },
+      "mid": {
+        "p10": -53.93,
+        "share": 0.1847
+      }
+    },
+    "background.nightForest": {
+      "excerpts": 5,
+      "file": "Soundscapes/Background/night_forest.m4a",
+      "high": {
+        "p10": -68.95,
+        "share": 0.0044
+      },
+      "kind": "background",
+      "levelDB": -37.81,
+      "low": {
+        "p10": -51.69,
+        "share": 0.1701
+      },
+      "mid": {
+        "p10": -47.33,
+        "share": 0.8153
+      }
+    },
+    "background.rain": {
+      "excerpts": 5,
+      "file": "Soundscapes/Background/rain.m4a",
+      "high": {
+        "p10": -58.58,
+        "share": 0.0388
+      },
+      "kind": "background",
+      "levelDB": -42.56,
+      "low": {
+        "p10": -46.16,
+        "share": 0.6222
+      },
+      "mid": {
+        "p10": -48.78,
+        "share": 0.336
+      }
+    },
+    "background.windySea": {
+      "excerpts": 5,
+      "file": "Soundscapes/Background/windy_sea.m4a",
+      "high": {
+        "p10": -70.95,
+        "share": 0.0021
+      },
+      "kind": "background",
+      "levelDB": -39.76,
+      "low": {
+        "p10": -46.38,
+        "share": 0.383
+      },
+      "mid": {
+        "p10": -56.73,
+        "share": 0.0441
+      }
+    },
+    "lab.117618": {
+      "file": "SoundLab/117618.mp3",
+      "high": {
+        "p10": -57.51,
+        "share": 0.0063
+      },
+      "kind": "lab",
+      "levelDB": -31.92,
+      "low": {
+        "p10": -37.72,
+        "share": 0.6213
+      },
+      "mid": {
+        "p10": -49.1,
+        "share": 0.0447
+      }
+    },
+    "lab.133099": {
+      "file": "SoundLab/133099.mp3",
+      "high": {
+        "p10": -62.33,
+        "share": 0.002
+      },
+      "kind": "lab",
+      "levelDB": -31.86,
+      "low": {
+        "p10": -40.33,
+        "share": 0.403
+      },
+      "mid": {
+        "p10": -53.46,
+        "share": 0.0156
+      }
+    },
+    "lab.146436": {
+      "file": "SoundLab/146436.mp3",
+      "high": {
+        "p10": -53.67,
+        "share": 0.0055
+      },
+      "kind": "lab",
+      "levelDB": -27.64,
+      "low": {
+        "p10": -35.87,
+        "share": 0.3107
+      },
+      "mid": {
+        "p10": -54.17,
+        "share": 0.005
+      }
+    },
+    "lab.158692": {
+      "file": "SoundLab/158692.mp3",
+      "high": {
+        "p10": -47.22,
+        "share": 0.0165
+      },
+      "kind": "lab",
+      "levelDB": -28.74,
+      "low": {
+        "p10": -33.52,
+        "share": 0.4157
+      },
+      "mid": {
+        "p10": -38.11,
+        "share": 0.1345
+      }
+    },
+    "lab.161083": {
+      "file": "SoundLab/161083.mp3",
+      "high": {
+        "p10": -42.65,
+        "share": 0.3751
+      },
+      "kind": "lab",
+      "levelDB": -35.85,
+      "low": {
+        "p10": -50.0,
+        "share": 0.1059
+      },
+      "mid": {
+        "p10": -45.74,
+        "share": 0.1827
+      }
+    },
+    "lab.166014": {
+      "file": "SoundLab/166014.mp3",
+      "high": {
+        "p10": -61.21,
+        "share": 0.0008
+      },
+      "kind": "lab",
+      "levelDB": -26.35,
+      "low": {
+        "p10": -33.87,
+        "share": 0.2674
+      },
+      "mid": {
+        "p10": -50.66,
+        "share": 0.0062
+      }
+    },
+    "lab.168651": {
+      "file": "SoundLab/168651.mp3",
+      "high": {
+        "p10": -43.85,
+        "share": 0.2653
+      },
+      "kind": "lab",
+      "levelDB": -35.69,
+      "low": {
+        "p10": -44.43,
+        "share": 0.3221
+      },
+      "mid": {
+        "p10": -45.03,
+        "share": 0.1981
+      }
+    },
+    "lab.182011": {
+      "file": "SoundLab/182011.mp3",
+      "high": {
+        "p10": -49.31,
+        "share": 0.3779
+      },
+      "kind": "lab",
+      "levelDB": -31.87,
+      "low": {
+        "p10": -46.19,
+        "share": 0.0583
+      },
+      "mid": {
+        "p10": -46.42,
+        "share": 0.2144
+      }
+    },
+    "lab.191454": {
+      "file": "SoundLab/191454.mp3",
+      "high": {
+        "p10": -52.99,
+        "share": 0.0197
+      },
+      "kind": "lab",
+      "levelDB": -31.85,
+      "low": {
+        "p10": -40.44,
+        "share": 0.3511
+      },
+      "mid": {
+        "p10": -38.29,
+        "share": 0.6057
+      }
+    },
+    "lab.192353": {
+      "file": "SoundLab/192353.mp3",
+      "high": {
+        "p10": -51.64,
+        "share": 0.0037
+      },
+      "kind": "lab",
+      "levelDB": -26.05,
+      "low": {
+        "p10": -32.62,
+        "share": 0.3276
+      },
+      "mid": {
+        "p10": -44.15,
+        "share": 0.0273
+      }
+    },
+    "lab.195355": {
+      "file": "SoundLab/195355.mp3",
+      "high": {
+        "p10": -83.76,
+        "share": 0.0058
+      },
+      "kind": "lab",
+      "levelDB": -31.85,
+      "low": {
+        "p10": -51.32,
+        "share": 0.9332
+      },
+      "mid": {
+        "p10": -81.25,
+        "share": 0.0438
+      }
+    },
+    "lab.20350": {
+      "file": "SoundLab/20350.mp3",
+      "high": {
+        "p10": -58.3,
+        "share": 0.0025
+      },
+      "kind": "lab",
+      "levelDB": -30.25,
+      "low": {
+        "p10": -34.87,
+        "share": 0.5501
+      },
+      "mid": {
+        "p10": -42.38,
+        "share": 0.195
+      }
+    },
+    "lab.206065": {
+      "file": "SoundLab/206065.mp3",
+      "high": {
+        "p10": -107.2,
+        "share": 0.0
+      },
+      "kind": "lab",
+      "levelDB": -28.05,
+      "low": {
+        "p10": -47.63,
+        "share": 0.3384
+      },
+      "mid": {
+        "p10": -84.97,
+        "share": 0.0007
+      }
+    },
+    "lab.231536": {
+      "file": "SoundLab/231536.mp3",
+      "high": {
+        "p10": -46.01,
+        "share": 0.071
+      },
+      "kind": "lab",
+      "levelDB": -31.94,
+      "low": {
+        "p10": -37.91,
+        "share": 0.448
+      },
+      "mid": {
+        "p10": -37.45,
+        "share": 0.4751
+      }
+    },
+    "lab.237999": {
+      "file": "SoundLab/237999.mp3",
+      "high": {
+        "p10": -64.05,
+        "share": 0.0005
+      },
+      "kind": "lab",
+      "levelDB": -27.85,
+      "low": {
+        "p10": -31.41,
+        "share": 0.5557
+      },
+      "mid": {
+        "p10": -49.24,
+        "share": 0.0087
+      }
+    },
+    "lab.239639": {
+      "file": "SoundLab/239639.mp3",
+      "high": {
+        "p10": -45.84,
+        "share": 0.1626
+      },
+      "kind": "lab",
+      "levelDB": -35.58,
+      "low": {
+        "p10": -44.11,
+        "share": 0.2633
+      },
+      "mid": {
+        "p10": -41.33,
+        "share": 0.5114
+      }
+    },
+    "lab.251233": {
+      "file": "SoundLab/251233.mp3",
+      "high": {
+        "p10": -71.36,
+        "share": 0.0246
+      },
+      "kind": "lab",
+      "levelDB": -45.84,
+      "low": {
+        "p10": -62.62,
+        "share": 0.699
+      },
+      "mid": {
+        "p10": -63.35,
+        "share": 0.2208
+      }
+    },
+    "lab.263885": {
+      "file": "SoundLab/263885.mp3",
+      "high": {
+        "p10": -99.46,
+        "share": 0.0001
+      },
+      "kind": "lab",
+      "levelDB": -31.92,
+      "low": {
+        "p10": -81.23,
+        "share": 0.9966
+      },
+      "mid": {
+        "p10": -98.39,
+        "share": 0.0026
+      }
+    },
+    "lab.263996": {
+      "file": "SoundLab/263996.mp3",
+      "high": {
+        "p10": -58.76,
+        "share": 0.0024
+      },
+      "kind": "lab",
+      "levelDB": -31.34,
+      "low": {
+        "p10": -48.11,
+        "share": 0.0655
+      },
+      "mid": {
+        "p10": -55.34,
+        "share": 0.0068
+      }
+    },
+    "lab.278903": {
+      "file": "SoundLab/278903.mp3",
+      "high": {
+        "p10": -87.99,
+        "share": 0.0
+      },
+      "kind": "lab",
+      "levelDB": -29.95,
+      "low": {
+        "p10": -34.93,
+        "share": 0.9985
+      },
+      "mid": {
+        "p10": -66.79,
+        "share": 0.0009
+      }
+    },
+    "lab.316781": {
+      "file": "SoundLab/316781.mp3",
+      "high": {
+        "p10": -57.59,
+        "share": 0.0038
+      },
+      "kind": "lab",
+      "levelDB": -29.75,
+      "low": {
+        "p10": -32.24,
+        "share": 0.778
+      },
+      "mid": {
+        "p10": -47.49,
+        "share": 0.0257
+      }
+    },
+    "lab.329546": {
+      "file": "SoundLab/329546.mp3",
+      "high": {
+        "p10": -45.89,
+        "share": 0.0237
+      },
+      "kind": "lab",
+      "levelDB": -29.14,
+      "low": {
+        "p10": -37.48,
+        "share": 0.1773
+      },
+      "mid": {
+        "p10": -41.01,
+        "share": 0.0731
+      }
+    },
+    "lab.338115": {
+      "file": "SoundLab/338115.mp3",
+      "high": {
+        "p10": -47.92,
+        "share": 0.0079
+      },
+      "kind": "lab",
+      "levelDB": -26.15,
+      "low": {
+        "p10": -31.54,
+        "share": 0.4187
+      },
+      "mid": {
+        "p10": -46.81,
+        "share": 0.0096
+      }
+    },
+    "lab.361891": {
+      "file": "SoundLab/361891.mp3",
+      "high": {
+        "p10": -72.47,
+        "share": 0.0036
+      },
+      "kind": "lab",
+      "levelDB": -32.2,
+      "low": {
+        "p10": -58.02,
+        "share": 0.2304
+      },
+      "mid": {
+        "p10": -64.76,
+        "share": 0.019
+      }
+    },
+    "lab.363721": {
+      "file": "SoundLab/363721.mp3",
+      "high": {
+        "p10": -49.63,
+        "share": 0.0119
+      },
+      "kind": "lab",
+      "levelDB": -30.04,
+      "low": {
+        "p10": -32.54,
+        "share": 0.6935
+      },
+      "mid": {
+        "p10": -42.54,
+        "share": 0.0703
+      }
+    },
+    "lab.382286": {
+      "file": "SoundLab/382286.mp3",
+      "high": {
+        "p10": -87.96,
+        "share": 0.0001
+      },
+      "kind": "lab",
+      "levelDB": -31.85,
+      "low": {
+        "p10": -40.13,
+        "share": 0.9996
+      },
+      "mid": {
+        "p10": -76.55,
+        "share": 0.0003
+      }
+    },
+    "lab.383344": {
+      "file": "SoundLab/383344.mp3",
+      "high": {
+        "p10": -45.5,
+        "share": 0.0562
+      },
+      "kind": "lab",
+      "levelDB": -31.64,
+      "low": {
+        "p10": -36.23,
+        "share": 0.6861
+      },
+      "mid": {
+        "p10": -38.65,
+        "share": 0.2506
+      }
+    },
+    "lab.394678": {
+      "file": "SoundLab/394678.mp3",
+      "high": {
+        "p10": -64.07,
+        "share": 0.0025
+      },
+      "kind": "lab",
+      "levelDB": -30.54,
+      "low": {
+        "p10": -35.74,
+        "share": 0.7259
+      },
+      "mid": {
+        "p10": -50.16,
+        "share": 0.058
+      }
+    },
+    "lab.400900": {
+      "file": "SoundLab/400900.mp3",
+      "high": {
+        "p10": -61.71,
+        "share": 0.0681
+      },
+      "kind": "lab",
+      "levelDB": -41.24,
+      "low": {
+        "p10": -53.76,
+        "share": 0.0802
+      },
+      "mid": {
+        "p10": -63.31,
+        "share": 0.0336
+      }
+    },
+    "lab.408514": {
+      "file": "SoundLab/408514.mp3",
+      "high": {
+        "p10": -56.37,
+        "share": 0.0048
+      },
+      "kind": "lab",
+      "levelDB": -27.45,
+      "low": {
+        "p10": -42.59,
+        "share": 0.0827
+      },
+      "mid": {
+        "p10": -50.94,
+        "share": 0.0167
+      }
+    },
+    "lab.420557": {
+      "file": "SoundLab/420557.mp3",
+      "high": {
+        "p10": -47.47,
+        "share": 0.0326
+      },
+      "kind": "lab",
+      "levelDB": -31.14,
+      "low": {
+        "p10": -33.98,
+        "share": 0.7495
+      },
+      "mid": {
+        "p10": -40.74,
+        "share": 0.1501
+      }
+    },
+    "lab.433690": {
+      "file": "SoundLab/433690.mp3",
+      "high": {
+        "p10": -56.7,
+        "share": 0.5187
+      },
+      "kind": "lab",
+      "levelDB": -33.74,
+      "low": {
+        "p10": -67.27,
+        "share": 0.0088
+      },
+      "mid": {
+        "p10": -63.24,
+        "share": 0.0586
+      }
+    },
+    "lab.435147": {
+      "file": "SoundLab/435147.mp3",
+      "high": {
+        "p10": -74.57,
+        "share": 0.0005
+      },
+      "kind": "lab",
+      "levelDB": -26.75,
+      "low": {
+        "p10": -39.1,
+        "share": 0.45
+      },
+      "mid": {
+        "p10": -65.3,
+        "share": 0.0013
+      }
+    },
+    "lab.437337": {
+      "file": "SoundLab/437337.mp3",
+      "high": {
+        "p10": -81.43,
+        "share": 0.0014
+      },
+      "kind": "lab",
+      "levelDB": -31.97,
+      "low": {
+        "p10": -43.64,
+        "share": 0.7845
+      },
+      "mid": {
+        "p10": -61.66,
+        "share": 0.2125
+      }
+    },
+    "lab.443338": {
+      "file": "SoundLab/443338.mp3",
+      "high": {
+        "p10": -38.09,
+        "share": 0.0297
+      },
+      "kind": "lab",
+      "levelDB": -22.44,
+      "low": {
+        "p10": -41.77,
+        "share": 0.0141
+      },
+      "mid": {
+        "p10": -42.34,
+        "share": 0.0115
+      }
+    },
+    "lab.451225": {
+      "file": "SoundLab/451225.mp3",
+      "high": {
+        "p10": -51.32,
+        "share": 0.0196
+      },
+      "kind": "lab",
+      "levelDB": -31.65,
+      "low": {
+        "p10": -33.53,
+        "share": 0.8241
+      },
+      "mid": {
+        "p10": -41.75,
+        "share": 0.1383
+      }
+    },
+    "lab.454340": {
+      "file": "SoundLab/454340.mp3",
+      "high": {
+        "p10": -39.94,
+        "share": 0.2657
+      },
+      "kind": "lab",
+      "levelDB": -31.87,
+      "low": {
+        "p10": -41.75,
+        "share": 0.2175
+      },
+      "mid": {
+        "p10": -37.37,
+        "share": 0.4726
+      }
+    },
+    "lab.455732": {
+      "file": "SoundLab/455732.mp3",
+      "high": {
+        "p10": -63.13,
+        "share": 0.0122
+      },
+      "kind": "lab",
+      "levelDB": -31.87,
+      "low": {
+        "p10": -39.25,
+        "share": 0.7395
+      },
+      "mid": {
+        "p10": -53.58,
+        "share": 0.05
+      }
+    },
+    "lab.455820": {
+      "file": "SoundLab/455820.mp3",
+      "high": {
+        "p10": -57.18,
+        "share": 0.0015
+      },
+      "kind": "lab",
+      "levelDB": -25.95,
+      "low": {
+        "p10": -36.07,
+        "share": 0.1337
+      },
+      "mid": {
+        "p10": -50.95,
+        "share": 0.009
+      }
+    },
+    "lab.456092": {
+      "file": "SoundLab/456092.mp3",
+      "high": {
+        "p10": -56.29,
+        "share": 0.0011
+      },
+      "kind": "lab",
+      "levelDB": -26.05,
+      "low": {
+        "p10": -28.38,
+        "share": 0.7909
+      },
+      "mid": {
+        "p10": -48.93,
+        "share": 0.0061
+      }
+    },
+    "lab.460416": {
+      "file": "SoundLab/460416.mp3",
+      "high": {
+        "p10": -85.09,
+        "share": 0.0
+      },
+      "kind": "lab",
+      "levelDB": -30.45,
+      "low": {
+        "p10": -34.92,
+        "share": 0.9994
+      },
+      "mid": {
+        "p10": -67.76,
+        "share": 0.0003
+      }
+    },
+    "lab.470600": {
+      "file": "SoundLab/470600.mp3",
+      "high": {
+        "p10": -39.98,
+        "share": 0.5607
+      },
+      "kind": "lab",
+      "levelDB": -33.74,
+      "low": {
+        "p10": -45.49,
+        "share": 0.0985
+      },
+      "mid": {
+        "p10": -45.72,
+        "share": 0.2152
+      }
+    },
+    "lab.474288": {
+      "file": "SoundLab/474288.mp3",
+      "high": {
+        "p10": -40.14,
+        "share": 0.2008
+      },
+      "kind": "lab",
+      "levelDB": -31.87,
+      "low": {
+        "p10": -39.91,
+        "share": 0.2364
+      },
+      "mid": {
+        "p10": -36.39,
+        "share": 0.4876
+      }
+    },
+    "lab.476851": {
+      "file": "SoundLab/476851.mp3",
+      "high": {
+        "p10": -37.86,
+        "share": 0.3901
+      },
+      "kind": "lab",
+      "levelDB": -31.84,
+      "low": {
+        "p10": -58.88,
+        "share": 0.003
+      },
+      "mid": {
+        "p10": -36.41,
+        "share": 0.5828
+      }
+    },
+    "lab.478414": {
+      "file": "SoundLab/478414.mp3",
+      "high": {
+        "p10": -53.3,
+        "share": 0.0233
+      },
+      "kind": "lab",
+      "levelDB": -31.86,
+      "low": {
+        "p10": -37.03,
+        "share": 0.7175
+      },
+      "mid": {
+        "p10": -42.28,
+        "share": 0.249
+      }
+    },
+    "lab.483573": {
+      "file": "SoundLab/483573.mp3",
+      "high": {
+        "p10": -61.95,
+        "share": 0.0003
+      },
+      "kind": "lab",
+      "levelDB": -24.35,
+      "low": {
+        "p10": -39.68,
+        "share": 0.0441
+      },
+      "mid": {
+        "p10": -55.92,
+        "share": 0.0011
+      }
+    },
+    "lab.488032": {
+      "file": "SoundLab/488032.mp3",
+      "high": {
+        "p10": -52.82,
+        "share": 0.0167
+      },
+      "kind": "lab",
+      "levelDB": -31.64,
+      "low": {
+        "p10": -35.9,
+        "share": 0.5775
+      },
+      "mid": {
+        "p10": -39.24,
+        "share": 0.2837
+      }
+    },
+    "lab.501243": {
+      "file": "SoundLab/501243.mp3",
+      "high": {
+        "p10": -41.22,
+        "share": 0.1069
+      },
+      "kind": "lab",
+      "levelDB": -29.74,
+      "low": {
+        "p10": -35.71,
+        "share": 0.3868
+      },
+      "mid": {
+        "p10": -38.35,
+        "share": 0.2159
+      }
+    },
+    "lab.504930": {
+      "file": "SoundLab/504930.mp3",
+      "high": {
+        "p10": -62.09,
+        "share": 0.0044
+      },
+      "kind": "lab",
+      "levelDB": -30.94,
+      "low": {
+        "p10": -34.14,
+        "share": 0.9668
+      },
+      "mid": {
+        "p10": -53.4,
+        "share": 0.0164
+      }
+    },
+    "lab.509950": {
+      "file": "SoundLab/509950.mp3",
+      "high": {
+        "p10": -65.8,
+        "share": 0.0025
+      },
+      "kind": "lab",
+      "levelDB": -31.85,
+      "low": {
+        "p10": -36.64,
+        "share": 0.8214
+      },
+      "mid": {
+        "p10": -52.05,
+        "share": 0.0382
+      }
+    },
+    "lab.515859": {
+      "file": "SoundLab/515859.mp3",
+      "high": {
+        "p10": -65.02,
+        "share": 0.0001
+      },
+      "kind": "lab",
+      "levelDB": -25.75,
+      "low": {
+        "p10": -40.36,
+        "share": 0.0452
+      },
+      "mid": {
+        "p10": -53.5,
+        "share": 0.002
+      }
+    },
+    "lab.522299": {
+      "file": "SoundLab/522299.mp3",
+      "high": {
+        "p10": -54.63,
+        "share": 0.0035
+      },
+      "kind": "lab",
+      "levelDB": -27.85,
+      "low": {
+        "p10": -33.13,
+        "share": 0.4103
+      },
+      "mid": {
+        "p10": -42.95,
+        "share": 0.1471
+      }
+    },
+    "lab.541117": {
+      "file": "SoundLab/541117.mp3",
+      "high": {
+        "p10": -60.31,
+        "share": 0.0126
+      },
+      "kind": "lab",
+      "levelDB": -31.86,
+      "low": {
+        "p10": -37.03,
+        "share": 0.6172
+      },
+      "mid": {
+        "p10": -50.01,
+        "share": 0.0807
+      }
+    },
+    "lab.556932": {
+      "file": "SoundLab/556932.mp3",
+      "high": {
+        "p10": -57.64,
+        "share": 0.4211
+      },
+      "kind": "lab",
+      "levelDB": -32.92,
+      "low": {
+        "p10": -85.04,
+        "share": 0.0114
+      },
+      "mid": {
+        "p10": -59.83,
+        "share": 0.2335
+      }
+    },
+    "lab.564436": {
+      "file": "SoundLab/564436.mp3",
+      "high": {
+        "p10": -44.53,
+        "share": 0.0464
+      },
+      "kind": "lab",
+      "levelDB": -29.94,
+      "low": {
+        "p10": -35.8,
+        "share": 0.4047
+      },
+      "mid": {
+        "p10": -41.98,
+        "share": 0.0902
+      }
+    },
+    "lab.567356": {
+      "file": "SoundLab/567356.mp3",
+      "high": {
+        "p10": -68.68,
+        "share": 0.0011
+      },
+      "kind": "lab",
+      "levelDB": -28.95,
+      "low": {
+        "p10": -44.43,
+        "share": 0.1499
+      },
+      "mid": {
+        "p10": -57.46,
+        "share": 0.0089
+      }
+    },
+    "lab.629136": {
+      "file": "SoundLab/629136.mp3",
+      "high": {
+        "p10": -96.09,
+        "share": 0.0293
+      },
+      "kind": "lab",
+      "levelDB": -32.94,
+      "low": {
+        "p10": -77.58,
+        "share": 0.1481
+      },
+      "mid": {
+        "p10": -76.62,
+        "share": 0.7941
+      }
+    },
+    "lab.808032": {
+      "file": "SoundLab/808032.mp3",
+      "high": {
+        "p10": -67.13,
+        "share": 0.0003
+      },
+      "kind": "lab",
+      "levelDB": -31.15,
+      "low": {
+        "p10": -32.83,
+        "share": 0.944
+      },
+      "mid": {
+        "p10": -51.56,
+        "share": 0.0107
+      }
+    },
+    "lab.827530": {
+      "file": "SoundLab/827530.mp3",
+      "high": {
+        "p10": -64.53,
+        "share": 0.0084
+      },
+      "kind": "lab",
+      "levelDB": -29.85,
+      "low": {
+        "p10": -45.54,
+        "share": 0.5268
+      },
+      "mid": {
+        "p10": -54.72,
+        "share": 0.068
+      }
+    },
+    "lab.98794": {
+      "file": "SoundLab/98794.mp3",
+      "high": {
+        "p10": -45.83,
+        "share": 0.5266
+      },
+      "kind": "lab",
+      "levelDB": -35.8,
+      "low": {
+        "p10": -50.17,
+        "share": 0.1189
+      },
+      "mid": {
+        "p10": -50.84,
+        "share": 0.1569
+      }
+    },
+    "mask.breath_01_leaves": {
+      "file": "Soundscapes/Masks/breath_01_leaves.m4a",
+      "high": {
+        "p10": -58.81,
+        "share": 0.0027
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -37.44,
+        "share": 0.3519
+      },
+      "mid": {
+        "p10": -41.47,
+        "share": 0.1409
+      }
+    },
+    "mask.breath_02_shore": {
+      "file": "Soundscapes/Masks/breath_02_shore.m4a",
+      "high": {
+        "p10": -61.17,
+        "share": 0.0024
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -35.05,
+        "share": 0.8156
+      },
+      "mid": {
+        "p10": -43.05,
+        "share": 0.1346
+      }
+    },
+    "mask.breath_03_soft_rain": {
+      "file": "Soundscapes/Masks/breath_03_soft_rain.m4a",
+      "high": {
+        "p10": -65.9,
+        "share": 0.0007
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -35.5,
+        "share": 0.6265
+      },
+      "mid": {
+        "p10": -44.1,
+        "share": 0.0895
+      }
+    },
+    "mask.chew_01_soft_rain": {
+      "file": "Soundscapes/Masks/chew_01_soft_rain.m4a",
+      "high": {
+        "p10": -58.93,
+        "share": 0.0034
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -35.68,
+        "share": 0.6103
+      },
+      "mid": {
+        "p10": -42.76,
+        "share": 0.1202
+      }
+    },
+    "mask.chew_02_stream": {
+      "file": "Soundscapes/Masks/chew_02_stream.m4a",
+      "high": {
+        "p10": -52.3,
+        "share": 0.0163
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -37.02,
+        "share": 0.4692
+      },
+      "mid": {
+        "p10": -39.02,
+        "share": 0.3698
+      }
+    },
+    "mask.chew_03_leaves": {
+      "file": "Soundscapes/Masks/chew_03_leaves.m4a",
+      "high": {
+        "p10": -52.45,
+        "share": 0.0115
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -37.95,
+        "share": 0.3138
+      },
+      "mid": {
+        "p10": -39.36,
+        "share": 0.229
+      }
+    },
+    "mask.cough_01_waterfall": {
+      "file": "Soundscapes/Masks/cough_01_waterfall.m4a",
+      "high": {
+        "p10": -62.75,
+        "share": 0.001
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -36.66,
+        "share": 0.4166
+      },
+      "mid": {
+        "p10": -47.75,
+        "share": 0.0328
+      }
+    },
+    "mask.cough_02_stream": {
+      "file": "Soundscapes/Masks/cough_02_stream.m4a",
+      "high": {
+        "p10": -54.26,
+        "share": 0.011
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -36.57,
+        "share": 0.4978
+      },
+      "mid": {
+        "p10": -39.13,
+        "share": 0.3371
+      }
+    },
+    "mask.cough_03_window_rain": {
+      "file": "Soundscapes/Masks/cough_03_window_rain.m4a",
+      "high": {
+        "p10": -58.59,
+        "share": 0.0029
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -33.98,
+        "share": 0.7513
+      },
+      "mid": {
+        "p10": -44.52,
+        "share": 0.0729
+      }
+    },
+    "mask.sneeze_01_soft_rain": {
+      "file": "Soundscapes/Masks/sneeze_01_soft_rain.m4a",
+      "high": {
+        "p10": -56.7,
+        "share": 0.0057
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -35.72,
+        "share": 0.6061
+      },
+      "mid": {
+        "p10": -42.55,
+        "share": 0.1262
+      }
+    },
+    "mask.sneeze_02_waterfall": {
+      "file": "Soundscapes/Masks/sneeze_02_waterfall.m4a",
+      "high": {
+        "p10": -59.67,
+        "share": 0.002
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -36.69,
+        "share": 0.4146
+      },
+      "mid": {
+        "p10": -47.18,
+        "share": 0.0371
+      }
+    },
+    "mask.sneeze_03_window_rain": {
+      "file": "Soundscapes/Masks/sneeze_03_window_rain.m4a",
+      "high": {
+        "p10": -54.28,
+        "share": 0.0077
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -34.06,
+        "share": 0.7385
+      },
+      "mid": {
+        "p10": -43.9,
+        "share": 0.0842
+      }
+    },
+    "mask.sniff_01_soft_rain": {
+      "file": "Soundscapes/Masks/sniff_01_soft_rain.m4a",
+      "high": {
+        "p10": -57.73,
+        "share": 0.0045
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -35.7,
+        "share": 0.6073
+      },
+      "mid": {
+        "p10": -42.64,
+        "share": 0.1235
+      }
+    },
+    "mask.sniff_02_leaves": {
+      "file": "Soundscapes/Masks/sniff_02_leaves.m4a",
+      "high": {
+        "p10": -50.84,
+        "share": 0.0164
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -38.11,
+        "share": 0.3043
+      },
+      "mid": {
+        "p10": -39.09,
+        "share": 0.2451
+      }
+    },
+    "mask.sniff_03_window_rain": {
+      "file": "Soundscapes/Masks/sniff_03_window_rain.m4a",
+      "high": {
+        "p10": -55.5,
+        "share": 0.0059
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -34.04,
+        "share": 0.7422
+      },
+      "mid": {
+        "p10": -44.03,
+        "share": 0.0814
+      }
+    },
+    "mask.throat_clear_01_stream": {
+      "file": "Soundscapes/Masks/throat_clear_01_stream.m4a",
+      "high": {
+        "p10": -52.3,
+        "share": 0.0163
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -37.02,
+        "share": 0.4692
+      },
+      "mid": {
+        "p10": -39.02,
+        "share": 0.3698
+      }
+    },
+    "mask.throat_clear_02_waterfall": {
+      "file": "Soundscapes/Masks/throat_clear_02_waterfall.m4a",
+      "high": {
+        "p10": -64.68,
+        "share": 0.0006
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -36.65,
+        "share": 0.4179
+      },
+      "mid": {
+        "p10": -48.21,
+        "share": 0.0296
+      }
+    },
+    "mask.throat_clear_03_window_rain": {
+      "file": "Soundscapes/Masks/throat_clear_03_window_rain.m4a",
+      "high": {
+        "p10": -58.59,
+        "share": 0.0029
+      },
+      "kind": "mask",
+      "levelDB": -32.0,
+      "low": {
+        "p10": -33.98,
+        "share": 0.7513
+      },
+      "mid": {
+        "p10": -44.52,
+        "share": 0.0729
+      }
+    }
+  },
+  "source": "Tona/Scripts/make_pitch_fit.py",
+  "version": 1
+}
