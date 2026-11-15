@@ -1,0 +1,122 @@
+# Kopierad från Misoki: Misoki/Resources/Soundscapes/Lab/CREDITS.txt @ 2c4107c7
+Tona sound lab sounds
+
+77 sounds from freesound.org, every one marked CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). No attribution is
+required; it is kept here for traceability. Each file was cut from the
+Freesound preview into a seamless loop (texture) or one short gesture
+(event) at 48 kHz by Misoki's sound lab (its process.py), and ships unchanged
+in the app, in its SoundLab folder (Tona/Resources/SoundLab). Tona's sound
+library offers the loops; the short gestures ship but are not offered.
+
+Format: <file>  <Swedish name>  |  "<Freesound title>" by <author>, <url>, <licence>
+
+Regn
+----
+158692.mp3  Regn genom fönster  |  "Distant Thunder and Rain from Half Open Window 1.aif" by RutgerMuller, https://freesound.org/s/158692/, CC0 1.0
+501243.mp3  Stilla regn  |  "Gentle Rain.wav" by shelbyshark, https://freesound.org/s/501243/, CC0 1.0
+251233.mp3  Regn på tält  |  "In the Tent - Rain" by pulswelle, https://freesound.org/s/251233/, CC0 1.0
+
+Vatten
+------
+488032.mp3  Fontän  |  "Fountain_02.wav" by BenDrain, https://freesound.org/s/488032/, CC0 1.0
+231536.mp3  Porlande bäck  |  "Creek 06 (loop)" by VKProduktion, https://freesound.org/s/231536/, CC0 1.0
+474288.mp3  Kluckande bäck  |  "Babbling Brook" by mycompasstv, https://freesound.org/s/474288/, CC0 1.0
+454340.mp3  Litet vattenfall  |  "waterfall small or water fountain splashy close stream into water.flac" by kyles, https://freesound.org/s/454340/, CC0 1.0
+504930.mp3  Bubblande vatten  |  "Dry Ice Bubbling in Water" by unfa, https://freesound.org/s/504930/, CC0 1.0
+433690.mp3  Vattenspridare  |  "sprinkler field recording" by Garuda1982, https://freesound.org/s/433690/, CC0 1.0
+827530.mp3  Havsvågor  |  "Ocean_coast_04_092025_0659AM" by YevgVerh, https://freesound.org/s/827530/, CC0 1.0
+420557.mp3  Rinnande å  |  "River_02.wav" by MarcMatthewsMusic, https://freesound.org/s/420557/, CC0 1.0
+
+Vind och fläktar
+----------------
+515859.mp3  Luftkonditionering  |  "Air Conditioner Fan Hum.wav" by LilMati, https://freesound.org/s/515859/, CC0 1.0
+20350.mp3  Takfläkt  |  "ceiling fan outdoor.wav" by cognito perceptu, https://freesound.org/s/20350/, CC0 1.0
+483573.mp3  Dovt brum  |  "Air Conditioner on a Camping place" by mirko111, https://freesound.org/s/483573/, CC0 1.0
+166014.mp3  Ventilation  |  "Ambient Industrial Ventilation Soundscape" by amenhotepIV, https://freesound.org/s/166014/, CC0 1.0
+383344.mp3  Hårfön  |  "Blow Dryer Hair Dryer Sound Effect Free High Quality Sound FX" by deleted_user_7146007, https://freesound.org/s/383344/, CC0 1.0
+456092.mp3  Flygplanskabin  |  "Airplane cabin ambience / atmosphere Airbus A330-300" by FillSoko, https://freesound.org/s/456092/, CC0 1.0
+567356.mp3  Vindbyar  |  "200509 Wind, window, cold gusts, moan, whistle, 1pm.wav" by TRP, https://freesound.org/s/567356/, CC0 1.0
+451225.mp3  Vind i träd  |  "wind through trees heavy white noisy +distant highway.flac" by kyles, https://freesound.org/s/451225/, CC0 1.0
+
+Hemma
+-----
+470600.mp3  Dusch  |  "shower running and stopping then water drain" by mrrap4food, https://freesound.org/s/470600/, CC0 1.0
+239639.mp3  Stekt bacon  |  "BACON FRYING SIZZLE POP.wav" by applauseav, https://freesound.org/s/239639/, CC0 1.0
+168651.mp3  Badkar som fylls  |  "BathFill.wav" by 0XMUSEX0, https://freesound.org/s/168651/, CC0 1.0
+338115.mp3  Kylskåp  |  "Residential kitchen roomtone, refrigerator fridge hum.wav" by SpliceSound, https://freesound.org/s/338115/, CC0 1.0
+192353.mp3  Diskmaskin  |  "Bosch Dishwasher Motor - Base of Machine Close.wav" by aaronstar, https://freesound.org/s/192353/, CC0 1.0
+182011.mp3  Tvättmaskin  |  "washing machine, centrifugue" by ohrpilot, https://freesound.org/s/182011/, CC0 1.0
+98794.mp3  Socker som hälls  |  "pouring sugar.wav" by davahey, https://freesound.org/s/98794/, CC0 1.0
+
+Maskiner
+--------
+133099.mp3  Ångtåg inifrån  |  "Steam Train Interior.MP3" by allh, https://freesound.org/s/133099/, CC0 1.0
+329546.mp3  Datorfläkt  |  "Computer_Tower_Fan_Front.wav" by ivolipa, https://freesound.org/s/329546/, CC0 1.0
+263996.mp3  Vinylknaster  |  "Vinyl snap, crackle and pop" by deleted_user_2906614, https://freesound.org/s/263996/, CC0 1.0
+443338.mp3  Kassettbrus  |  "TAPE HISS Sonab c500 A" by foad, https://freesound.org/s/443338/, CC0 1.0
+161083.mp3  Radiobrus  |  "radio_static.wav" by jascha23, https://freesound.org/s/161083/, CC0 1.0
+363721.mp3  Datorhall  |  "Computer Room" by LilMati, https://freesound.org/s/363721/, CC0 1.0
+
+Människor och platser
+---------------------
+541117.mp3  Kontor  |  "Office ambience.wav" by Chelly01, https://freesound.org/s/541117/, CC0 1.0
+509950.mp3  Kafé  |  "Bustling Cafe Ambience" by Talitha5, https://freesound.org/s/509950/, CC0 1.0
+394678.mp3  Restaurang  |  "ambience - restaurant.WAV" by soundtracvkradio, https://freesound.org/s/394678/, CC0 1.0
+455732.mp3  Bar  |  "crowd int murmur bar pub comedy club roomy NYC.flac" by kyles, https://freesound.org/s/455732/, CC0 1.0
+478414.mp3  Applåder  |  "Concert audience applause 1" by thaighaudio, https://freesound.org/s/478414/, CC0 1.0
+408514.mp3  Bibliotek  |  "Library AMB.wav" by PasekaM, https://freesound.org/s/408514/, CC0 1.0
+455820.mp3  Stadspark  |  "park city urban small winter birds light traffic distant seagulls Montreal, Canada.flac" by kyles, https://freesound.org/s/455820/, CC0 1.0
+316781.mp3  Köpcentrum  |  "Shopping mall.wav" by Blahoslav, https://freesound.org/s/316781/, CC0 1.0
+237999.mp3  Tågstation  |  "Train Station ambience" by eaglechopper, https://freesound.org/s/237999/, CC0 1.0
+117618.mp3  Hotellobby  |  "Hotel lobby - large open plan.wav" by soundmary, https://freesound.org/s/117618/, CC0 1.0
+
+Klang och toner
+---------------
+449952.mp3  Klangskål  |  "Singing Bowl Female Overtone" by steffcaffrey, https://freesound.org/s/449952/, CC0 1.0
+437337.mp3  Vindspel  |  "Wind chimes 1" by giddster, https://freesound.org/s/437337/, CC0 1.0
+460416.mp3  Kristallskålar  |  "Serene Crystal Singing Bowls" by RedwoodRunner, https://freesound.org/s/460416/, CC0 1.0
+735855.mp3  Gong  |  "French gong 2" by Logicogonist, https://freesound.org/s/735855/, CC0 1.0
+165331.mp3  Rörklocka  |  "Tubular Bell of Death" by ani_music, https://freesound.org/s/165331/, CC0 1.0
+195355.mp3  Speldosa  |  "Music Box" by jmggs@hotmail.com, https://freesound.org/s/195355/, CC0 1.0
+263885.mp3  Kalimba  |  "Kalimba" by JarredGibb, https://freesound.org/s/263885/, CC0 1.0
+382286.mp3  Glasharpa  |  "Glass Harp.wav" by BeeProductive, https://freesound.org/s/382286/, CC0 1.0
+435074.mp3  Tibetanska cymbaler  |  "Tingsha Cymbal" by steffcaffrey, https://freesound.org/s/435074/, CC0 1.0
+
+Musik
+-----
+808032.mp3  Svävande kör  |  "Ambient F Sharp Minor Ethereal Choir Pad 1" by deadrobotmusic, https://freesound.org/s/808032/, CC0 1.0
+435147.mp3  Mörk klang  |  "Ambient Drone 21.07.2018.wav" by kickhat, https://freesound.org/s/435147/, CC0 1.0
+278903.mp3  Körsång  |  "Guardians Of Limbo: Magnus Choir VST, VST3, Audio Unit Preset by Syntheway" by syntheway, https://freesound.org/s/278903/, CC0 1.0
+218524.mp3  Filmisk ton  |  "Movie Swell 2" by jordivburgel, https://freesound.org/s/218524/, CC0 1.0
+578805.mp3  Orgelackord  |  "Organ Sting" by nomiqbomi, https://freesound.org/s/578805/, CC0 1.0
+436129.mp3  Harpa  |  "Harp Glissando Down.aiff" by Cunningar0807, https://freesound.org/s/436129/, CC0 1.0
+206065.mp3  Mjuka ackord  |  "soft_chords_F#.wav" by JetSmith88, https://freesound.org/s/206065/, CC0 1.0
+
+Rytm och slagverk
+-----------------
+556932.mp3  Shaker  |  "shaker_percussion 85bpm.wav" by DWAA, https://freesound.org/s/556932/, CC0 1.0
+476851.mp3  Regnstav  |  "Rainstick 39 sec.aiff" by AncientOracle, https://freesound.org/s/476851/, CC0 1.0
+361891.mp3  Trumvispar  |  "Snaredrum vintage Lefima Brushes and Sticks.mp3" by UNeieP16, https://freesound.org/s/361891/, CC0 1.0
+39664.mp3  Cymbalsvep  |  "Cymbal Swish Short.wav" by markgia, https://freesound.org/s/39664/, CC0 1.0
+699895.mp3  Tamburin  |  "Tambourine Shakes or Roll" by brunoboselli, https://freesound.org/s/699895/, CC0 1.0
+629136.mp3  Lugn takt  |  "Funky Lofi Hat Loop 88 BPM.wav" by holizna, https://freesound.org/s/629136/, CC0 1.0
+
+Ljudeffekter
+------------
+486234.mp3  Kort svisch  |  "Whoosh For Whip Zoom" by BennettFilmTeacher, https://freesound.org/s/486234/, CC0 1.0
+218354.mp3  Svällande ton  |  "Movie Short Swell" by jordivburgel, https://freesound.org/s/218354/, CC0 1.0
+685256.mp3  Stigande svep  |  "Riser sound effect short.wav" by syntheffects, https://freesound.org/s/685256/, CC0 1.0
+211624.mp3  Trollstavsglitter  |  "Magic Wand Glitter" by qubodup, https://freesound.org/s/211624/, CC0 1.0
+361704.mp3  Glasskimmer  |  "Shimmer glass" by Dasgoat, https://freesound.org/s/361704/, CC0 1.0
+578803.mp3  Gnistor  |  "Sparkle" by nomiqbomi, https://freesound.org/s/578803/, CC0 1.0
+683096.mp3  Luftigt svisch  |  "Woosh" by florianreichelt, https://freesound.org/s/683096/, CC0 1.0
+462095.mp3  Stjärnglitter  |  "Sparkling Star 01.wav" by LilMati, https://freesound.org/s/462095/, CC0 1.0
+
+Natur
+-----
+191454.mp3  Prasslande löv  |  "Leaves rustling.wav" by leah15, https://freesound.org/s/191454/, CC0 1.0
+522299.mp3  Syrsor  |  "Crickets At Night - Raw sound" by Defelozedd94, https://freesound.org/s/522299/, CC0 1.0
+564436.mp3  Skog  |  "Forest Ambience 1.wav" by Fester993, https://freesound.org/s/564436/, CC0 1.0
+400900.mp3  Lägereld  |  "Campfire 2_01.aif" by bobv2, https://freesound.org/s/400900/, CC0 1.0
+146436.mp3  Torrt gräs i vind  |  "Dry grass rustling in the wind, in the desert of Chile." by felix.blume, https://freesound.org/s/146436/, CC0 1.0

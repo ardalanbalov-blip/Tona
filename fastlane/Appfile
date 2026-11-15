@@ -1,0 +1,10 @@
+# Kopierad från Misoki: fastlane/Appfile @ 2c4107c7
+# Appfile för Tona.
+#
+# Bundle id (com.enovira.tona) skickas som parameter från lanen :tona till
+# private_lane :upload_app i Fastfile. Sätt inte `app_identifier` eller
+# `apple_id` här.
+
+# Team ID används i build-inställningar (DEVELOPMENT_TEAM). Enoviras
+# Apple-team, samma som Misoki.
+team_id "RT4YH5YK67"

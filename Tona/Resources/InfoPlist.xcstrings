@@ -1,0 +1,174 @@
+{
+  "sourceLanguage" : "sv",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Privacy - Microphone Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona verwendet das Mikrofon nur, um zu messen, wie laut es im Raum ist, damit sich der Klang anpassen kann. Nichts wird aufgenommen, gespeichert oder gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona uses the microphone only to measure how loud it is in the room, so the sound can follow along. Nothing is recorded, saved or sent."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona usa el micrófono solo para medir cuánto ruido hay en la habitación, de modo que el sonido pueda adaptarse. No se graba, no se guarda ni se envía nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona utilise le micro uniquement pour mesurer le niveau sonore de la pièce, afin que le son puisse s'adapter. Rien n'est enregistré, ni conservé, ni envoyé."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona gebruikt de microfoon alleen om te meten hoe luid het in de kamer is, zodat het geluid zich kan aanpassen. Er wordt niets opgenomen, bewaard of verstuurd."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona använder mikrofonen bara för att mäta hur högt det är i rummet, så att ljudet kan följa med. Inget spelas in, sparas eller skickas."
+          }
+        }
+      }
+    },
+    "NSMotionUsageDescription" : {
+      "comment" : "Privacy - Motion Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona verwendet die Bewegungssensoren deiner Kopfhörer, damit der räumliche Klang an seinem Platz bleibt, wenn du den Kopf drehst. Nichts wird gespeichert oder gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona uses your headphones' motion sensors to keep the spatial sound in place when you turn your head. Nothing is saved or sent."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona usa los sensores de movimiento de tus auriculares para que el sonido espacial se mantenga en su sitio cuando giras la cabeza. No se guarda ni se envía nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona utilise les capteurs de mouvement de vos écouteurs pour que le son spatial reste en place quand vous tournez la tête. Rien n'est conservé ni envoyé."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona gebruikt de bewegingssensoren van je koptelefoon om het ruimtelijke geluid op zijn plek te houden als je je hoofd draait. Er wordt niets bewaard of verstuurd."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona använder hörlurarnas rörelsesensorer för att hålla det rumsliga ljudet stilla när du vrider på huvudet. Inget sparas eller skickas."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

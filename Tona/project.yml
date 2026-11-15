@@ -1,0 +1,236 @@
+# Mönster från Misoki: Misoki/project.yml @ 2c4107c7
+# XcodeGen spec för Tona.
+#
+# Projektet genereras INUTI Tona/-mappen så att alla källpaths kan
+# vara relativa till Tona/ och matcha SRCROOT.
+#
+# Regenerera:
+#   python3 scripts/gen_pbxproj.py --app Tona
+#   (= xcodegen generate --spec Tona/project.yml --project Tona)
+#
+# Reglerna i rotens AGENTS.md gäller:
+#   * Redigera aldrig den genererade `Tona/Tona.xcodeproj/project.pbxproj`
+#     för hand — ändringar skrivs över nästa körning.
+#   * Signering är alltid Manual i Release. `DEVELOPMENT_TEAM` injiceras via
+#     CI (`xcargs`).
+#
+# Resources/Info.plist is generated from `info.properties` below and is also
+# committed, because the Python checks in Scripts/ read it: change both
+# together (Scripts/test_excluded_subsystems.py compares them).
+#
+# The source lists are written in block form (`      - path: X`, indent 6):
+# Scripts/localization_audit.py reads this file as text and only understands
+# that form. The widget extension (M3) is added to this file as its own
+# target, not through an include.
+
+name: Tona
+
+options:
+  bundleIdPrefix: com.enovira
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  xcodeVersion: "26.0"
+  minimumXcodeGenVersion: "2.42.0"
+  groupSortPosition: top
+  defaultConfig: Release
+  # Keep XcodeGen's default preset settings — `none` drops sensible
+  # defaults like PRODUCT_NAME = $(TARGET_NAME), which makes the archive
+  # output to `Applications/.app` (empty name).
+  settingPresets: all
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.10"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # The audio code copied from Misoki is not audited for Swift 6 isolation
+    # (AVAudioEngine and friends are not Sendable). Every escape is listed in
+    # Scripts/concurrency_escapes.json instead.
+    SWIFT_STRICT_CONCURRENCY: minimal
+    SWIFT_ENABLE_EXPLICIT_MODULES: NO
+    DEVELOPMENT_TEAM: RT4YH5YK67
+  configs:
+    Debug:
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG"
+      CODE_SIGN_STYLE: Automatic
+    Release:
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      CODE_SIGN_STYLE: Manual
+      CODE_SIGN_IDENTITY: "Apple Distribution"
+
+configs:
+  Debug: debug
+  Release: release
+
+# Tona has no third-party dependencies at all (no Swift packages).
+
+targets:
+  Tona:
+    type: application
+    platform: iOS
+    sources:
+      # Markdown is internal documentation, never an app resource: every
+      # source folder of the app excludes it, and nothing loads an .md at
+      # runtime. It also keeps Xcode's flattened Copy Bundle Resources phase
+      # from producing several Tona.app/README.md.
+      # Features/ (the screens) is added here in M2, when the folder exists:
+      # XcodeGen stops on a source path that does not exist.
+      - path: App
+        excludes: ["**/*.md"]
+      - path: Core
+        excludes: ["**/*.md"]
+      - path: DesignSystem
+        excludes: ["**/*.md"]
+      - path: Utilities
+        excludes: ["**/*.md"]
+      # Exposes Core/Audio/TonaCrashGuard.h (ObjC++ wrappers for the
+      # AVAudioEngine calls that can raise an NSException) to Swift.
+      - path: Tona-Bridging-Header.h
+      - path: Resources
+        excludes:
+          - "Info.plist"
+          - "Tona.entitlements"
+          - "**/*.md"
+          # Tooling and research file types never ship, wherever they land
+          # under Resources. The post-build check below stops the build if
+          # one reaches the bundle anyway.
+          - "**/*.py"
+          - "**/*.wav"
+          - "**/*.zip"
+          # Exclude the whole Soundscapes tree from the recursive Resources
+          # group. Otherwise every file is flattened into the bundle root AND
+          # added through the folder reference below (double inclusion). The
+          # folder reference is the only thing that includes them; the
+          # recorded sounds are read with their subfolders.
+          - "Soundscapes"
+          - "Soundscapes/**"
+          # The sound lab's MP3s are added once, below, as a folder reference.
+          - "SoundLab"
+          - "SoundLab/**"
+      # Soundscapes folder reference — MUST be a folder reference
+      # (type: folder) so Bundle.main.url(...subdirectory:) finds the files.
+      - path: Resources/Soundscapes
+        type: folder
+      # The sound lab's 77 CC0 MP3s, a folder reference too, so they sit in
+      # the bundle's SoundLab folder; their catalogue (lab.json) and
+      # CREDITS.txt stay in Soundscapes/Lab.
+      - path: Resources/SoundLab
+        type: folder
+    postBuildScripts:
+      # Fails the build when tooling or research files reach the top level of
+      # the app bundle. It only reads the bundle, never changes it, and does
+      # not look inside Frameworks, PlugIns, Soundscapes or SoundLab. An MP3
+      # there is a sound lab file that left the SoundLab folder reference
+      # (Resources/SoundLab). Tona ships no models, so a model file is an
+      # error too.
+      - name: Fail if research files reached the app bundle
+        shell: /bin/sh
+        script: |
+          set -eu
+          bundle="$TARGET_BUILD_DIR/$WRAPPER_NAME"
+          if [ ! -d "$bundle" ]; then
+            echo "error: app bundle not found at $bundle"
+            exit 1
+          fi
+          found=0
+          for path in "$bundle"/*; do
+            [ -e "$path" ] || continue
+            name="$(/usr/bin/basename "$path")"
+            case "$name" in
+              *.py|*.pyc|*.md|*.wav|*.zip)
+                echo "error: research file in the app bundle: $name (see the Resources excludes in Tona/project.yml)"
+                found=1 ;;
+              *.mp3)
+                echo "error: MP3 at the top of the app bundle: $name (Resources/SoundLab must stay a folder reference, see Tona/project.yml)"
+                found=1 ;;
+              *.onnx|*.mlmodel|*.mlmodelc|*.mlpackage)
+                echo "error: model file in the app bundle: $name (Tona ships no models)"
+                found=1 ;;
+            esac
+          done
+          if [ "$found" -ne 0 ]; then
+            exit 1
+          fi
+          mkdir -p "$DERIVED_FILE_DIR"
+          touch "$DERIVED_FILE_DIR/bundle-contents-checked.stamp"
+        inputFiles:
+          - "$TARGET_BUILD_DIR/$EXECUTABLE_PATH"
+        outputFiles:
+          - "$DERIVED_FILE_DIR/bundle-contents-checked.stamp"
+        basedOnDependencyAnalysis: false
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleName: Tona
+        CFBundleDisplayName: Tona
+        CFBundleLocalizations: [sv, en, de, nl, es, fr]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSRequiresIPhoneOS: true
+        # The microphone only feeds the room level meter (Följ rummet).
+        # Translations: Resources/InfoPlist.xcstrings.
+        NSMicrophoneUsageDescription: "Tona använder mikrofonen bara för att mäta hur högt det är i rummet, så att ljudet kan följa med. Inget spelas in, sparas eller skickas."
+        # Head tracking for the spatial sound (Naturlig rymd) with headphones.
+        NSMotionUsageDescription: "Tona använder hörlurarnas rörelsesensorer för att hålla det rumsliga ljudet stilla när du vrider på huvudet. Inget sparas eller skickas."
+        # Sound keeps playing with the screen locked. Nothing else runs in
+        # the background.
+        UIBackgroundModes: [audio]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # No UIUserInterfaceStyle: the app follows light/dark.
+    entitlements:
+      path: Resources/Tona.entitlements
+    settings:
+      base:
+        PRODUCT_NAME: Tona
+        # The post-build check above lists the whole bundle folder, which
+        # Xcode's user-script sandbox does not allow for a script that only
+        # declares the executable as its input. This exception is scoped to
+        # the Tona target and its read-only check.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.enovira.tona
+        SDKROOT: iphoneos
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_EMIT_LOC_STRINGS: YES
+        CLANG_ENABLE_MODULES: YES
+        SWIFT_OBJC_BRIDGING_HEADER: Tona-Bridging-Header.h
+        CLANG_CXX_LANGUAGE_STANDARD: "gnu++17"
+        CLANG_ENABLE_OBJC_ARC: YES
+        # PROVISIONING_PROFILE_SPECIFIER is written at build time to an
+        # xcconfig file by the Fastfile (with an [sdk=iphoneos*] conditional)
+        # so CI can pick the real profile name.
+
+  TonaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ../TonaTests
+        excludes: ["**/*.md"]
+    dependencies:
+      - target: Tona
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.enovira.tona.tests
+        IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Tona.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tona"
+
+schemes:
+  Tona:
+    build:
+      targets:
+        Tona: all
+        TonaTests: [test]
+    test:
+      targets: [TonaTests]

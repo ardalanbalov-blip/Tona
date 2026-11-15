@@ -1,0 +1,12 @@
+{
+  "about": "Every nonisolated(unsafe) and @unchecked Sendable in the Tona app target, with the rule that makes it safe. The compiler checks none of them (SWIFT_STRICT_CONCURRENCY minimal). status: locked (a lock guards the state), atomic, queue (one serial queue), immutable (nothing mutable after init), timing (safe only because of when it is written, for example a value swapped while the audio graph is stopped). The escape must be on the same line as its var/let or class/struct declaration. test_concurrency_escapes.py fails on an escape that is not listed here or a listed one that is gone. Add a new escape only with its invariant, and prefer a lock, an Atomic or the main actor.",
+  "escapes": [
+    {
+      "file": "Core/Purchases/ListeningBuildFeatures.swift",
+      "kind": "@unchecked Sendable",
+      "symbol": "SignedEnvironment",
+      "status": "locked",
+      "invariant": "The cached environment is behind an NSLock."
+    }
+  ]
+}

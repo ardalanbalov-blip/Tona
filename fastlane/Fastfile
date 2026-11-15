@@ -1,0 +1,223 @@
+# Kopierad (utdrag) från Misoki: fastlane/Fastfile @ 2c4107c7
+# Fastfile för Tona.
+#
+# Regler:
+#   1. All logik ligger i :upload_app (private_lane). Den publika lanen :tona
+#      fyller bara i parametrarna.
+#   2. Inga byggen och inga uppladdningar utan ägarens OK (AGENTS.md).
+#      deploy-tona.yml kör lanen; ägaren startar den.
+#   3. Bump inte fastlane-versionen här. Ändra i Gemfile.
+#   4. :upload_app är kopierad från Misoki. En rättning här kan behöva göras
+#      i Misokis Fastfile också, och tvärtom (docs/misoki-kopior.md).
+
+default_platform(:ios)
+
+platform :ios do
+
+  # ────────────────────────────────────────────────────────────────────
+  # Privat lane — allt arbetet sker här. Den publika lanen anropar den med
+  # Tonas parametrar.
+  # ────────────────────────────────────────────────────────────────────
+  private_lane :upload_app do |options|
+    app_name      = options[:app_name]       or UI.user_error!(":app_name krävs")
+    scheme        = options[:scheme]         or UI.user_error!(":scheme krävs")
+    bundle_id     = options[:bundle_id]      or UI.user_error!(":bundle_id krävs")
+    project_path  = options[:project_path]   or UI.user_error!(":project_path krävs")
+    team_id       = options[:team_id]        || ENV["APPLE_TEAM_ID"] || "RT4YH5YK67"
+    export_method = options[:export_method]  || "app-store"
+    # Optional { "VARIABLE" => profile name } for an app with an extension:
+    # each target reads its own PROVISIONING_PROFILE_SPECIFIER from a
+    # variable, so the xcconfig must not force one profile onto every target.
+    # Tona needs it once the widget extension exists (M3).
+    profile_variables = options[:profile_variables] || {}
+
+    # Provisioning profiles keyed by bundle ID: the app and, from M3, its
+    # widget extension. `provisioning_profiles` must include every bundle ID
+    # that participates in the archive, the app's first.
+    provisioning_profiles = options[:provisioning_profiles]
+    if provisioning_profiles.nil? || provisioning_profiles.empty?
+      profile_name = options[:profile_name] or
+        UI.user_error!(":profile_name eller :provisioning_profiles krävs")
+      provisioning_profiles = { bundle_id => profile_name }
+    end
+
+    # App Store Connect API key. We accept either a pre-written .p8 at
+    # ASC_KEY_FILEPATH (the CI workflow writes one) or a base64-encoded
+    # .p8 in APP_STORE_CONNECT_API_KEY_BASE64 (local runs).
+    #
+    # NOTE: we avoid the name `APP_STORE_CONNECT_API_KEY_PATH` because
+    # fastlane auto-reads that env var as a *JSON config* file. Pointing
+    # it at a raw .p8 triggers a JSON parse error ("invalid number:
+    # '-----BEGIN'…") inside latest_testflight_build_number.
+    if ENV["ASC_KEY_FILEPATH"].to_s != ""
+      app_store_connect_api_key(
+        key_id:       ENV.fetch("APP_STORE_CONNECT_API_KEY_ID"),
+        issuer_id:    ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+        key_filepath: ENV.fetch("ASC_KEY_FILEPATH"),
+        in_house:     false,
+      )
+    elsif ENV["APP_STORE_CONNECT_API_KEY_BASE64"].to_s != ""
+      require "base64"
+      key_path = File.join(Dir.tmpdir, "AuthKey_#{ENV.fetch('APP_STORE_CONNECT_API_KEY_ID')}.p8")
+      File.write(key_path, Base64.decode64(ENV.fetch("APP_STORE_CONNECT_API_KEY_BASE64")))
+      app_store_connect_api_key(
+        key_id:       ENV.fetch("APP_STORE_CONNECT_API_KEY_ID"),
+        issuer_id:    ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+        key_filepath: key_path,
+        in_house:     false,
+      )
+    end
+
+    # ── Build number ──────────────────────────────────────────────────
+    # Tona has its own App Store Connect record (com.enovira.tona), so its
+    # build numbers are its own sequence and the first build is 1
+    # (initial_build_number 0 + 1).
+    #
+    # Policy: an explicit options[:build_number] (the deploy workflow's
+    # optional build_number input) wins. Otherwise ask App Store Connect
+    # for the latest build across all trains and bump by 1, with three
+    # attempts. If App Store Connect still does not answer, stop here,
+    # before the long archive: a guessed number is rejected by TestFlight
+    # only after the whole build. The record must exist before the first
+    # run, or every attempt fails.
+    requested_build = options[:build_number].to_s.strip
+    if !requested_build.empty?
+      unless requested_build.match?(/\A[1-9]\d*\z/)
+        UI.user_error!("build_number måste vara ett positivt heltal, inte #{requested_build.inspect}")
+      end
+      UI.important("Byggnummer angivet för hand: #{requested_build}")
+      build_number = requested_build.to_i
+    else
+      lookup_attempt = 0
+      begin
+        lookup_attempt += 1
+        build_number = latest_testflight_build_number(
+          app_identifier: bundle_id,
+          initial_build_number: 0,
+        ).to_i + 1
+      rescue => e
+        if lookup_attempt < 3
+          UI.important("App Store Connect svarade inte om senaste byggnumret (försök #{lookup_attempt}: #{e.message}); försöker igen.")
+          sleep(15 * lookup_attempt)
+          retry
+        end
+        UI.user_error!("App Store Connect svarade inte om senaste byggnumret (#{e.message}). Kör deployen igen, eller ange build_number (högre än det senaste i TestFlight).")
+      end
+    end
+
+    UI.message("Bygger #{app_name} (scheme=#{scheme}, build=#{build_number})")
+
+    # Per-target PROVISIONING_PROFILE_SPECIFIER is tricky from xcargs
+    # because `SETTING[sdk=iphoneos*]=value` gets mangled by shell
+    # tokenisation once it hits `xcodebuild`. Write an xcconfig file
+    # instead — xcconfig parsing handles conditional syntax natively.
+    ios_profile = provisioning_profiles.values.first.to_s
+
+    xcconfig_path = nil
+    if !ios_profile.empty?
+      xcconfig_path = File.join(Dir.tmpdir, "tona-signing.xcconfig")
+      File.open(xcconfig_path, "w") do |f|
+        f.puts "CODE_SIGN_STYLE = Manual"
+        f.puts "DEVELOPMENT_TEAM = #{team_id}"
+        # Pin both the signing identity and the profile specifier per
+        # SDK. Without CODE_SIGN_IDENTITY Xcode falls back to its
+        # default ("iOS Development"/"Apple Development") during
+        # archive validation even though we're archiving Release — see
+        # error: "No 'iOS Development' signing certificate found".
+        f.puts "CODE_SIGN_IDENTITY = Apple Distribution"
+        f.puts "CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution"
+        if profile_variables.empty?
+          f.puts "PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*] = #{ios_profile}"  unless ios_profile.empty?
+        else
+          profile_variables.each { |name, value| f.puts "#{name} = #{value}" }
+        end
+      end
+      UI.message("Wrote signing xcconfig: #{xcconfig_path}")
+    end
+
+    build_app(
+      project:       project_path,
+      scheme:        scheme,
+      configuration: "Release",
+      export_method: export_method,
+      clean:         true,
+      silent:        true,
+      # Without an explicit destination, gym defaults to
+      # "generic/platform=macOS" when the scheme contains any target
+      # marked compile-for-mac (which XcodeGen's SwiftUI app sometimes
+      # does). Pin it to iOS so archive + export go to the right SDK.
+      destination:   "generic/platform=iOS",
+      output_directory: "build/#{app_name}",
+      output_name:      "#{app_name}.ipa",
+      xcconfig:         xcconfig_path,
+      xcargs: [
+        "DEVELOPMENT_TEAM=#{team_id}",
+        "CURRENT_PROJECT_VERSION=#{build_number}",
+        "CODE_SIGN_STYLE=Manual",
+        "SWIFT_ENABLE_EXPLICIT_MODULES=NO",
+      ].join(" "),
+      export_options: {
+        method: export_method,
+        signingStyle: "manual",
+        teamID: team_id,
+        provisioningProfiles: provisioning_profiles
+      }
+    )
+
+    # gym may run with `fastlane/` as its working directory while resolving
+    # output_directory relative to the repository root. Its lane context is
+    # the authoritative path to the IPA that was actually exported.
+    exported_ipa = Actions.lane_context[SharedValues::IPA_OUTPUT_PATH].to_s
+    UI.user_error!("build_app returnerade ingen IPA-sökväg") if exported_ipa.empty?
+    ipa_path = File.expand_path(exported_ipa)
+    UI.user_error!("Exporterad IPA saknas: #{ipa_path}") unless File.file?(ipa_path)
+
+    # Fail before upload when a framework that must never be in the app has
+    # been copied into the application bundle. The archive must never leave
+    # CI in that state.
+    forbidden_frameworks = options[:forbidden_embedded_frameworks] || []
+    unless forbidden_frameworks.empty?
+      require "shellwords"
+      entries = Actions.sh("/usr/bin/unzip -Z1 #{Shellwords.escape(ipa_path)}", log: false)
+      forbidden_frameworks.each do |framework|
+        suffix = "/Frameworks/#{framework}.framework/"
+        if entries.lines.any? { |entry| entry.include?(suffix) }
+          UI.user_error!("Ogiltig IPA: #{framework}.framework är inbäddat men får inte finnas i appen")
+        end
+      end
+    end
+
+    upload_to_testflight(
+      ipa: ipa_path,
+      skip_waiting_for_build_processing: true,
+      app_identifier: bundle_id,
+    )
+  end
+
+  # ────────────────────────────────────────────────────────────────────
+  # Publik lane — den enda i Tona. Körs av .github/workflows/deploy-tona.yml.
+  # ────────────────────────────────────────────────────────────────────
+
+  desc "Build & upload Tona (iPhone) to TestFlight"
+  lane :tona do
+    # Set by deploy-tona.yml from the installed profile; the fallback is the
+    # name the profile is expected to have in Apple Developer.
+    ios_profile = ENV["TONA_PROVISIONING_PROFILE_NAME"].to_s
+    ios_profile = "Tona App Store" if ios_profile.empty?
+    # Optional manual build number from deploy-tona.yml; empty means the
+    # latest TestFlight build + 1.
+    manual_build_number = ENV["TONA_BUILD_NUMBER"].to_s
+
+    upload_app(
+      app_name:     "Tona",
+      scheme:       "Tona",
+      bundle_id:    "com.enovira.tona",
+      project_path: "Tona/Tona.xcodeproj",
+      provisioning_profiles: { "com.enovira.tona" => ios_profile },
+      # Tona has no third-party dependencies; neither of these may ever
+      # reach the IPA.
+      forbidden_embedded_frameworks: ["onnxruntime", "Sentry"],
+      build_number: manual_build_number,
+    )
+  end
+end

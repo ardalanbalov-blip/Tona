@@ -1,0 +1,65 @@
+{
+  "languages": ["en", "de", "nl", "es", "fr"],
+  "catalogs": [
+    {
+      "path": "Tona/Resources/Localizable.xcstrings",
+      "targets": [["Tona/project.yml", "Tona"]],
+      "manual_sources": true
+    },
+    {
+      "path": "Tona/Resources/InfoPlist.xcstrings",
+      "targets": []
+    }
+  ],
+  "developer_paths": [],
+  "plain_literal_allowlist": {},
+  "glossary": {
+    "modes": {
+      "Ditt ljud / SoundMode.yourSound": {"en": "Your sound", "de": "Dein Klang", "nl": "Jouw geluid", "es": "Tu sonido", "fr": "Votre son"},
+      "Det tjuter nu / SoundMode.ringingNow": {"en": "Ringing now", "de": "Es pfeift gerade", "nl": "Het piept nu", "es": "Me pitan los oídos", "fr": "Ça siffle maintenant"},
+      "Somna / SoundMode.sleep": {"en": "Sleep", "de": "Einschlafen", "nl": "Inslapen", "es": "Dormir", "fr": "S'endormir"},
+      "Fokus / SoundMode.focus": {"en": "Focus", "de": "Fokus", "nl": "Focus", "es": "Concentración", "fr": "Concentration"}
+    },
+    "tabs": {
+      "Hem": {"en": "Home", "de": "Start", "nl": "Start", "es": "Inicio", "fr": "Accueil"},
+      "Ljud": {"en": "Sounds", "de": "Klänge", "nl": "Geluiden", "es": "Sonidos", "fr": "Sons"},
+      "Dagbok": {"en": "Diary", "de": "Tagebuch", "nl": "Dagboek", "es": "Diario", "fr": "Journal"},
+      "Mer": {"en": "More", "de": "Mehr", "nl": "Meer", "es": "Más", "fr": "Plus"}
+    },
+    "terms": {
+      "tinnitus": {"en": "tinnitus", "de": "Tinnitus", "nl": "tinnitus", "es": "acúfenos", "fr": "acouphènes"},
+      "det tjuter": {"en": "it's ringing", "de": "es pfeift", "nl": "het piept", "es": "me pitan los oídos", "fr": "ça siffle"},
+      "Följ rummet": {"en": "Follow the room", "de": "Dem Raum folgen", "nl": "Volg de ruimte", "es": "Seguir el ambiente", "fr": "Suivre la pièce"},
+      "Naturlig rymd": {"en": "Natural space", "de": "Natürlicher Raum", "nl": "Natuurlijke ruimte", "es": "Espacio natural", "fr": "Espace naturel"},
+      "Styrka": {"en": "Strength", "de": "Stärke", "nl": "Sterkte", "es": "Intensidad", "fr": "Intensité"},
+      "brusband": {"en": "noise band", "de": "Rauschband", "nl": "ruisband", "es": "banda de ruido", "fr": "bande de bruit"},
+      "naturljud": {"en": "nature sound", "de": "Naturklang", "nl": "natuurgeluid", "es": "sonido de la naturaleza", "fr": "son de la nature"},
+      "matcha / matchning": {"en": "match / matching", "de": "abgleichen / Abgleich", "nl": "afstemmen / afstemming", "es": "ajustar / ajuste", "fr": "ajuster / ajustement"},
+      "Matcha om": {"en": "Match again", "de": "Neu abgleichen", "nl": "Opnieuw afstemmen", "es": "Volver a ajustar", "fr": "Refaire l'ajustement"},
+      "tonläge": {"en": "pitch", "de": "Tonhöhe", "nl": "toonhoogte", "es": "tono", "fr": "hauteur du son"},
+      "Tona Plus": {"en": "Tona Plus", "de": "Tona Plus", "nl": "Tona Plus", "es": "Tona Plus", "fr": "Tona Plus"}
+    },
+    "wording": {
+      "write": [
+        "Ljud som gör tinnitus lättare att leva med (sound that makes tinnitus easier to live with)",
+        "Hjälper dig somna när det tjuter (helps you fall asleep when it rings)",
+        "Anpassat efter hur din tinnitus låter (tailored to how your tinnitus sounds)",
+        "Följ hur du mår över tid (follow how you feel over time)"
+      ],
+      "never": [
+        "that Tona treats, cures or heals tinnitus",
+        "that Tona reduces or lowers your tinnitus",
+        "clinically proven, therapy, treatment",
+        "that Tona diagnoses anything or measures your hearing"
+      ]
+    },
+    "address": {"de": "du", "nl": "je", "es": "tú", "fr": "vous"},
+    "notes": [
+      "Tona sells sound relief and well-being, never treatment: every language follows the wording rules above, in the app and in the store.",
+      "The microphone only measures how loud the room is: nothing is recorded, saved or sent. Room levels are not dB SPL and say nothing about hearing.",
+      "English follows the catalog's British spelling (centre, recognised).",
+      "Decimals in local style.",
+      "Keep Tona, Tona Plus, AirPods and Apple Music untranslated."
+    ]
+  }
+}
