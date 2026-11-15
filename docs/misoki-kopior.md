@@ -20,6 +20,10 @@ filerna kan behöva rättas i den andra appen också.
 | `Misoki/Core/Audio/HearThroughPlaybackLevel.swift` | `Tona/Core/Audio/LevelRamp.swift` | källrad överst |
 | `Misoki/Core/Audio/MaskV5/HearThroughDynamics.swift` | `Tona/Core/Audio/PeakLimiter.swift` | källrad överst |
 | `Misoki/Core/Audio/MaskV5/TriggerLevelMeter.swift` | `Tona/Core/Audio/BandLevelMeter.swift` | källrad överst |
+| `Misoki/Core/Audio/MaskV5/TriggerLevelMeter.swift` | `Tona/Core/Audio/RoomLevelTap.swift` | mönster (bandfilter och medelkvadrat per block), källrad överst (M1) |
+| `Misoki/Core/Audio/MaskV5/HearThroughEngine.swift` | `Tona/Core/Audio/SoundRenderer.swift` | mönster (låset runt renderblocket, källnoden), ingen kod kopierad, källrad överst (M1) |
+| `Misoki/Core/Audio/MaskV5/MaskV5Controller.swift` | `Tona/Core/Audio/TonaAudioEngine.swift` | utdrag (sessionen, grafen, start och nedtagning), källrad överst (M1) |
+| `Misoki/Core/Audio/MaskV5/MaskV5Controller.swift` | `Tona/Core/Audio/TonaAudioError.swift` | mönster (MaskV5ProductionError), källrad överst (M1) |
 | `Misoki/Core/Audio/MaskV5/BackgroundLifecycleMonitor.swift` | `Tona/Core/Audio/BackgroundLifecycleMonitor.swift` | källrad överst |
 | `Misoki/Core/Audio/InterruptionResume.swift` | `Tona/Core/Audio/InterruptionResume.swift` | källrad överst |
 | `Misoki/Core/Audio/ListeningSpatialOutput.swift` | `Tona/Core/Audio/ListeningSpatialOutput.swift` | källrad överst |

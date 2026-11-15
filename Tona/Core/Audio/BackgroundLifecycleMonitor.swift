@@ -145,13 +145,20 @@ final class BackgroundLifecycleMonitor: ObservableObject {
                 if let reasonRaw, let reason = AVAudioSession.InterruptionReason(rawValue: reasonRaw) {
                     detail += " reason=\(reason.debugName)"
                 }
-                if let wasSuspended = info[AVAudioSessionInterruptionWasSuspendedKey] as? Bool {
+                let wasSuspended = info[AVAudioSessionInterruptionWasSuspendedKey] as? Bool
+                if let wasSuspended {
                     detail += " wasSuspended=\(wasSuspended)"
                 }
                 guard audioEngine != nil else { return }
-                waitingForInterruptionEnd = true
-                if let interruptionHandler { interruptionHandler(true, false, Self.interruptionFromOtherApp(reasonRaw: reasonRaw)) }
-                else { attemptRecovery(reason: "interruption began", kind: .interruption) }
+                if wasSuspended == true || reasonRaw == AVAudioSession.InterruptionReason.appWasSuspended.rawValue {
+                    // iOS deactivated the session while the app was suspended. No
+                    // ended event follows, so this is a stop, not a pause to wait out.
+                    attemptRecovery(reason: "interruption while suspended", kind: .engineStoppedInBackground)
+                } else {
+                    waitingForInterruptionEnd = true
+                    if let interruptionHandler { interruptionHandler(true, false, Self.interruptionFromOtherApp(reasonRaw: reasonRaw)) }
+                    else { attemptRecovery(reason: "interruption began", kind: .interruption) }
+                }
             case .ended:
                 detail = "ENDED"
                 if let optionsRaw = info[AVAudioSessionInterruptionOptionKey] as? UInt {

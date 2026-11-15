@@ -11,14 +11,17 @@ section gives its status:
 
 - **Unbuilt (Mx)**: the milestone that builds it. Until a milestone's code is
   compiled and tried on a phone it stays unbuilt, even when the code exists.
+- **Written, unbuilt (Mx)**: the code (and its unit tests) exists, but it has
+  never been compiled, its tests have never run, and it has never played on a
+  phone.
 - Change a section's status in the same commit that changes the code.
 
 Nothing in Tona has been compiled or run on a phone yet (2026-11-15).
 
 | Milestone | Content | Status |
 | --- | --- | --- |
-| M0 Grund | Copies from Misoki adapted to compile on their own, an empty app that starts, `project.yml`, the local checks, the release chain, docs | Unbuilt (in progress) |
-| M1 Ljud | Sound engine: generator, noise band, mixer, limiter, nature sounds, sleep-timer logic, microphone level meter, `SoundSession` | Unbuilt |
+| M0 Grund | Copies from Misoki adapted to compile on their own, an empty app that starts, `project.yml`, the local checks, the release chain, docs | Written, unbuilt |
+| M1 Ljud | Sound engine: generator, noise band, mixer, limiter, nature sounds, sleep-timer logic, microphone level meter, `SoundSession` | Written, unbuilt (no screen uses it yet; untested on a device) |
 | M2 Matchning och Hem | Onboarding, tone matching with octave check, profiles, Hem, Ljud, Mer | Unbuilt |
 | M3 Sömn och dagbok | Somna timer, speaker mode, diary, widget, Live Activity, controls, Siri | Unbuilt |
 | M4 Betalning och butik | Tona Plus, paywall, six languages complete, store texts, privacy label | Unbuilt |
@@ -64,7 +67,8 @@ Status: unbuilt (M2; Dagbok M3).
 
 ## Modes
 
-Status: unbuilt (logic M1, screens M2, timer UI and speaker M3).
+Status: logic written, unbuilt (M1: `SoundMode`, `SoundSession`); screens
+unbuilt (M2); timer UI and the speaker setting unbuilt (M3).
 
 `SoundMode`: Ditt ljud (`yourSound`), Det tjuter nu (`ringingNow`), Somna
 (`sleep`), Fokus (`focus`).
@@ -79,16 +83,33 @@ Status: unbuilt (logic M1, screens M2, timer UI and speaker M3).
 Changing sound or mode crossfades without clicks. Nothing starts or changes
 without a ramp.
 
+As written in M1: the mode's band offset is added to Styrka and the sum stays
+within Styrka's range (−18…0 dB), so Det tjuter nu is 3 dB stronger unless
+Styrka is already at 0 dB, and never above the matched level. A mode change
+while sound plays crossfades on the running engine (1.5 s); the engine
+restarts only when the microphone must start or stop (Följ rummet off for the
+new mode) or when Naturlig rymd must come or go. A start that replaces sound
+still playing on another graph (tone matching, a restart or a stop fading
+out) fades that sound out over 20 ms first. Det tjuter nu plays only steady
+sounds, like Fokus (its "calm nature sound"); a chosen sound that is not
+steady gives way to rain. Somna plays only the long recordings, which it can
+make darker (a 2.5 kHz soft cutoff); a chosen loop or lab texture gives way
+to heavy rain. Det tjuter nu's timer fades only over its last 30 seconds, so
+the sound does not fall away in the middle of its ten minutes.
+
 ## Tone matching
 
-Status: unbuilt (generator M1, flow M2).
+Status: generator written, unbuilt (M1: `ToneGenerator`, `SoundSession`
+matching, `TinnitusProfile`); the flow and its screens unbuilt (M2).
 
 1. The frequency slider runs from 250 Hz to 14 kHz on a logarithmic scale,
    with fine steps of 1/24 octave.
 2. Three kinds: pure tone, narrow-band noise (one third of an octave) and
    hiss (broadband noise from 4 kHz up; for hiss the slider moves the lower
    edge).
-3. The sound starts quiet (−70 dBFS RMS) and the user raises it. The
+3. The sound starts quiet (−70 dBFS RMS) and the user raises it (as written
+   in M1, the first level after the matching starts plays at most −70 dBFS
+   RMS, whatever the screen asks for). The
    matching level stays within −80…−20 dBFS RMS, and nothing ever leaves Tona
    louder than the limiter allows, whatever the sliders say.
 4. Octave check: after the frequency is chosen, the app plays the choice and
@@ -103,7 +124,9 @@ Status: unbuilt (generator M1, flow M2).
 
 ## Ditt ljud (the sound)
 
-Status: unbuilt (M1).
+Status: written, unbuilt, untested on a device (M1: `ShapedNoiseLayer`,
+`NoiseBand`, `NatureSound`, `NatureSoundLibrary`, `SoundRenderer`,
+`SoundSession`); the Ljud screen unbuilt (M2).
 
 1. Two layers: a nature sound (`RecordedMaskLoop`, from Misoki) and a noise
    band (`ShapedNoiseLayer`) centred on the profile's frequency, one octave
@@ -114,7 +137,9 @@ Status: unbuilt (M1).
 3. Nature sounds use Misoki's prepared levels (about −32 dBFS RMS for the
    backgrounds) and the same trim range, −30 to +6 dB.
 4. When the match was in one ear, the noise band is panned there; the nature
-   sound stays stereo.
+   sound stays stereo. Naturlig rymd is then off (as written in M1): it renders
+   the whole stereo sound around the head and would carry the band to both
+   ears.
 5. Hiss profiles centre the band half an octave above the matched edge.
 
 ### Library
@@ -129,14 +154,19 @@ Misoki's sound library, unchanged (sources and licences in
 - the sound lab's 60 textures (CC0). The lab's 17 short events ship in the
   bundle but are not offered.
 
-The library is ranked per pitch range (Lågt under 2 kHz, Mellan 2–6 kHz,
-Högt above) by how much steady energy each sound has in that band. The
+The library is ranked per pitch range (`PitchRange`: Lågt tonläge under
+2 kHz, Medelhögt tonläge 2–6 kHz, Högt tonläge above; "tonläge" in the names
+because a bare "Högt" is the volume slider's "loud") by how much steady energy
+each sound has in that band. Fokus and Det tjuter nu offer only the sounds marked
+steady (`NatureSound.isSteady`); Somna offers only the long recordings. The
 ranking is computed once, offline, by `Scripts/make_pitch_fit.py` into
 `Resources/Soundscapes/pitch_fit.json` (M2), like Misoki's `fit.json`.
 
 ## Följ rummet
 
-Status: unbuilt (M1).
+Status: written, unbuilt, untested on a device (M1: `RoomLevelTap`,
+`AmbientLevelMeter`, `FollowRoomRule`, `TonaAudioEngine`); the switches
+unbuilt (M2).
 
 1. `AmbientLevelMeter` measures the room in 10 ms blocks and takes the median
    over three seconds, so a slamming door does not move the sound.
@@ -154,15 +184,28 @@ Status: unbuilt (M1).
    Bluetooth headset microphone). If the microphone drops out, the sound
    continues at the last level. Without microphone permission Tona plays
    without the meter.
+7. As written in M1: the first full three-second window is the reference.
+   The microphone opens only on a start in the foreground. A start in the
+   background (Siri, a widget) plays without the microphone at Följ rummet
+   offset 0; a restart or resume in the background keeps the last offset.
+   The meter never waits above the headroom under the output ceiling: when
+   Styrka or the nature level leaves room again, the sound climbs from where
+   it is at 1 dB per second, and a noisier room lowers it at once. A smaller
+   range takes effect at once. The room gain rises slowly and falls within
+   about 10 ms, so a layer raised in the same move never passes the ceiling.
+   A line out counts as speakers here (it may feed speakers in the room).
 
 Levels are digital (dBFS), not sound pressure (dB SPL).
 
 ## Sleep timer and speaker
 
-Status: unbuilt (logic M1, UI and speaker M3).
+Status: logic written, unbuilt (M1: `SleepTimer`, `SleepDuration`, the
+session's timer, interruption resume and headphone wait); UI and the speaker
+setting unbuilt (M3). Untested on a device.
 
 The timer fades the sound over its last five minutes (or half the time, if
-shorter) and ends at exactly zero, then stops. It can be extended. Somna can
+shorter; Det tjuter nu over its last 30 seconds) and ends at exactly zero,
+then stops. It can be extended. Somna can
 play through the phone speaker when no headphones are connected (on by
 default, can be turned off). Interruptions (calls, alarms) resume when iOS
 allows; headphones removed pause the sound, and it resumes if they return
@@ -207,7 +250,8 @@ count never leaves the phone.
 
 ## Languages
 
-Status: unbuilt (M0 catalogs, complete in M4).
+Status: unbuilt (M0 catalogs, complete in M4). Every text in the M0 and M1
+code has all six languages in `Localizable.xcstrings`.
 
 Swedish (source and key), English, German, Dutch, Spanish and French from day
 one. Mer › Språk chooses the app's language (the phone's, or one of the six),
@@ -257,7 +301,10 @@ Measured by the owner on a phone; none is verified.
 
 Unit tests without a cloud build: the generator's frequency within 1 % of the
 request, no invalid values in the output, continuous ramps, the timer fade
-ends at zero, profiles and the diary survive a restart.
+ends at zero, profiles and the diary survive a restart. M1 wrote the sound
+tests (`ToneGeneratorTests`, `ShapedNoiseLayerTests`, `SoundRendererTests`,
+`SleepTimerTests`, `NatureSoundLibraryTests`, `FollowRoomRuleTests`,
+`SoundSessionRulesTests`); none has run yet.
 
 Digital level limits say nothing about the sound pressure at the ear, and
 green tests in a simulator prove neither sound quality nor endurance in the

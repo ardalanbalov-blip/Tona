@@ -11,10 +11,13 @@ struct LevelRamp {
 
     /// The ramp's ceiling: it never makes the sound louder than it is.
     static let maxDB = 0.0
+    /// The ramp's floor, dB.
+    static let minDB = -48.0
 
-    /// The level clamped to −48 ... `maxDB`; a value that is not a number becomes 0 dB.
+    /// The level clamped to `minDB` ... `maxDB`; a value that is not a number
+    /// becomes `minDB` (the quietest level, never full level).
     static func sanitizedDB(_ value: Double) -> Double {
-        value.isFinite ? min(maxDB, max(-48, value)) : 0
+        value.isNaN ? minDB : min(maxDB, max(minDB, value))
     }
 
     /// Sets the time constant and starts at unity gain. Call `jump()` after
