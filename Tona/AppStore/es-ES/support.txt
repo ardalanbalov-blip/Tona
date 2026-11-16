@@ -1,0 +1,11 @@
+Tona reproduce un sonido adaptado a cómo suenan tus acúfenos. ¿No empieza el sonido? Conecta unos auriculares o activa «Sonar por el altavoz del teléfono» en Sonidos, comprueba el volumen del teléfono y vuelve a tocar el modo. Siri y los controles solo inician Tona cuando ya has encontrado tu tono en la app y tienes Tona Plus.
+
+Seguir el ambiente necesita el micrófono y auriculares, y se desactiva con el altavoz del teléfono. El micrófono solo mide cuánto ruido hay a tu alrededor. No se graba, guarda ni envía nada. Puedes permitir el acceso al micrófono en Ajustes › Tona. Sin el micrófono funciona todo excepto Seguir el ambiente.
+
+Sin Tona Plus, después de la configuración inicial aparece la pantalla de Tona Plus, con «Canjear código» y «Restaurar compras». Con Tona Plus también están en Más, junto con «Gestionar suscripción». Para cancelar la suscripción, ve a Ajustes › tu nombre › Suscripciones al menos 24 horas antes de que termine el periodo. En Más también puedes volver a ajustar tu tono y cambiar el idioma.
+
+Tona no tiene cuenta ni servidor. Tu tono, tus preferencias y el diario se guardan en tu iPhone, nunca nos llegan y se borran al eliminar la app.
+
+Tona no sustituye la atención sanitaria. Los acúfenos nuevos, de un solo lado o pulsátiles y la pérdida auditiva repentina deben revisarse con un profesional sanitario. Mantén el sonido a un nivel cómodo.
+
+Soporte: [SUPPORT-E-POST]

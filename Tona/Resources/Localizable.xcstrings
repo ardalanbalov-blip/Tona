@@ -52,7 +52,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "quedan %@"
+            "value" : "Quedan %@"
           }
         },
         "fr" : {
@@ -65,6 +65,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nog %@"
+          }
+        }
+      }
+    },
+    "%@ per månad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pro Monat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ al mes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ par mois"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per maand"
+          }
+        }
+      }
+    },
+    "%@ per år" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pro Jahr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per year"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ al año"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ par an"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per jaar"
           }
         }
       }
@@ -114,7 +182,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld of 5"
+            "value" : "%lld out of 5"
           }
         },
         "es" : {
@@ -133,40 +201,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld van 5"
-          }
-        }
-      }
-    },
-    "%lld av de senaste %lld dagarna" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld der letzten %lld Tage"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld of the last %lld days"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld de los últimos %lld días"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld des %lld derniers jours"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld van de afgelopen %lld dagen"
           }
         }
       }
@@ -205,6 +239,40 @@
         }
       }
     },
+    "%lld av de senaste %lld nätterna" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld der letzten %lld Nächte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of the last %lld nights"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de las últimas %lld noches"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld des %lld dernières nuits"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld van de afgelopen %lld nachten"
+          }
+        }
+      }
+    },
     "%lld dB upp eller ned" : {
       "localizations" : {
         "de" : {
@@ -222,7 +290,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld dB más o menos"
+            "value" : "%lld dB arriba o abajo"
           }
         },
         "fr" : {
@@ -375,6 +443,108 @@
         }
       }
     },
+    "Abonnemang" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscription"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscripción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement"
+          }
+        }
+      }
+    },
+    "Abonnemanget förnyas automatiskt till det pris som visas tills du säger upp det. Säg upp senast 24 timmar innan perioden tar slut. Betalningen dras från ditt Apple-konto." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Abo verlängert sich automatisch zum angezeigten Preis, bis du es kündigst. Kündige spätestens 24 Stunden vor Ende des Zeitraums. Die Zahlung wird über deinen Apple Account abgerechnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The subscription renews automatically at the price shown until you cancel. Cancel at least 24 hours before the period ends. Payment is charged to your Apple Account."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La suscripción se renueva automáticamente al precio indicado hasta que la canceles. Cancela al menos 24 horas antes de que termine el periodo. El pago se carga a tu cuenta de Apple."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’abonnement se renouvelle automatiquement au prix affiché jusqu’à ce que vous le résiliiez. Résiliez au moins 24 heures avant la fin de la période. Le paiement est débité de votre compte Apple."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het abonnement wordt automatisch verlengd tegen de getoonde prijs tot je het opzegt. Zeg uiterlijk 24 uur voor het einde van de periode op. De betaling wordt via je Apple-account in rekening gebracht."
+          }
+        }
+      }
+    },
+    "Aktivt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actif"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actief"
+          }
+        }
+      }
+    },
     "Alternativ %@" : {
       "localizations" : {
         "de" : {
@@ -448,13 +618,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließe Kopfhörer an oder erlaube den Lautsprecher des Telefons unter Klänge."
+            "value" : "Schließe Kopfhörer an oder erlaube unter Klänge den iPhone-Lautsprecher."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connect headphones, or allow the phone’s speaker under Sounds."
+            "value" : "Connect headphones, or turn on the phone’s speaker under Sounds."
           }
         },
         "es" : {
@@ -466,13 +636,47 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Branchez des écouteurs ou autorisez le haut-parleur du téléphone dans Sons."
+            "value" : "Connectez des écouteurs ou autorisez le haut-parleur du téléphone dans Sons."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sluit een koptelefoon aan of sta de luidspreker van de telefoon toe onder Geluiden."
+          }
+        }
+      }
+    },
+    "Användarvillkor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsbedingungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of use"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condiciones de uso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruiksvoorwaarden"
           }
         }
       }
@@ -500,7 +704,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisé"
+            "value" : "Actuel"
           }
         },
         "nl" : {
@@ -996,19 +1200,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Rauschband liegt um deinen Ton, unter dem Pegel deines Abgleichs. Es pfeift gerade macht es etwas stärker, Einschlafen etwas leiser."
+            "value" : "Das Rauschband liegt um deinen Ton, unter dem Pegel deines Abgleichs. „Es pfeift gerade“ macht es etwas stärker, „Einschlafen“ etwas leiser."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The noise band sits around your tone, below the level you matched. It’s ringing now makes it a little stronger and Fall asleep a little softer."
+            "value" : "The noise band sits around your tone, below the level you matched. It’s Ringing Now makes it a little stronger and Fall Asleep a little softer."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La banda de ruido está en torno a tu tono, por debajo del nivel que ajustaste. Me pitan los oídos la hace un poco más fuerte y Dormir un poco más suave."
+            "value" : "La banda de ruido está en torno a tu tono, por debajo del nivel que ajustaste. En el modo Me pitan los oídos suena un poco más fuerte y en el modo Dormir, un poco más suave."
           }
         },
         "fr" : {
@@ -1167,7 +1371,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beginne leise und erhöhe langsam, bis du den Klang hörst."
+            "value" : "Beginne leise und dreh langsam lauter, bis du den Klang hörst."
           }
         },
         "en" : {
@@ -1179,7 +1383,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empieza bajo y súbelo despacio hasta que oigas el sonido."
+            "value" : "Empieza con el volumen bajo y súbelo despacio hasta que oigas el sonido."
           }
         },
         "fr" : {
@@ -1304,7 +1508,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Tagebuch konnte nicht geöffnet werden. Was du jetzt einträgst, bleibt nur, bis die App geschlossen wird."
+            "value" : "Das Tagebuch konnte nicht geöffnet werden. Was du jetzt einträgst, bleibt nur erhalten, bis die App geschlossen wird."
           }
         },
         "en" : {
@@ -1338,7 +1542,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Tagebuch mit deinen Bewertungen, Notizen und Nächten mit Klang wird auf dem Telefon gespeichert, nie bei uns. Tona sendet es nie. Löschst du die App, ist es weg."
+            "value" : "Das Tagebuch mit deinen Bewertungen, Notizen und Nächten mit Klang wird auf deinem iPhone gespeichert, nie bei uns. Tona sendet es nie. Löschst du die App, ist es weg."
           }
         },
         "en" : {
@@ -1350,7 +1554,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El diario, con tus valoraciones, notas y noches con sonido, se guarda en el teléfono, nunca con nosotros. Tona nunca lo envía. Si eliminas la app, se borra."
+            "value" : "El diario, con tus valoraciones, notas y noches con sonido, se guarda en el teléfono y nunca nos llega. Tona no lo envía a ningún sitio. Si eliminas la app, se borra."
           }
         },
         "fr" : {
@@ -1391,7 +1595,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventilateur d'ordinateur"
+            "value" : "Ventilateur d’ordinateur"
           }
         },
         "nl" : {
@@ -1420,7 +1624,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sala de ordenadores"
+            "value" : "Sala de servidores"
           }
         },
         "fr" : {
@@ -1433,6 +1637,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Computerruimte"
+          }
+        }
+      }
+    },
+    "Det du sparar finns på telefonen, aldrig hos oss." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was du speicherst, liegt auf deinem iPhone, nie bei uns."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you save is kept on your phone, never with us."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que guardas se queda en el teléfono y nunca nos llega."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que vous enregistrez est conservé sur votre téléphone, jamais chez nous."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat je bewaart, staat op je telefoon, nooit bij ons."
           }
         }
       }
@@ -1460,7 +1698,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible d'accéder à l'App Store. Vérifiez votre connexion et réessayez."
+            "value" : "Impossible d’accéder à l’App Store. Vérifiez votre connexion et réessayez."
           }
         },
         "nl" : {
@@ -1550,7 +1788,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It's ringing now"
+            "value" : "It’s Ringing Now"
           }
         },
         "es" : {
@@ -1569,6 +1807,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Het piept nu"
+          }
+        }
+      }
+    },
+    "Det tjuter nu, Somna och Fokus" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Es pfeift gerade“, „Einschlafen“ und „Fokus“"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s Ringing Now, Fall Asleep and Focus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Me pitan los oídos, Dormir y Concentración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ça siffle maintenant, S’endormir et Concentration"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het piept nu, Inslapen en Focus"
           }
         }
       }
@@ -1612,7 +1884,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Abgleiche und Einstellungen werden auf dem Telefon gespeichert, nie bei uns. Löschst du die App, sind sie weg."
+            "value" : "Deine Abgleiche und Einstellungen werden auf deinem iPhone gespeichert, nie bei uns. Löschst du die App, sind sie weg."
           }
         },
         "en" : {
@@ -1624,7 +1896,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tus ajustes del tono y tus preferencias se guardan en el teléfono, nunca con nosotros. Si eliminas la app, se borran."
+            "value" : "Tus ajustes del tono y tus preferencias se guardan en el teléfono y nunca nos llegan. Si eliminas la app, se borran."
           }
         },
         "fr" : {
@@ -1687,7 +1959,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your sound"
+            "value" : "Your Sound"
           }
         },
         "es" : {
@@ -1721,13 +1993,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your sound follows your latest match."
+            "value" : "Your Sound follows your latest match."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu sonido sigue tu ajuste más reciente."
+            "value" : "Tu sonido se basa en tu ajuste más reciente."
           }
         },
         "fr" : {
@@ -1755,13 +2027,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your sound is playing"
+            "value" : "Your Sound is playing"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu sonido está sonando"
+            "value" : "Suena Tu sonido"
           }
         },
         "fr" : {
@@ -1809,6 +2081,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dof gebrom"
+          }
+        }
+      }
+    },
+    "Du hanterar och säger upp abonnemanget i kontoinställningarna i App Store." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du verwaltest und kündigst das Abo in deinen Accounteinstellungen im App Store."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can manage or cancel the subscription in your App Store account settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes gestionar y cancelar la suscripción en los ajustes de tu cuenta del App Store."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous gérez et résiliez l’abonnement dans les réglages de votre compte App Store."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt het abonnement beheren en opzeggen in je accountinstellingen in de App Store."
           }
         }
       }
@@ -1882,12 +2188,12 @@
         }
       }
     },
-    "Då hör du ljudet tydligt och i rätt öra. Telefonens högtalare går också." : {
+    "Då hör du ljudet tydligt och i rätt öra. Det går också bra med telefonens högtalare." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "So hörst du den Klang deutlich und im richtigen Ohr. Der Lautsprecher des Telefons geht auch."
+            "value" : "So hörst du den Klang deutlich und im richtigen Ohr. Der iPhone-Lautsprecher funktioniert auch."
           }
         },
         "en" : {
@@ -1912,6 +2218,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dan hoor je het geluid duidelijk en in het juiste oor. De luidspreker van de telefoon kan ook."
+          }
+        }
+      }
+    },
+    "Efter kodens period förnyas abonnemanget automatiskt till ordinarie pris, tills du säger upp det." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach dem Zeitraum des Codes verlängert sich das Abo automatisch zum regulären Preis, bis du es kündigst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the period from your code ends, the subscription renews automatically at the regular price until you cancel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras el periodo del código, la suscripción se renueva automáticamente al precio normal hasta que la canceles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la fin de la période offerte par le code, l’abonnement se renouvelle automatiquement au prix normal jusqu’à ce que vous le résiliiez."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na de periode van de code wordt het abonnement automatisch verlengd tegen de normale prijs, tot je het opzegt."
           }
         }
       }
@@ -1955,19 +2295,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Nacht mit Klang zählt, wenn Einschlafen mindestens %lld Minuten lang lief."
+            "value" : "Eine Nacht mit Klang zählt, wenn „Einschlafen“ mindestens %lld Minuten lang lief."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A night with sound counts once Fall asleep has been on for at least %lld minutes."
+            "value" : "A night with sound counts once Fall Asleep has been on for at least %lld minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una noche con sonido cuenta cuando Dormir ha estado activo al menos %lld minutos."
+            "value" : "Una noche cuenta como noche con sonido cuando el modo Dormir ha estado activo al menos %lld minutos."
           }
         },
         "fr" : {
@@ -2023,7 +2363,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Festes Klangbild · Kopfverfolgung ist mit diesen Kopfhörern nicht verfügbar"
+            "value" : "Festes Klangbild · Kopferfassung ist mit diesen Kopfhörern nicht verfügbar"
           }
         },
         "en" : {
@@ -2041,7 +2381,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Image sonore fixe · le suivi de la tête n'est pas disponible avec ces écouteurs"
+            "value" : "Image sonore fixe · le suivi de la tête n’est pas disponible avec ces écouteurs"
           }
         },
         "nl" : {
@@ -2057,7 +2397,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Festes Klangbild · erlaube Bewegung & Fitness für die Kopfverfolgung"
+            "value" : "Festes Klangbild · erlaube Bewegung & Fitness für die Kopferfassung"
           }
         },
         "en" : {
@@ -2145,7 +2485,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cabine d'avion"
+            "value" : "Cabine d’avion"
           }
         },
         "nl" : {
@@ -2259,12 +2599,46 @@
         }
       }
     },
+    "Följ hur du mår över tid." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfolge, wie es dir mit der Zeit geht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow how you feel over time."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue cómo te sientes con el tiempo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez votre ressenti au fil du temps."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg hoe je je voelt in de loop van de tijd."
+          }
+        }
+      }
+    },
     "Följ hur du mår över tid. Dagboken sparas på telefonen, aldrig hos oss." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verfolge, wie es dir mit der Zeit geht. Das Tagebuch wird auf dem Telefon gespeichert, nie bei uns."
+            "value" : "Verfolge, wie es dir mit der Zeit geht. Das Tagebuch wird auf deinem iPhone gespeichert, nie bei uns."
           }
         },
         "en" : {
@@ -2276,13 +2650,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sigue cómo te sientes con el tiempo. El diario se guarda en el teléfono, nunca con nosotros."
+            "value" : "Sigue cómo te sientes con el tiempo. El diario se guarda en el teléfono y nunca nos llega."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suivez comment vous vous sentez au fil du temps. Le journal est conservé sur votre téléphone, jamais chez nous."
+            "value" : "Suivez votre ressenti au fil du temps. Le journal est conservé sur votre téléphone, jamais chez nous."
           }
         },
         "nl" : {
@@ -2298,13 +2672,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dem Raum folgen"
+            "value" : "Raumanpassung"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Follow the room"
+            "value" : "Follow the Room"
           }
         },
         "es" : {
@@ -2332,19 +2706,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dem Raum folgen braucht das Mikrofon, um den Geräuschpegel im Raum zu messen."
+            "value" : "Die Raumanpassung braucht das Mikrofon, um den Geräuschpegel im Raum zu messen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Follow the room needs the microphone to measure the sound level in the room."
+            "value" : "Follow the Room needs the microphone to measure the sound level in the room."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seguir el ambiente necesita el micrófono para medir el nivel de ruido de la sala."
+            "value" : "Seguir el ambiente necesita el micrófono para medir el nivel de ruido a tu alrededor."
           }
         },
         "fr" : {
@@ -2366,13 +2740,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dem Raum folgen in diesen Modi"
+            "value" : "Raumanpassung in diesen Modi"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Follow the room in these modes"
+            "value" : "Follow the Room in these modes"
           }
         },
         "es" : {
@@ -2395,18 +2769,52 @@
         }
       }
     },
-    "Följ rummet är av när ljudet spelas i telefonens högtalare." : {
+    "Följ rummet och Naturlig rymd" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dem Raum folgen ist aus, wenn der Klang über den Lautsprecher des Telefons spielt."
+            "value" : "Raumanpassung und natürlicher Raumklang"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Follow the room is off when the sound plays through the phone’s speaker."
+            "value" : "Follow the Room and Natural Space"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir el ambiente y Espacio natural"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre la pièce et Spatialisation naturelle"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volg de ruimte en Natuurlijke ruimtelijkheid"
+          }
+        }
+      }
+    },
+    "Följ rummet är av när ljudet spelas i telefonens högtalare." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Raumanpassung ist aus, wenn der Klang über den iPhone-Lautsprecher läuft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow the Room is off when the sound plays through the phone’s speaker."
           }
         },
         "es" : {
@@ -2434,7 +2842,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folgt dem Raum"
+            "value" : "Raumanpassung aktiv"
           }
         },
         "en" : {
@@ -2446,7 +2854,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sigue el ambiente"
+            "value" : "Siguiendo el ambiente"
           }
         },
         "fr" : {
@@ -2493,6 +2901,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Met %lld minuten verlengen"
+          }
+        }
+      }
+    },
+    "Försök igen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw proberen"
           }
         }
       }
@@ -2637,12 +3079,114 @@
         }
       }
     },
+    "Gratis i %@, sedan %@ per månad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis, danach %2$@ pro Monat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free for %1$@, then %2$@ a month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis durante %1$@, después %2$@ al mes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratuit pendant %1$@, puis %2$@ par mois"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis, daarna %2$@ per maand"
+          }
+        }
+      }
+    },
+    "Gratis i %@, sedan %@ per år" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis, danach %2$@ pro Jahr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free for %1$@, then %2$@ a year"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis durante %1$@, después %2$@ al año"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratuit pendant %1$@, puis %2$@ par an"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ gratis, daarna %2$@ per jaar"
+          }
+        }
+      }
+    },
+    "Hantera abonnemang" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo verwalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage subscription"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar suscripción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer l’abonnement"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement beheren"
+          }
+        }
+      }
+    },
     "Har telefonen flera språk kan du också byta under Inställningar › Tona › Språk. Då startar Tona om med det nya språket." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hat dein Telefon mehrere Sprachen, kannst du sie auch unter Einstellungen › Tona › Sprache ändern. Tona startet dann in der neuen Sprache neu."
+            "value" : "Sind auf deinem iPhone mehrere Sprachen eingestellt, kannst du die Sprache von Tona auch unter Einstellungen › Tona › Sprache ändern. Tona startet dann in der neuen Sprache neu."
           }
         },
         "en" : {
@@ -2660,7 +3204,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si votre téléphone a plusieurs langues, vous pouvez aussi la changer dans Réglages › Tona › Langue. Tona redémarre alors dans la nouvelle langue."
+            "value" : "Si votre téléphone a plusieurs langues, vous pouvez aussi en changer dans Réglages › Tona › Langue. Tona redémarre alors dans la nouvelle langue."
           }
         },
         "nl" : {
@@ -2730,7 +3274,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vagues de l'océan"
+            "value" : "Vagues de l’océan"
           }
         },
         "nl" : {
@@ -2936,7 +3480,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hall d'hôtel"
+            "value" : "Hall d’hôtel"
           }
         },
         "nl" : {
@@ -3020,7 +3564,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopfverfolgung aktiv"
+            "value" : "Kopferfassung aktiv"
           }
         },
         "en" : {
@@ -3054,7 +3598,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopfverfolgung aus"
+            "value" : "Kopferfassung aus"
           }
         },
         "en" : {
@@ -3088,7 +3632,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopfverfolgung nicht verfügbar · das Klangbild ist eingefroren"
+            "value" : "Kopferfassung nicht verfügbar · das Klangbild ist eingefroren"
           }
         },
         "en" : {
@@ -3106,7 +3650,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suivi de la tête indisponible · l'image sonore est figée"
+            "value" : "Suivi de la tête indisponible · l’image sonore est figée"
           }
         },
         "nl" : {
@@ -3122,7 +3666,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopfverfolgung ohne Bewegungsdaten · das Klangbild ist eingefroren"
+            "value" : "Kopferfassung ohne Bewegungsdaten · das Klangbild ist eingefroren"
           }
         },
         "en" : {
@@ -3140,7 +3684,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le suivi de la tête n'a pas de données de mouvement · l'image sonore est figée"
+            "value" : "Le suivi de la tête n’a pas de données de mouvement · l’image sonore est figée"
           }
         },
         "nl" : {
@@ -3156,7 +3700,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopfverfolgung wartet auf Bewegungsdaten"
+            "value" : "Kopferfassung wartet auf Bewegungsdaten"
           }
         },
         "en" : {
@@ -3181,6 +3725,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoofdtracking wacht op bewegingsgegevens"
+          }
+        }
+      }
+    },
+    "Hämtar priserna" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preise werden geladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading prices"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando los precios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des prix"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prijzen worden geladen"
           }
         }
       }
@@ -3385,7 +3963,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoger"
+            "value" : "Toonhoogte omhoog"
           }
         }
       }
@@ -3475,7 +4053,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alto – cuida tu oído"
+            "value" : "Alto: cuida tus oídos"
           }
         },
         "fr" : {
@@ -3549,7 +4127,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les écouteurs donnent le meilleur ajustement"
+            "value" : "L’ajustement est meilleur avec des écouteurs"
           }
         },
         "nl" : {
@@ -3565,31 +4143,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Kopfhörer sind nicht zurückgekommen. Starte den Klang erneut, wenn sie verbunden sind."
+            "value" : "Die Kopfhörer wurden nicht wieder verbunden. Starte den Klang erneut, sobald sie verbunden sind."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your headphones did not come back. Start the sound again when they are connected."
+            "value" : "Your headphones didn’t reconnect. Start the sound again when they’re connected."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los auriculares no volvieron. Inicia el sonido de nuevo cuando estén conectados."
+            "value" : "Los auriculares no se han vuelto a conectar. Vuelve a iniciar el sonido cuando estén conectados."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos écouteurs ne sont pas revenus. Relancez le son quand ils sont connectés."
+            "value" : "Vos écouteurs n’ont pas été reconnectés. Relancez le son une fois qu’ils sont connectés."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je koptelefoon is niet teruggekomen. Start het geluid opnieuw als hij verbonden is."
+            "value" : "Je koptelefoon is niet opnieuw verbonden. Start het geluid weer zodra hij verbonden is."
           }
         }
       }
@@ -3599,65 +4177,65 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Kopfhörer wurden getrennt. Der Klang geht weiter, wenn sie innerhalb von zwei Minuten zurückkommen."
+            "value" : "Die Kopfhörer wurden getrennt. Der Klang läuft weiter, wenn sie innerhalb von zwei Minuten wieder verbunden werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your headphones were disconnected. The sound continues if they come back within two minutes."
+            "value" : "Your headphones were disconnected. The sound resumes if they reconnect within two minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los auriculares se desconectaron. El sonido continuará si vuelven en menos de dos minutos."
+            "value" : "Los auriculares se han desconectado. El sonido seguirá si se vuelven a conectar en menos de dos minutos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos écouteurs ont été déconnectés. Le son reprendra s'ils reviennent dans les deux minutes."
+            "value" : "Vos écouteurs ont été déconnectés. Le son reprendra s’ils sont reconnectés dans les deux minutes."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je koptelefoon is losgekoppeld. Het geluid gaat verder als hij binnen twee minuten terugkomt."
+            "value" : "Je koptelefoon is losgekoppeld. Het geluid gaat verder als hij binnen twee minuten weer verbonden is."
           }
         }
       }
     },
-    "I Fokus och Det tjuter nu spelas bara jämna ljud, och i Somna bara långa inspelningar. Annars spelar läget sitt standardljud." : {
+    "I Fokus och Det tjuter nu spelas bara jämna ljud, och i Somna bara långa inspelningar. Annars spelar läget sitt eget naturljud." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fokus und Es pfeift gerade spielen nur gleichmäßige Klänge, Einschlafen nur lange Aufnahmen. Sonst spielt der Modus seinen Standardklang."
+            "value" : "In „Fokus“ und „Es pfeift gerade“ laufen nur gleichmäßige Klänge, in „Einschlafen“ nur lange Aufnahmen. Sonst spielt der Modus seinen eigenen Naturklang."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focus and It’s ringing now play only steady sounds, and Fall asleep only long recordings. Otherwise the mode plays its standard sound."
+            "value" : "Focus and It’s Ringing Now play only steady sounds, and Fall Asleep only long recordings. Otherwise the mode plays its own nature sound."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concentración y Me pitan los oídos solo usan sonidos uniformes, y Dormir solo grabaciones largas. Si no, el modo usa su sonido estándar."
+            "value" : "Los modos Concentración y Me pitan los oídos solo usan sonidos uniformes, y el modo Dormir, solo grabaciones largas. Si el sonido elegido no encaja, el modo usa su propio sonido de la naturaleza."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concentration et Ça siffle maintenant ne jouent que des sons réguliers, et S’endormir que de longs enregistrements. Sinon, le mode joue le son prévu par défaut."
+            "value" : "Concentration et Ça siffle maintenant ne jouent que des sons réguliers, et S’endormir que de longs enregistrements. Sinon, le mode joue le son de la nature qui lui est propre."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focus en Het piept nu spelen alleen gelijkmatige geluiden, en Inslapen alleen lange opnames. Anders speelt de modus zijn standaardgeluid."
+            "value" : "Focus en Het piept nu spelen alleen gelijkmatige geluiden, en Inslapen alleen lange opnames. Anders speelt de modus zijn eigen natuurgeluid."
           }
         }
       }
@@ -3667,19 +4245,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Einschlafen mit Kopfhörern hält Dem Raum folgen das Mikrofon die ganze Nacht an. Dann ist der orangefarbene Punkt zu sehen und das Telefon braucht mehr Akku. Du kannst es hier für Einschlafen ausschalten."
+            "value" : "Bei „Einschlafen“ mit Kopfhörern hält die Raumanpassung das Mikrofon die ganze Nacht eingeschaltet. Dann ist der orangefarbene Punkt zu sehen und das iPhone verbraucht mehr Akku. Du kannst sie hier für „Einschlafen“ ausschalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Fall asleep with headphones, Follow the room keeps the microphone on all night. The orange dot then shows and the phone uses more battery. You can turn it off for Fall asleep here."
+            "value" : "With headphones, Follow the Room keeps the microphone on all night in Fall Asleep. The orange dot stays on and the phone uses more battery. You can turn it off for Fall Asleep here."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Dormir con auriculares, Seguir el ambiente mantiene el micrófono activo toda la noche. Entonces se ve el punto naranja y el teléfono gasta más batería. Puedes desactivarlo para Dormir aquí."
+            "value" : "En el modo Dormir con auriculares, Seguir el ambiente mantiene el micrófono activo toda la noche. Entonces se ve el punto naranja y el teléfono gasta más batería. Aquí puedes desactivarlo para el modo Dormir."
           }
         },
         "fr" : {
@@ -3692,6 +4270,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Inslapen met koptelefoon houdt Volg de ruimte de microfoon de hele nacht aan. Dan is de oranje stip te zien en gebruikt de telefoon meer batterij. Je kunt het hier voor Inslapen uitzetten."
+          }
+        }
+      }
+    },
+    "I hörlurar följer ljudet rummets ljudnivå och kan få en naturlig rymd." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Kopfhörern folgt der Klang dem Geräuschpegel im Raum und kann natürlich räumlich klingen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With headphones, the sound follows the room’s sound level and can have a natural sense of space."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con auriculares, el sonido sigue el nivel de ruido a tu alrededor y puede sonar con espacio natural."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec des écouteurs, le son suit le niveau sonore de la pièce et peut avoir une spatialisation naturelle."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met een koptelefoon volgt het geluid het geluidsniveau in de ruimte en kan het natuurlijk ruimtelijk klinken."
           }
         }
       }
@@ -3803,7 +4415,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nichts verlässt dein Telefon"
+            "value" : "Nichts verlässt dein iPhone"
           }
         },
         "en" : {
@@ -3828,6 +4440,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niets verlaat je telefoon"
+          }
+        }
+      }
+    },
+    "Inget konto" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Konto"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cuenta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun compte"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen account"
           }
         }
       }
@@ -3866,6 +4512,40 @@
         }
       }
     },
+    "Inte aktivt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht aktiv"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not active"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inactif"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet actief"
+          }
+        }
+      }
+    },
     "Inte starkare än så." : {
       "localizations" : {
         "de" : {
@@ -3883,7 +4563,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No más fuerte que eso."
+            "value" : "No lo subas más de ahí."
           }
         },
         "fr" : {
@@ -4247,6 +4927,40 @@
         }
       }
     },
+    "Kontrollera internetanslutningen och försök igen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe die Internetverbindung und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your internet connection and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba la conexión a internet y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez votre connexion internet et réessayez."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer je internetverbinding en probeer het opnieuw."
+          }
+        }
+      }
+    },
     "Kort svisch" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4271,7 +4985,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bref courant d'air"
+            "value" : "Bref courant d’air"
           }
         },
         "nl" : {
@@ -4321,7 +5035,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Absturzberichte kommen nur über Apple, und nur, wenn du gewählt hast, sie mit App-Entwicklern zu teilen."
+            "value" : "Absturzberichte kommen nur über Apple und nur dann, wenn du dem Teilen mit App-Entwicklern zugestimmt hast."
           }
         },
         "en" : {
@@ -4443,7 +5157,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les achats sont désactivés sur cet iPhone. Vérifiez Temps d'écran ou demandez à la personne qui gère le compte."
+            "value" : "Les achats sont désactivés sur cet iPhone. Vérifiez Temps d’écran ou demandez à la personne qui gère le compte."
           }
         },
         "nl" : {
@@ -4540,13 +5254,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La compra no se completó. Inténtalo de nuevo en un momento o contáctanos."
+            "value" : "La compra no se completó. Inténtalo de nuevo en un momento o contacta con nosotros."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'achat n'a pas abouti. Réessayez dans un instant ou contactez-nous."
+            "value" : "L’achat n’a pas abouti. Réessayez dans un instant ou contactez-nous."
           }
         },
         "nl" : {
@@ -4580,7 +5294,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'achat n'a pas abouti. Vérifiez votre connexion et réessayez."
+            "value" : "L’achat n’a pas abouti. Vérifiez votre connexion et réessayez."
           }
         },
         "nl" : {
@@ -4614,7 +5328,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'achat n'a pas pu être confirmé. Réessayez ou contactez-nous."
+            "value" : "L’achat n’a pas pu être confirmé. Réessayez ou contactez-nous."
           }
         },
         "nl" : {
@@ -4625,12 +5339,46 @@
         }
       }
     },
+    "Köpet pågår" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kauf läuft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase in progress"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra en curso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achat en cours"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aankoop bezig"
+          }
+        }
+      }
+    },
     "Köpet väntar på godkännande, till exempel från en förälder. Tona låses upp så fort det är godkänt." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Kauf wartet auf Zustimmung, zum Beispiel von einem Elternteil. Tona wird freigeschaltet, sobald er genehmigt ist."
+            "value" : "Der Kauf wartet auf Genehmigung, zum Beispiel durch ein Elternteil. Tona wird freigeschaltet, sobald er genehmigt ist."
           }
         },
         "en" : {
@@ -4642,13 +5390,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La compra espera aprobación, por ejemplo de un padre o una madre. Tona se desbloquea en cuanto se apruebe."
+            "value" : "La compra está pendiente de aprobación, por ejemplo, de un padre o una madre. Tona se desbloqueará en cuanto se apruebe."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'achat attend une approbation, par exemple d'un parent. Tona se déverrouille dès qu'il est approuvé."
+            "value" : "L’achat attend une approbation, par exemple d’un parent. Tona se déverrouille dès qu’il est approuvé."
           }
         },
         "nl" : {
@@ -4793,6 +5541,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geluiden"
+          }
+        }
+      }
+    },
+    "Ljud som gör tinnitus lättare att leva med" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klang, der das Leben mit Tinnitus leichter macht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound that makes tinnitus easier to live with"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonido que hace más llevaderos los acúfenos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du son pour vivre plus facilement avec les acouphènes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geluid dat het leven met tinnitus makkelijker maakt"
           }
         }
       }
@@ -4985,7 +5767,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El sonido sube despacio cuando hay silencio a tu alrededor y baja cuando hay ruido."
+            "value" : "El sonido sube despacio cuando hay menos ruido a tu alrededor y baja cuando hay más."
           }
         },
         "fr" : {
@@ -5036,12 +5818,46 @@
         }
       }
     },
+    "Ljudet ingår i Tona Plus. Öppna Tona för att fortsätta." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Klang ist in Tona Plus enthalten. Öffne Tona, um fortzufahren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sound is included in Tona Plus. Open Tona to continue."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sonido está incluido en Tona Plus. Abre Tona para continuar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le son est inclus dans Tona Plus. Ouvrez Tona pour continuer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het geluid is onderdeel van Tona Plus. Open Tona om verder te gaan."
+          }
+        }
+      }
+    },
     "Ljudet just nu" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Klang gerade"
+            "value" : "Klang im Moment"
           }
         },
         "en" : {
@@ -5093,7 +5909,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le son n'a pas pu être chargé. Choisissez un autre son et réessayez."
+            "value" : "Le son n’a pas pu être chargé. Choisissez un autre son et réessayez."
           }
         },
         "nl" : {
@@ -5161,7 +5977,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le son n'a pas pu démarrer sur cette sortie audio. Réessayez."
+            "value" : "Le son n’a pas pu démarrer sur cette sortie audio. Réessayez."
           }
         },
         "nl" : {
@@ -5195,7 +6011,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le son n'a pas pu démarrer. Terminez les appels ou les apps qui enregistrent, puis réessayez."
+            "value" : "Le son n’a pas pu démarrer. Terminez les appels ou les apps qui enregistrent, puis réessayez."
           }
         },
         "nl" : {
@@ -5229,7 +6045,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le son n'a pas pu démarrer. Réessayez dans un instant."
+            "value" : "Le son n’a pas pu démarrer. Réessayez dans un instant."
           }
         },
         "nl" : {
@@ -5297,7 +6113,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le son s'est arrêté plusieurs fois de suite. Vérifiez vos écouteurs et relancez-le."
+            "value" : "Le son s’est arrêté plusieurs fois de suite. Vérifiez vos écouteurs et relancez-le."
           }
         },
         "nl" : {
@@ -5331,7 +6147,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le son s'est arrêté. Relancez-le quand vous voulez."
+            "value" : "Le son s’est arrêté. Relancez-le quand vous voulez."
           }
         },
         "nl" : {
@@ -5468,7 +6284,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Léger courant d'air"
+            "value" : "Léger courant d’air"
           }
         },
         "nl" : {
@@ -5545,6 +6361,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rustige beat"
+          }
+        }
+      }
+    },
+    "Lugnt ljud med ett tryck när det tjuter, hjälp att somna och ett jämnt ljud när du vill fokusera." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhiger Klang mit einem Tippen, wenn es pfeift, Hilfe beim Einschlafen und ein gleichmäßiger Klang, wenn du dich konzentrieren willst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calm sound with one tap when it’s ringing, help falling asleep and a steady sound when you want to focus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonido tranquilo con un toque cuando te pitan los oídos, ayuda para dormirte y un sonido uniforme cuando quieres concentrarte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un son apaisant d’un seul geste quand ça siffle, de l’aide pour vous endormir et un son régulier quand vous voulez vous concentrer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rustig geluid met één tik als het piept, hulp bij het inslapen en een gelijkmatig geluid als je je wilt concentreren."
           }
         }
       }
@@ -5669,13 +6519,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Predeterminado del modo"
+            "value" : "Según el modo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Par défaut du mode"
+            "value" : "Son par défaut du mode"
           }
         },
         "nl" : {
@@ -5749,7 +6599,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lager"
+            "value" : "Toonhoogte omlaag"
           }
         }
       }
@@ -5818,6 +6668,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lage toonhoogte"
+          }
+        }
+      }
+    },
+    "Lös in kod" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code einlösen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redeem code"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canjear código"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser un code"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code inwisselen"
           }
         }
       }
@@ -5896,19 +6780,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neu abgleichen fügt einen neuen Abgleich hinzu und behält die früheren. Dein Klang folgt dem neuesten."
+            "value" : "„Neu abgleichen“ fügt einen neuen Abgleich hinzu und behält die früheren. Dein Klang folgt dem neuesten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Match again adds a new match and keeps the earlier ones. Your sound follows the latest."
+            "value" : "Matching again adds a new match and keeps the earlier ones. Your Sound follows the latest."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volver a ajustar añade un ajuste nuevo y conserva los anteriores. Tu sonido sigue el más reciente."
+            "value" : "Volver a ajustar añade un ajuste nuevo y conserva los anteriores. Tu sonido se basa en el más reciente."
           }
         },
         "fr" : {
@@ -5959,6 +6843,40 @@
         }
       }
     },
+    "Med Tona Plus får du allt i Tona." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Tona Plus bekommst du alles in Tona."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tona Plus gives you everything in Tona."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con Tona Plus tienes todo lo que ofrece Tona."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec Tona Plus, vous avez accès à tout Tona."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met Tona Plus krijg je alles in Tona."
+          }
+        }
+      }
+    },
     "Medelhögt tonläge" : {
       "localizations" : {
         "de" : {
@@ -5988,7 +6906,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Middelste toonhoogte"
+            "value" : "Middelhoge toonhoogte"
           }
         }
       }
@@ -6066,19 +6984,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Mikrofon misst nur, wie laut es im Raum ist, damit Dem Raum folgen den Klang anpassen kann. Es wird kein Ton aufgenommen, gespeichert oder gesendet."
+            "value" : "Das Mikrofon misst nur, wie laut es im Raum ist, damit die Raumanpassung den Klang regeln kann. Nichts wird aufgenommen, gespeichert oder gesendet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The microphone only measures how loud the room is, so Follow the room can adjust the sound. No audio is recorded, saved or sent."
+            "value" : "The microphone only measures how loud the room is, so Follow the Room can adjust the sound. No audio is recorded, saved or sent."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El micrófono solo mide cuánto ruido hay en la sala, para que Seguir el ambiente pueda ajustar el sonido. No se graba, guarda ni envía ningún audio."
+            "value" : "El micrófono solo mide cuánto ruido hay a tu alrededor, para que Seguir el ambiente pueda ajustar el sonido. No se graba, guarda ni envía ningún audio."
           }
         },
         "fr" : {
@@ -6112,7 +7030,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El micrófono solo mide el nivel de ruido de la sala para que tu sonido pueda seguirlo; no se graba, guarda ni envía nada."
+            "value" : "El micrófono solo mide el nivel de ruido a tu alrededor para que tu sonido pueda seguirlo; no se graba, guarda ni envía nada."
           }
         },
         "fr" : {
@@ -6146,7 +7064,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El micrófono solo mide el nivel de ruido de la sala. No se graba, guarda ni envía nada. Mientras mide, el iPhone muestra un punto naranja."
+            "value" : "El micrófono solo mide el nivel de ruido a tu alrededor. No se graba, guarda ni envía nada. Mientras mide, el iPhone muestra un punto naranja."
           }
         },
         "fr" : {
@@ -6194,6 +7112,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zachte akkoorden"
+          }
+        }
+      }
+    },
+    "Motsvarar %@ i månaden" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entspricht %@ im Monat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equal to %@ a month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equivale a %@ al mes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soit %@ par mois"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelijk aan %@ per maand"
           }
         }
       }
@@ -6302,6 +7254,40 @@
         }
       }
     },
+    "Månadsvis" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monatlich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensuel"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maandelijks"
+          }
+        }
+      }
+    },
     "Mörk klang" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6342,7 +7328,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dunkler und leiser, so lange du wählst"
+            "value" : "Dunkler und leiser, so lange du willst"
           }
         },
         "en" : {
@@ -6360,13 +7346,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plus sombre et plus doux, aussi longtemps que vous le choisissez"
+            "value" : "Plus sombre et plus doux, pour la durée de votre choix"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donkerder en zachter, zo lang als je kiest"
+            "value" : "Donkerder en zachter, zo lang als je wilt"
           }
         }
       }
@@ -6445,13 +7431,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natürlicher Raum"
+            "value" : "Natürlicher Raumklang"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natural space"
+            "value" : "Natural Space"
           }
         },
         "es" : {
@@ -6463,13 +7449,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Espace naturel"
+            "value" : "Spatialisation naturelle"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natuurlijke ruimte"
+            "value" : "Natuurlijke ruimtelijkheid"
           }
         }
       }
@@ -6479,13 +7465,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natürlicher Raum nutzt die Bewegungssensoren der Kopfhörer, um das Klangbild ruhig zu halten, wenn du den Kopf drehst. Nichts wird gespeichert oder gesendet."
+            "value" : "Der natürliche Raumklang nutzt die Bewegungssensoren der Kopfhörer, um das Klangbild an seinem Platz zu halten, wenn du den Kopf drehst. Nichts wird gespeichert oder gesendet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natural space uses your headphones’ motion sensors to keep the sound stage still when you turn your head. Nothing is saved or sent."
+            "value" : "Natural Space uses your headphones’ motion sensors to keep the sound stage still when you turn your head. Nothing is saved or sent."
           }
         },
         "es" : {
@@ -6497,13 +7483,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Espace naturel utilise les capteurs de mouvement de vos écouteurs pour garder l’image sonore immobile quand vous tournez la tête. Rien n’est conservé ni envoyé."
+            "value" : "La spatialisation naturelle utilise les capteurs de mouvement de vos écouteurs pour garder l’image sonore immobile quand vous tournez la tête. Rien n’est conservé ni envoyé."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natuurlijke ruimte gebruikt de bewegingssensoren van je koptelefoon om het geluidsbeeld stil te houden als je je hoofd draait. Er wordt niets bewaard of verstuurd."
+            "value" : "Natuurlijke ruimtelijkheid gebruikt de bewegingssensoren van je koptelefoon om het geluidsbeeld op zijn plek te houden als je je hoofd draait. Er wordt niets bewaard of verstuurd."
           }
         }
       }
@@ -6513,13 +7499,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natürlicher Raum funktioniert mit diesen Kopfhörern nicht. Schalte Natürlicher Raum aus."
+            "value" : "Der natürliche Raumklang funktioniert mit diesen Kopfhörern nicht. Schalte ihn aus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natural space does not work with these headphones. Turn off Natural space."
+            "value" : "Natural Space does not work with these headphones. Turn off Natural Space."
           }
         },
         "es" : {
@@ -6531,13 +7517,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Espace naturel ne fonctionne pas avec ces écouteurs. Désactivez Espace naturel."
+            "value" : "La spatialisation naturelle ne fonctionne pas avec ces écouteurs. Désactivez la spatialisation naturelle."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Natuurlijke ruimte werkt niet met deze koptelefoon. Zet Natuurlijke ruimte uit."
+            "value" : "Natuurlijke ruimtelijkheid werkt niet met deze koptelefoon. Zet Natuurlijke ruimtelijkheid uit."
           }
         }
       }
@@ -6803,7 +7789,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona ne joue maintenant que dans des écouteurs."
+            "value" : "Tona ne joue plus que dans les écouteurs."
           }
         },
         "nl" : {
@@ -6877,7 +7863,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nieuwe, eenzijdige of kloppende tinnitus en plotseling gehoorverlies moeten door een arts worden onderzocht. Hoor je plotseling slechter, zoek dan zo snel mogelijk zorg."
+            "value" : "Nieuwe, eenzijdige of kloppende tinnitus en plotseling gehoorverlies moeten door een arts worden onderzocht. Hoor je plotseling slechter, neem dan zo snel mogelijk contact op met een arts."
           }
         }
       }
@@ -6912,6 +7898,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Als je een cijfer kiest, verschijnt het hier."
+          }
+        }
+      }
+    },
+    "När provperioden är slut övergår den automatiskt till ett betalt abonnemang, om du inte säger upp den senast 24 timmar innan den tar slut." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach dem Probezeitraum wird das Abo automatisch kostenpflichtig, wenn du es nicht spätestens 24 Stunden vor Ende des Probezeitraums kündigst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After the free trial, the paid subscription starts automatically unless you cancel at least 24 hours before the trial ends."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras la prueba gratuita, la suscripción pasa a ser de pago automáticamente salvo que la canceles al menos 24 horas antes de que termine la prueba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après l’essai gratuit, l’abonnement devient payant automatiquement, sauf si vous le résiliez au moins 24 heures avant la fin de l’essai."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na de proefperiode gaat het betaalde abonnement automatisch in, tenzij je uiterlijk 24 uur voor het einde van de proefperiode opzegt."
           }
         }
       }
@@ -7120,6 +8140,40 @@
         }
       }
     },
+    "Om köpet godkänns låses Tona upp automatiskt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn der Kauf genehmigt wird, wird Tona automatisch freigeschaltet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the purchase is approved, Tona unlocks automatically."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si se aprueba la compra, Tona se desbloqueará automáticamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si l’achat est approuvé, Tona se déverrouille automatiquement."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als de aankoop wordt goedgekeurd, wordt Tona automatisch ontgrendeld."
+          }
+        }
+      }
+    },
     "Ordningen följer standardljudets ton. Matcha din ton under Mer, så ordnas ljuden efter din." : {
       "localizations" : {
         "de" : {
@@ -7178,7 +8232,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accord d'orgue"
+            "value" : "Accord d’orgue"
           }
         },
         "nl" : {
@@ -7262,13 +8316,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Klang pausieren"
+            "value" : "Deinen Klang pausieren"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause Your sound"
+            "value" : "Pause Your Sound"
           }
         },
         "es" : {
@@ -7429,6 +8483,40 @@
         }
       }
     },
+    "Priserna kunde inte hämtas från App Store." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Preise konnten nicht aus dem App Store geladen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prices could not be loaded from the App Store."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron cargar los precios del App Store."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les prix n’ont pas pu être chargés depuis l’App Store."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De prijzen konden niet uit de App Store worden geladen."
+          }
+        }
+      }
+    },
     "Prova Sus" : {
       "localizations" : {
         "de" : {
@@ -7452,13 +8540,47 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Essayer Souffle"
+            "value" : "Essayer le souffle"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suizen proberen"
+          }
+        }
+      }
+    },
+    "Prova gratis i %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gratis testen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try free for %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba gratis durante %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayer gratuitement pendant %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gratis proberen"
           }
         }
       }
@@ -7514,7 +8636,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En escucha de prueba"
+            "value" : "Escuchando una muestra"
           }
         },
         "fr" : {
@@ -7630,7 +8752,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regen door het raam"
+            "value" : "Regen achter het raam"
           }
         }
       }
@@ -7952,7 +9074,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wie auf dem Telefon"
+            "value" : "Wie auf dem iPhone"
           }
         },
         "en" : {
@@ -8177,7 +9299,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sucre qui s'écoule"
+            "value" : "Sucre qui s’écoule"
           }
         },
         "nl" : {
@@ -8199,7 +9321,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fall asleep"
+            "value" : "Fall Asleep"
           }
         },
         "es" : {
@@ -8211,7 +9333,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S'endormir"
+            "value" : "S’endormir"
           }
         },
         "nl" : {
@@ -8227,7 +9349,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sichern"
+            "value" : "Speichern"
           }
         },
         "en" : {
@@ -8252,6 +9374,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewaar"
+          }
+        }
+      }
+    },
+    "Spara %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sparen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahorra %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Économisez %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bespaar %@"
           }
         }
       }
@@ -8295,13 +9451,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Klang abspielen"
+            "value" : "Deinen Klang abspielen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play Your sound"
+            "value" : "Play Your Sound"
           }
         },
         "es" : {
@@ -8329,7 +9485,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über den Lautsprecher des Telefons spielen"
+            "value" : "Über den iPhone-Lautsprecher spielen"
           }
         },
         "en" : {
@@ -8392,7 +9548,7 @@
         }
       }
     },
-    "Spelar ditt ljud, eller läget du väljer, utan att öppna appen." : {
+    "Spelar Ditt ljud, eller läget du väljer, utan att öppna appen." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8403,25 +9559,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plays your sound, or the mode you choose, without opening the app."
+            "value" : "Plays Your Sound, or the mode you choose, without opening the app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reproduce tu sonido, o el modo que elijas, sin abrir la app."
+            "value" : "Reproduce Tu sonido, o el modo que elijas, sin abrir la app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Joue votre son, ou le mode que vous choisissez, sans ouvrir l’app."
+            "value" : "Joue Votre son, ou le mode que vous choisissez, sans ouvrir l’app."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speelt jouw geluid, of de modus die je kiest, zonder de app te openen."
+            "value" : "Speelt Jouw geluid, of de modus die je kiest, zonder de app te openen."
           }
         }
       }
@@ -8999,7 +10155,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêtez le son avant de changer l'image sonore."
+            "value" : "Arrêtez le son avant de changer l’image sonore."
           }
         },
         "nl" : {
@@ -9039,7 +10195,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stopt het geluid zacht."
+            "value" : "Stopt het geluid geleidelijk."
           }
         }
       }
@@ -9151,7 +10307,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stell den Pegel so ein, dass der Klang das, was du hörst, gerade überdeckt."
+            "value" : "Stell den Pegel so ein, dass der Klang das, was du hörst, gerade eben überdeckt."
           }
         },
         "en" : {
@@ -9175,7 +10331,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stel het niveau zo in dat het geluid net bedekt wat je hoort."
+            "value" : "Stel het niveau zo in dat het geluid net overstemt wat je hoort."
           }
         }
       }
@@ -9306,7 +10462,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Son qui s'amplifie"
+            "value" : "Son qui s’amplifie"
           }
         },
         "nl" : {
@@ -9462,7 +10618,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telefonlautsprecher"
+            "value" : "iPhone-Lautsprecher"
           }
         },
         "en" : {
@@ -9496,7 +10652,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Lautstärke des Telefons gilt auch. Halte den Klang auf einem angenehmen Pegel."
+            "value" : "Auch die Lautstärke des iPhone wirkt sich aus. Halte den Klang auf einem angenehmen Pegel."
           }
         },
         "en" : {
@@ -9707,7 +10863,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Timer for Fall asleep"
+            "value" : "Timer for Fall Asleep"
           }
         },
         "es" : {
@@ -9775,7 +10931,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona Plus can't be bought in your country's App Store right now."
+            "value" : "Tona Plus isn’t available in your country’s App Store right now."
           }
         },
         "es" : {
@@ -9787,7 +10943,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona Plus ne peut pas être acheté sur l'App Store de votre pays pour le moment."
+            "value" : "Tona Plus ne peut pas être acheté sur l’App Store de votre pays pour le moment."
           }
         },
         "nl" : {
@@ -9871,19 +11027,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona darf das Mikrofon nicht verwenden, daher folgt der Klang nicht dem Raum."
+            "value" : "Tona darf das Mikrofon nicht verwenden, daher passt sich der Klang nicht an den Raum an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona may not use the microphone, so the sound does not follow the room."
+            "value" : "Tona doesn’t have access to the microphone, so the sound can’t follow the room."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona no puede usar el micrófono, así que el sonido no sigue el ambiente."
+            "value" : "Tona no tiene permiso para usar el micrófono, así que el sonido no sigue el ambiente."
           }
         },
         "fr" : {
@@ -9911,19 +11067,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona may not use the microphone. You can allow it in Settings › Tona."
+            "value" : "Tona doesn’t have access to the microphone. You can allow it in Settings › Tona."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona no puede usar el micrófono. Puedes permitirlo en Ajustes › Tona."
+            "value" : "Tona no tiene permiso para usar el micrófono. Puedes dárselo en Ajustes › Tona."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona n'a pas accès au micro. Vous pouvez l'autoriser dans Réglages › Tona."
+            "value" : "Tona n’a pas accès au micro. Vous pouvez l’autoriser dans Réglages › Tona."
           }
         },
         "nl" : {
@@ -9951,7 +11107,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona está hecha por Enovira AB."
+            "value" : "Tona es una app de Enovira AB."
           }
         },
         "fr" : {
@@ -10019,7 +11175,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona activado o desactivado"
+            "value" : "Activar o desactivar Tona"
           }
         },
         "fr" : {
@@ -10386,19 +11542,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ohne Kopfhörer kann Tona über den eigenen Lautsprecher des Telefons spielen. Das passt zu Einschlafen auf dem Nachttisch. Dem Raum folgen ist über den Lautsprecher aus."
+            "value" : "Ohne Kopfhörer kann Tona über den Lautsprecher des iPhone spielen. Das passt zu „Einschlafen“ mit dem iPhone auf dem Nachttisch. Über den Lautsprecher ist die Raumanpassung aus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Without headphones, Tona can play through the phone’s own speaker. That suits Fall asleep on the bedside table. Follow the room is off on the speaker."
+            "value" : "Without headphones, Tona can play through the phone’s own speaker, which suits Fall Asleep with the phone on your bedside table. Follow the Room is off on the speaker."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin auriculares, Tona puede sonar por el altavoz del propio teléfono. Va bien para Dormir en la mesilla de noche. Seguir el ambiente se desactiva con el altavoz."
+            "value" : "Sin auriculares, Tona puede sonar por el altavoz del propio teléfono. Va bien para el modo Dormir, con el teléfono en la mesilla de noche. Seguir el ambiente se desactiva con el altavoz."
           }
         },
         "fr" : {
@@ -10410,7 +11566,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zonder koptelefoon kan Tona via de eigen luidspreker van de telefoon spelen. Dat past bij Inslapen op het nachtkastje. Volg de ruimte staat uit via de luidspreker."
+            "value" : "Zonder koptelefoon kan Tona via de eigen luidspreker van de telefoon spelen. Handig voor Inslapen, met de telefoon op het nachtkastje. Volg de ruimte staat uit als het geluid via de luidspreker speelt."
           }
         }
       }
@@ -10420,13 +11576,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ohne Mikrofon funktioniert alles außer Dem Raum folgen."
+            "value" : "Ohne Mikrofon funktioniert alles außer der Raumanpassung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Without the microphone, everything works except Follow the room."
+            "value" : "Without the microphone, everything works except Follow the Room."
           }
         },
         "es" : {
@@ -10454,13 +11610,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ohne Mikrofon funktioniert alles außer Dem Raum folgen. Du kannst das jederzeit in den Einstellungen ändern."
+            "value" : "Ohne Mikrofon funktioniert alles außer der Raumanpassung. Du kannst das jederzeit in den Einstellungen ändern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Without the microphone, everything works except Follow the room. You can change this in Settings whenever you like."
+            "value" : "Without the microphone, everything works except Follow the Room. You can change this in Settings whenever you like."
           }
         },
         "es" : {
@@ -10713,13 +11869,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nous n'avons trouvé aucun abonnement actif sur ce compte Apple."
+            "value" : "Nous n’avons trouvé aucun abonnement actif sur ce compte Apple."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We hebben geen actief abonnement gevonden voor deze Apple-account."
+            "value" : "We hebben geen actief abonnement gevonden voor dit Apple-account."
           }
         }
       }
@@ -10735,7 +11891,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Which is most alike?"
+            "value" : "Which is closest?"
           }
         },
         "es" : {
@@ -10938,7 +12094,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle %lld Klänge zeigen"
+            "value" : "Alle %lld Klänge anzeigen"
           }
         },
         "en" : {
@@ -10978,7 +12134,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show the question"
+            "value" : "Ask for access"
           }
         },
         "es" : {
@@ -11006,7 +12162,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weniger zeigen"
+            "value" : "Weniger anzeigen"
           }
         },
         "en" : {
@@ -11074,13 +12230,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle, was dem Klang ähnelt, den du hörst."
+            "value" : "Wähle, was dem Geräusch ähnelt, das du hörst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose what sounds like the sound you hear."
+            "value" : "Choose what is closest to the sound you hear."
           }
         },
         "es" : {
@@ -11126,7 +12282,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez un chiffre ci-dessus, et le commentaire sera enregistré avec lui."
+            "value" : "Choisissez un chiffre ci-dessus pour que le commentaire soit enregistré."
           }
         },
         "nl" : {
@@ -11148,19 +12304,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chooses how long Fall asleep plays."
+            "value" : "Chooses how long Fall Asleep plays."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige cuánto tiempo suena Dormir."
+            "value" : "Elige cuánto tiempo suena el modo Dormir."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisit combien de temps S’endormir joue."
+            "value" : "Choisit la durée de S’endormir."
           }
         },
         "nl" : {
@@ -12114,6 +13270,74 @@
         }
       }
     },
+    "Årsvis" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jährlich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yearly"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuel"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaarlijks"
+          }
+        }
+      }
+    },
+    "Återställ köp" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käufe wiederherstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore purchases"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar compras"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer les achats"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aankopen herstellen"
+          }
+        }
+      }
+    },
     "Öppna Inställningar" : {
       "localizations" : {
         "de" : {
@@ -12148,36 +13372,70 @@
         }
       }
     },
-    "Öppna Tona först och hitta ditt ljud." : {
+    "Öppna Tona först och hitta din ton." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne zuerst Tona und finde deinen Klang."
+            "value" : "Öffne zuerst Tona und finde deinen Ton."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Tona first and find your sound."
+            "value" : "Open Tona first and find your tone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Tona primero y encuentra tu sonido."
+            "value" : "Abre Tona primero y encuentra tu tono."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez d’abord Tona et trouvez votre son."
+            "value" : "Ouvrez d’abord Tona et trouvez votre tonalité."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open eerst Tona en vind jouw geluid."
+            "value" : "Open eerst Tona en vind je toon."
+          }
+        }
+      }
+    },
+    "Öppnas i webbläsaren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird im Browser geöffnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens in the browser."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se abre en el navegador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’ouvre dans le navigateur."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opent in de browser."
           }
         }
       }

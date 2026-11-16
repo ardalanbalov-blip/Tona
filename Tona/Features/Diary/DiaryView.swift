@@ -96,7 +96,7 @@ struct DiaryView: View {
                         .font(.body.weight(.medium))
                         .foregroundStyle(palette.accentText)
                         .accessibilityHidden(true)
-                    Text("\(Int(count)) av de senaste \(Int(period.days)) dagarna")
+                    Text("\(Int(count)) av de senaste \(Int(period.days)) nätterna")
                         .font(.headline)
                         .foregroundStyle(palette.text)
                         .fixedSize(horizontal: false, vertical: true)

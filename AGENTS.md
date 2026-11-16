@@ -208,6 +208,9 @@ kontrolltester:
   `Tona/Scripts/concurrency_escapes.json` (`test_concurrency_escapes.py`).
 - **Uteslutna delar.** `test_excluded_subsystems.py` (regel 9, inga paket,
   bakgrundsläget bara `audio`).
+- **Butikstexter.** `test_store_texts.py`: längderna, de tre filerna per
+  språk, slutraderna, de tre texterna, orden ur Skriv inte (regel 8) och att
+  ingen mening om provperioden nämner en längd.
 
 ## Texter, data och dokument
 
@@ -242,11 +245,23 @@ Gör aldrig detta själv; det kräver ägarens Apple- och GitHub-konton:
 1. Apple Developer: App Group `group.com.enovira.tona`, App ID
    `com.enovira.tona` och `com.enovira.tona.widgets` med gruppen påslagen,
    och en App Store-profil för vart och ett (före första arkiveringen).
-2. App Store Connect: appens post under Enovira, prenumerationsgruppen och
-   produkterna `com.enovira.tona.plus.monthly` och
-   `com.enovira.tona.plus.yearly` med fyra dagars provperiod.
-3. GitHub-secrets i Tona-repot (listan står överst i `deploy-tona.yml`).
-4. Starta `deploy-tona.yml` och `tona-tests.yml`.
+2. App Store Connect: appens post under Enovira (namnet ur
+   `Tona/AppStore/name_subtitle_keywords.md`), prenumerationsgruppen
+   Tona Plus och produkterna `com.enovira.tona.plus.yearly` och
+   `com.enovira.tona.plus.monthly` med priser, namn och beskrivningar
+   (`Tona/AppStore/subscriptions.md`).
+3. Provperiodens längd: välj en av de längder App Store Connect erbjuder,
+   lägg den som gratis introduktionserbjudande på båda produkterna och skriv
+   in valet i `docs/decisions/0002-provperiodens-langd.md` och
+   `subscriptions.md`. Appen läser längden från StoreKit; ingen annan text
+   nämner den.
+4. Platshållarna: publicera en integritetspolicy och en supportadress och
+   byt `[INTEGRITETSPOLICY-URL]` och `[SUPPORT-E-POST]` överallt
+   (`Tona/AppStore/release_checklist.md`, avsnitt 0). Klistra in
+   butikstexterna för hand (fastlane laddar inte upp metadata) och granska
+   dem mot de medicintekniska reglerna före första inskicket.
+5. GitHub-secrets i Tona-repot (listan står överst i `deploy-tona.yml`).
+6. Starta `deploy-tona.yml` och `tona-tests.yml`.
 
 ## Saker som är bannlysta
 

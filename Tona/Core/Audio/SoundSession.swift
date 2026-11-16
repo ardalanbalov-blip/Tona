@@ -72,11 +72,13 @@ import UIKit
     /// headphones, which resume by themselves.
     private(set) var awaitsListener = false
 
-    /// Set by the paywall: play and the previews throw `.locked` while true.
+    /// Set by the paywall: play, the previews and matching throw `.locked`
+    /// while true, and setting it stops whatever sounds, matching included
+    /// (Matcha om can be open when the subscription ends).
     var locked = false {
         didSet {
             guard locked, !oldValue else { return }
-            if isPlaying || status == .previewing { stop() }
+            if status != .stopped { stop() }
         }
     }
 
@@ -292,8 +294,10 @@ import UIKit
     /// The engine without the microphone and without layers: silent until
     /// `updateMatching`. Matching starts quiet: the first signal plays no
     /// louder than `SoundSafety.matchingStartDBFS`, so start the level slider
-    /// there and keep one matching session through the octave check.
+    /// there and keep one matching session through the octave check. Locked
+    /// (the paywall is up) it throws `.locked`; the first run is never locked.
     func startMatching() throws {
+        guard !locked else { throw SoundSessionError.locked }
         guard status != .matching else { return }
         try begin(Playback(kind: .matching, mode: .yourSound, profile: nil, nature: nil),
                   timerSeconds: nil, status: .matching)

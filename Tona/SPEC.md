@@ -24,7 +24,7 @@ Nothing in Tona has been compiled or run on a phone yet (2026-11-16).
 | M1 Ljud | Sound engine: generator, noise band, mixer, limiter, nature sounds, sleep-timer logic, microphone level meter, `SoundSession` | Written, unbuilt (untested on a device) |
 | M2 Matchning och Hem | Onboarding, tone matching with octave check, profiles, Hem, Ljud, Mer | Written, unbuilt (untested on a device) |
 | M3 Sömn och dagbok | Somna timer, speaker mode, diary, widget, Live Activity, controls, Siri | Written, unbuilt (untested on a device) |
-| M4 Betalning och butik | Tona Plus, paywall, six languages complete, store texts, privacy label | Unbuilt |
+| M4 Betalning och butik | Tona Plus, paywall, six languages complete, store texts, privacy label | Written, unbuilt (untested on a device; nothing set up in App Store Connect) |
 | M5 Test | TestFlight with 10–20 people who have tinnitus (owner) | Not started |
 
 ## Out of scope for 1.0
@@ -36,7 +36,7 @@ but only to measure the room's level.
 ## First run
 
 Status: written, unbuilt, untested on a device (M2: `RootView`, `FirstRun`,
-`OnboardingView`, `MatchingFlowView`); the paywall unbuilt (M4).
+`OnboardingView`, `MatchingFlowView`; M4: the paywall, `PaywallView`).
 
 The first run reaches the paywall in under three minutes, and the user has
 already heard their own sound by then.
@@ -48,7 +48,7 @@ already heard their own sound by then.
 2. **Hitta din ton.** Tone matching (below). The button is "Det här liknar
    mitt". It can be skipped; then a broad standard sound is used.
 3. **Ditt ljud.** The app plays the user's sound at once for 20 seconds.
-4. **Paywall** (M4).
+4. **Paywall** (M4, see Tona Plus).
 5. **Hem.**
 
 The onboarding and Om appen carry three texts: Tona does not replace care;
@@ -60,15 +60,15 @@ As written in M2:
 - `RootView` shows the first run while `tona.firstrun.done` (`FirstRun.key`)
   is absent: `OnboardingView`, then `MatchingFlowView(isFirstRun: true)`.
   The key is set when the matching flow ends (after Ditt ljud), and the tabs
-  follow; one comment marks where the M4 paywall goes. The step is not saved,
+  follow, under the paywall without Tona Plus (M4). The step is not saved,
   so a first run closed half-way starts again from the welcome page.
 - `OnboardingView` has two pages and, only while iOS has never asked, a third
   for the microphone. Page 1: what Tona does and the three texts. Page 2:
   headphones give the best match, with a chip that shows live whether
   headphones are connected; the phone speaker works too. Page 3: the
   microphone only measures the room's level, and without it everything works
-  except Följ rummet. Its only button, "Fortsätt", shows iOS's own question
-  and continues whatever the answer (App Review 5.1.1(iv): no "Tillåt" and no
+  except Följ rummet. Its main button, "Fortsätt" (beside "Tillbaka"), shows
+  iOS's own question and continues whatever the answer (App Review 5.1.1(iv): no "Tillåt" and no
   "Inte nu" before the system question). This is one page more than the
   build spec's two.
 - In the first run the matching flow has "Hoppa över" and no way back to the
@@ -80,7 +80,7 @@ As written in M2:
 
 Status: written, unbuilt, untested on a device (M2: `HomeView`, `SoundsView`,
 `MoreView` and its pages; M3: Dagbok, `DiaryView`, Somna's length on Hem and
-the phone's speaker on Ljud).
+the phone's speaker on Ljud; M4: Mer › Abonnemang, `TonaPlusSection`).
 
 | Tab | Content |
 | --- | --- |
@@ -148,7 +148,11 @@ opened):
   profile, newest first, with date, kind, pitch and ear, and "Används nu" on
   the newest; the level is never shown). Inställningar: Språk and Utseende.
   Integritet and Om appen (what Tona is, the three texts, the sound credits,
-  the version, "Tona görs av Enovira AB."). The subscription row comes in M4.
+  the version, "Tona görs av Enovira AB."). As written in M4, a section
+  Abonnemang sits between Matchning and Inställningar (`TonaPlusSection`):
+  "Tona Plus" with Aktivt or Inte aktivt, Hantera abonnemang (Apple's own
+  sheet), Återställ köp (which also says when Tona Plus is found) and Lös in
+  kod (the renewal-terms alert, then Apple's code sheet).
 
 ## Modes
 
@@ -485,7 +489,8 @@ As written in M3:
 
 Status: written, unbuilt, untested on a device (M3: the widget extension
 `TonaWidgets`, `Widgets/Shared`, `TonaLiveActivityController`,
-`App/Intents`). Needs the App Group before the first archive (below).
+`App/Intents`; M4: `AccessGate`). Needs the App Group before the first
+archive (below).
 
 A Live Activity while sound plays, a lock-screen widget, a control, and App
 Intents with App Shortcuts, so Det tjuter nu starts with one tap without
@@ -531,9 +536,24 @@ As written in M3:
   "Stoppa/Pausa Tona" (`Resources/AppShortcuts.xcstrings`). None opens the
   app. Before the first run is over (welcome pages, matching and the advice
   about a comfortable level), Siri, Shortcuts and the controls refuse to
-  start and say "Öppna Tona först och hitta ditt ljud." A start that fails
+  start and say "Öppna Tona först och hitta din ton." A start that fails
   (no headphones with the speaker off, say) gives the app's own message in
   Siri, Shortcuts and the controls alike (`TonaIntentRefusal`).
+- **Tona Plus for Siri and the controls** (written in M4, `AccessGate`).
+  An intent can launch Tona in the background without any screen, where the
+  paywall's lock never runs, so every start from Siri, Shortcuts, the Action
+  Button or a control asks `AccessGate` first: the first run, then Tona Plus
+  (`TonaPlusStore.hasAccess()`, StoreKit's verified entitlements on the
+  phone, no connection needed). Without Tona Plus they start nothing and say
+  "Ljudet ingår i Tona Plus. Öppna Tona för att fortsätta."; a refused control
+  writes the state that stands and reloads, so it flips back to off. "Starta
+  eller stoppa Tona" asks only when it would start. A stop (Stoppa Tona, the
+  Live Activity's Stoppa, a control turned off) is always allowed. When the
+  gate finds Tona Plus while the sound is still locked (Tona was suspended
+  with the paywall up, and Tona Plus came outside the app: Settings, an
+  offer code in the App Store, an Ask to Buy approval), it brings the app's
+  store up to date and releases the lock before the start, so a subscriber
+  is never refused.
 - **Background starts** play without the microphone (Följ rummet at offset
   0) and may start the Live Activity, as App Intents that are
   `AudioPlaybackIntent` and `LiveActivityIntent`. That iOS really allows
@@ -547,11 +567,18 @@ As written in M3:
 
 ## Tona Plus
 
-Status: unbuilt (M4).
+Status: written, unbuilt, untested on a device (M4: `TonaPlusStore`,
+`TonaPlusRules`, `PaywallView`, `TonaPlusSection`, `TonaLinks`, `AccessGate`
+and the lock in `RootView`). Nothing is set up in App Store Connect yet, and
+no purchase, restore or code has been tried in the sandbox.
 
-A hard paywall after tone matching, no free tier. Both plans have a four-day
-free trial as an introductory offer; the yearly plan is preselected. Lös in
-kod and Återställ köp as in Misoki.
+A hard paywall after tone matching, no free tier. Both plans have a free
+trial as an introductory offer; the yearly plan is preselected. Lös in kod
+and Återställ köp as in Misoki. The trial's length is chosen in App Store
+Connect, not in the code (`docs/decisions/0002-provperiodens-langd.md`: the
+build spec's length is not one App Store Connect offers). The app reads it
+from StoreKit, and no text in the app or the store names it (only ADR 0002
+and `AppStore/subscriptions.md` discuss the choice, for the owner).
 
 | Product | Price (start point) |
 | --- | --- |
@@ -565,12 +592,90 @@ purchases never unlock: Misoki's logic unchanged, with the products as a
 parameter. The app counts locally how many users complete the matching; the
 count never leaves the phone (written in M2: `MatchingStats`).
 
+As written in M4:
+
+- **Paywall** (`PaywallView`). An overlay in `RootView` over the tabs and
+  the tab bar whenever the first run is done and there is no Tona Plus
+  (`TonaPlusStore.needsPaywall`, false until the first entitlement check has
+  answered, so a subscriber never sees it flash). It cannot be closed. From
+  the top: "Ljud som gör tinnitus lättare att leva med", four benefits and
+  "Inget konto" (what is saved stays on the phone, never with us); the two
+  plans with StoreKit's own prices, yearly first and preselected; in each
+  the amount billed ("<pris> per år" or "<pris> per månad") is the largest
+  price on the screen, and the yearly plan's monthly equivalent ("Motsvarar
+  <pris> i månaden") and saving follow it, smaller (App Review 3.1.2); then,
+  only while StoreKit says this Apple Account can get the trial, the line
+  "Gratis i <längd>, sedan <pris> per år" (or per månad) and the button
+  "Prova gratis i <längd>", both smaller than the billed price, otherwise
+  "Fortsätt"; the renewal terms in the normal text colour at footnote size
+  (the trial sentence only with a trial; renewal at the price shown, cancel
+  at least 24 hours before the period ends, managed in the App Store); Lös
+  in kod (the renewal-terms alert, then Apple's code sheet) and Återställ
+  köp; Användarvillkor (Apple's standard EULA, `TonaLinks.terms`) and
+  Integritet (the app's own page in a sheet). Prices that cannot load show
+  the error with Försök igen; after a purchase that needs approval (Ask to
+  Buy) it says "Om köpet godkänns låses Tona upp automatiskt.", which stays
+  true when the request is declined or runs out (StoreKit sends nothing
+  then). VoiceOver starts on the title and
+  reads nothing beneath; nothing beneath takes a touch.
+- **Lock.** While the paywall shows, `TonaCommands.setLocked(true)`: play,
+  the previews and matching throw `.locked` and whatever sounds stops,
+  matching included; sound that starts anyway is stopped at once (`RootView`
+  watches `session.status`). Matcha om, a full-screen cover above the
+  paywall, closes when Tona Plus ends while it is open. The first run
+  (welcome, matching, 20 seconds of Ditt ljud) is never locked: the paywall
+  comes after it.
+- **Access** is a verified, unrevoked current entitlement for one of the two
+  products (`TonaPlusRules.grantsAccess`), asked at launch, each time the app
+  comes to the front, after every `Transaction.updates` event, a purchase, a
+  restore and a code. An expiry while the app stays open is noticed the next
+  time it comes to the front.
+- **Trial.** `TonaPlusStore.trialEligible` is false until StoreKit says yes
+  (`isEligibleForIntroOffer`, once per subscription group), asked again in
+  every refresh, after a successful price load and after a restore, and false
+  when the prices cannot load and while Tona Plus is active (a paywall that
+  returns after a refund asks StoreKit again before any trial shows). The
+  length is the plan's introductory offer when it is free
+  (`TonaPlusRules.freeTrialPeriod`), written in the app's language
+  (`TonaPlusRules.trialLength`).
+- **Siri and the controls:** `AccessGate` (Widgets, Live Activity and Siri).
+  **Mer:** the Abonnemang section (Screens).
+- **Unlock argument.** `-TonaPlusUnlocked` skips the paywall in Debug and
+  sandbox builds only, for UI tests and screenshots.
+- `TonaPlusRulesTests` (Swift Testing: the product ids, access, the saving,
+  the unlock argument, the plan Fortsätt buys, the error texts, the trial
+  length in Swedish and English) and `AccessGateTests`. Never run.
+
+## App Store
+
+Status: written (M4); nothing is entered in App Store Connect.
+
+`Tona/AppStore/` is never compiled or bundled (no target has a source
+there). Per language (sv, en-US, de-DE, nl-NL, es-ES, fr-FR):
+`description.txt`, `promotional_text.txt` and `support.txt`. Beside them
+`name_subtitle_keywords.md` (the name, "Tona: ljud vid tinnitus" in Swedish
+and its equivalents, the subtitles and the keywords), `review_notes.txt`,
+`app_privacy.md` (Data Not Collected, flow by flow), `subscriptions.md`,
+`screenshots.md` and `release_checklist.md` (the release runbook, blockers
+first). `docs/testchecklista.md` is the device walk-through in Swedish.
+fastlane uploads no metadata: the owner pastes the texts into App Store
+Connect. The texts name no trial length and no price, and use the app's mode
+names. Each description ends with Apple's standard EULA and
+`[INTEGRITETSPOLICY-URL]`, and each support text with `[SUPPORT-E-POST]`:
+placeholders the owner replaces before the first submission
+(`release_checklist.md`, section 0). `Scripts/test_store_texts.py` checks
+the limits, the three files per language, the closing lines, the three
+required notes, the "Skriv inte" words and that no sentence about the trial
+names a length. No native speaker has read the de, nl, es or fr texts.
+
 ## Languages
 
-Status: unbuilt (M0 catalogs, complete in M4). Every text in the M0 to M3
-code has all six languages: `Localizable.xcstrings` (354 keys after M3), the
-widget extension's own catalog (18 keys) and the Siri phrases in
-`AppShortcuts.xcstrings` (6 phrases); no translation has been read by a
+Status: written, complete in six languages (M4), unbuilt. Every text in the
+M0 to M4 code has all six languages: `Localizable.xcstrings` (391 keys after
+M4), the widget extension's own catalog (18 keys), the Siri phrases in
+`AppShortcuts.xcstrings` (6 phrases) and `InfoPlist.xcstrings` (4 keys).
+`localization_audit.py check` is silent, and the store checker's "Skriv
+inte" lists find nothing in any catalog. No translation has been read by a
 native speaker.
 
 Swedish (source and key), English, German, Dutch, Spanish and French from day
@@ -604,7 +709,10 @@ M3 adds that the diary is kept on the phone, "aldrig hos oss" (the same
 backup note applies), that Tona never sends it, and that it is deleted with
 the app. The widget extension reads only what plays now (mode, title,
 symbol, timer) from the App Group `group.com.enovira.tona`; it has no
-microphone, audio or network code and no background mode.
+microphone, audio or network code and no background mode. As written in M4,
+purchases, the trial and offer codes go through Apple's StoreKit on the
+phone, and Tona sends nothing anywhere; `AppStore/app_privacy.md` gives the
+App Privacy answer, Data Not Collected, flow by flow.
 
 ## Wording
 
@@ -644,9 +752,11 @@ a restart), `MatchingScaleTests`, `MatchingStatsTests`, `PitchFitTests`,
 `HomeFormatTests` and `SoundsScreenRulesTests`. M3 wrote `DiaryStoreTests`
 (the diary survives a restart), `SleepChoiceTests`, `TonaWidgetStateTests`,
 `TonaCommandsTests` and `TonaLiveActivityControllerTests`, and a HomeFormat
-test for Somna's fade line.
-None of the Swift tests has run yet; `Scripts/test_pitch_fit.py` and
-`Scripts/test_app_shortcuts.py` run and pass locally.
+test for Somna's fade line. M4 wrote `AccessGateTests` and rewrote
+`TonaPlusRulesTests` in Swift Testing, with the trial length.
+None of the Swift tests has run yet; `Scripts/test_pitch_fit.py`,
+`Scripts/test_app_shortcuts.py` and `Scripts/test_store_texts.py` run and
+pass locally.
 
 Digital level limits say nothing about the sound pressure at the ear, and
 green tests in a simulator prove neither sound quality nor endurance in the

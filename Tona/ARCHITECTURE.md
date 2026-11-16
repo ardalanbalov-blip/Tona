@@ -3,9 +3,11 @@
 How sound moves through Tona, and how the screens reach it. Written
 2026-11-15 for M0, rewritten for M1 (Ljud) from the code in `Core/Audio` and
 `Core/Domain`, extended for M2 (Matchning och Hem) with the app layer:
-`App/`, `Core/Domain` and `Features/`, and for M3 (Sömn och dagbok) with the
+`App/`, `Core/Domain` and `Features/`, for M3 (Sömn och dagbok) with the
 diary, the widget extension, the Live Activity and Siri (`Core/Diary`,
-`Features/Diary`, `Widgets/`, `App/Intents`). **Everything here is unbuilt:** the
+`Features/Diary`, `Widgets/`, `App/Intents`), and for M4 (Betalning och butik)
+with Tona Plus (`Core/Purchases`, `Features/Paywall`, `App/AccessGate.swift`).
+**Everything here is unbuilt:** the
 code is written but has never been compiled, its unit tests have never run,
 and nothing has played on a phone. When the chain changes, update this page
 in the same commit.
@@ -265,7 +267,7 @@ phone speaker, or a line out that may feed speakers in the room, the meter
 would hear Tona's own sound. The offset never waits above the session's
 headroom (`maxOffsetDB`), and a smaller range applies at once.
 
-## App layer (M2, M3)
+## App layer (M2, M3, M4)
 
 ```
  TonaApp.init ─► TonaCommands.shared (created once, never by a view)
@@ -275,9 +277,10 @@ headroom (`maxOffsetDB`), and a smaller range applies at once.
  WindowGroup: RootView
    .environment(session) .environment(profiles) .environment(diary) .environment(TonaPlusStore)
    ├── first run (tona.firstrun.done absent): OnboardingView ─► MatchingFlowView(isFirstRun: true)
-   └── tabs: Hem (HomeView) · Ljud (SoundsView) · Dagbok (DiaryView, M3) ·
-             Mer (MoreView ─► MatchingFlowView in a cover,
-             MatchHistoryView, MoreLanguageView, PrivacyView, AboutView)
+   ├── tabs: Hem (HomeView) · Ljud (SoundsView) · Dagbok (DiaryView, M3) ·
+   │         Mer (MoreView ─► MatchingFlowView in a cover, MatchHistoryView,
+   │         TonaPlusSection (M4), MoreLanguageView, PrivacyView, AboutView)
+   └── .overlay: PaywallView (M4) while firstRunDone && plus.needsPaywall
 ```
 
 - **`TonaCommands`** (`App/TonaCommands.swift`, `@MainActor final class`,
@@ -454,8 +457,10 @@ How the screens reach sound:
 - **Intents run in the app's process** and reach sound only through
   `TonaCommands.shared`, which exists from `TonaApp.init` (also on a cold
   launch in the background, when no view is built). `openAppWhenRun` is
-  false for all of them. Starts check `FirstRun.key` first
-  (`TonaIntentRefusal`: nothing plays before the first run is over).
+  false for all of them. Every start asks `AccessGate.check()` first (M4;
+  before M4 only `FirstRun.key`): nothing plays before the first run is
+  over or without Tona Plus (`TonaIntentRefusal.firstRunUnfinished`,
+  `.needsPlus`; see "Purchases"). Stops never ask.
 - **Background starts without the microphone.** A start while the app is not
   active plays as `.playback` without the meter (`SoundSessionRules.meters`
   needs a foreground start), so iOS's refusal to start recording in the
@@ -507,9 +512,101 @@ How the screens reach sound:
   the Fastfile writes). The owner registers the group before the first
   archive.
 
+## Purchases (M4)
+
+```
+ StoreKit (on the phone)                         TonaPlusStore.shared (@MainActor @Observable, injected by TonaApp)
+   Transaction.updates ─────────────────────────► finish, refreshEntitlement
+   Transaction.currentEntitlements ─────────────► isSubscribed (nil until the first answer) ─► needsPaywall
+   Product.products(for:) ──────────────────────► products (yearly, monthly), loadState
+   SubscriptionInfo.isEligibleForIntroOffer ────► trialEligible
+   AppStore.sync (Återställ köp), offer code sheet, manage-subscriptions sheet
+
+ RootView: showsPaywall = firstRunDone && plus.needsPaywall
+   ├── .overlay PaywallView (covers the tabs and the tab bar; content beneath: no hit testing, hidden from VoiceOver)
+   ├── onChange(showsPaywall, initial) ─► TonaCommands.setLocked ─► SoundSession.locked
+   └── onChange(session.status) ─► TonaCommands.stop() while the paywall shows
+
+ Intent in the app's process ─► AccessGate.check() ─► FirstRun.key, then TonaPlusStore.hasAccess() (nonisolated static)
+   └── access while SoundSession.locked ─► TonaPlusStore.shared.refreshEntitlement() ─► TonaCommands.setLocked(false)
+```
+
+- **Entitlement.** `TonaPlusStore` (`Core/Purchases/TonaPlusStore.swift`) is
+  made once, as `TonaPlusStore.shared`, which `TonaApp` injects and
+  `AccessGate` brings up to date (previews and tests make their own). `refreshEntitlement()` walks
+  `StoreKit.Transaction.currentEntitlements` and stops at the first verified
+  transaction that `TonaPlusRules.grantsAccess` accepts (one of the two
+  product ids, no revocation date); StoreKit already leaves expired
+  subscriptions out and keeps one in Billing Grace Period. `isSubscribed` is
+  nil until that first answer, so `needsPaywall` (`isSubscribed == false`)
+  never flashes the paywall for a subscriber. RootView refreshes at launch
+  and each time the scene becomes active; the init's `Transaction.updates`
+  loop (renewals, refunds, Ask to Buy approvals, codes redeemed in the App
+  Store) finishes each transaction and refreshes. An expiry produces no
+  update, so it is seen at the next foreground refresh.
+- **Trial eligibility.** `trialEligible` starts false. `refreshTrialEligibility()`
+  asks `isEligibleForIntroOffer` of the first loaded product's subscription
+  (one introductory offer per group, so one answer covers both plans) and is
+  false without products. It runs in every `refresh()` (directly, or at the
+  end of a successful `loadProducts()`, which Försök igen also calls) and
+  after a restore; a failed load sets it false, and so does
+  `refreshEntitlement()` whenever Tona Plus is active (bypass included);
+  `refreshTrialEligibility()` does not ask while it is. A paywall that
+  returns after a refund therefore never shows an answer from before the
+  trial was bought: its `.task` refresh asks StoreKit again. The paywall
+  shows the trial only when `trialEligible` is true and the selected plan's
+  introductory offer is free (`TonaPlusRules.freeTrialPeriod`); `TonaPlusRules.trialLength`
+  writes StoreKit's period with `DateComponentsFormatter` (full units, a
+  Gregorian calendar with the app's locale, `appLocale` = the bundle's chosen
+  localization). No length is written anywhere in the code.
+- **Purchase, restore, codes.** `purchase(_:)` lets StoreKit apply the trial;
+  `.pending` sets `purchasePending`, shown on the paywall as "Om köpet
+  godkänns låses Tona upp automatiskt." (StoreKit sends nothing for a
+  declined or expired Ask to Buy request, so the flag can outlive it and the
+  line says only what happens on approval). `restore` runs
+  `AppStore.sync()` only on a tap (it may ask to sign in). Lös in kod first
+  shows the renewal terms (`View.codeRenewalTerms`, shared by `PaywallView`
+  and `TonaPlusSection`), then `.offerCodeRedemption`; its completion
+  refreshes the entitlement. The renewal-terms alert hangs on its own
+  button; under Mer each alert and sheet hangs on its own row.
+- **The lock.** `PaywallView` sits in an `.overlay` of RootView's root (not a
+  cover), above the tabs and their tab bar, from the moment the first run is
+  done. `onChange(of: showsPaywall, initial: true)` sets
+  `TonaCommands.setLocked`, so `SoundSession.play`, the previews and
+  `startMatching()` throw `.locked` and setting it stops whatever sounds,
+  matching included (the keyboard is dismissed too);
+  `onChange(of: session.status)` stops anything that starts while the
+  paywall shows. Matcha om is a `.fullScreenCover`, which sits above the
+  overlay, so `MoreView` closes it when `plus.needsPaywall` turns true (its
+  `onDisappear` stops the matching sound). During the first run `showsPaywall` is false, so the
+  matching and Ditt ljud play.
+- **AccessGate** (`App/AccessGate.swift`, app only; listed in
+  `test_excluded_subsystems.py`'s app-only names). An intent can cold-launch
+  the app in the background with no scene, so RootView never runs there.
+  `AccessGate.check(defaults:)` (`@MainActor`) reads `FirstRun.key` and, only
+  when the first run is done, `await TonaPlusStore.hasAccess()`, a
+  `nonisolated static` function that touches no main-actor state: the unlock
+  argument in a Debug or sandbox build (`TonaPlusRules.bypassAllowed` with
+  `ListeningBuildFeatures.experimentsAvailable`), else the same verified
+  entitlement walk. The pure `refusal(firstRunDone:hasAccess:)` decides:
+  first run first, then Tona Plus. With access while `session.locked` is
+  still true (a warm app suspended with the paywall up, Tona Plus gained
+  outside it), it awaits `TonaPlusStore.shared.refreshEntitlement()` and,
+  once `isSubscribed` is true, calls `TonaCommands.setLocked(false)`, in
+  that order: with the store still saying no, RootView's status handler
+  would stop the start. `StartTonaIntent`, `ToggleTonaIntent`
+  (only when `TonaCommands.toggleStops` says it would start) and the app
+  branch of `SetTonaRunningIntent` (value true) call it; a refused or failed
+  control start calls `publishWidgetState()` and `TonaWidgetState.reloadWidgets()`
+  so the control flips back. Stops never call it.
+- **No StoreKit configuration file** exists (it needs Xcode on a Mac); every
+  purchase path is tested in the sandbox (`docs/testchecklista.md`,
+  section 12), except approving or declining an Ask to Buy request, which
+  only StoreKit Testing in Xcode can do: the sandbox leaves it pending.
+
 ## What is unbuilt
 
-All of M1, M2 and M3, in particular:
+All of M1, M2, M3 and M4, in particular:
 
 - Nothing has been compiled. The riskiest spots are the Swift Testing
   `@Test(arguments:)` tests, `didSet` on tracked properties of the
@@ -546,6 +643,17 @@ All of M1, M2 and M3, in particular:
   iOS's eight-hour end, the stop on `willTerminate` after a swipe in the app
   switcher, and Dagbok's "Klar" above the keyboard
   (`ToolbarItemGroup(placement: .keyboard)`).
+- M4: the StoreKit calls (`isEligibleForIntroOffer`, `introductoryOffer` and
+  `paymentMode == .freeTrial`, `Product.SubscriptionPeriod.Unit` with
+  `@unknown default`, `.offerCodeRedemption`, `.manageSubscriptionsSheet`),
+  `DateComponentsFormatter` taking its language from the calendar's locale,
+  `@AccessibilityFocusState` on the paywall's title and
+  `.accessibilityAddTraits(.isModal)` over hidden content have never seen a
+  compiler or VoiceOver. Not tried: any purchase, restore, Ask to Buy or
+  code in the sandbox, the trial line for an eligible and an ineligible
+  account, expiry while the app runs, and a refused start from Siri or a
+  control with the app in the background (StoreKit's entitlements in a
+  background launch, the control flipping back).
 
 ## What does not ship
 
@@ -569,9 +677,12 @@ The project builds with Swift 5.10 and `SWIFT_STRICT_CONCURRENCY: minimal`,
 so the compiler checks almost none of this. The rules, as M1 follows them:
 
 1. **Main actor for state.** `SoundSession`, `AmbientLevelMeter`,
-   `ProfileStore`, `DiaryStore` and `MatchingFlowModel` are `@MainActor
-   @Observable final class`; `TonaAudioEngine`, `LoopCache`, `TonaCommands`
-   and `TonaLiveActivityController` are `@MainActor final class`. The
+   `ProfileStore`, `DiaryStore`, `MatchingFlowModel` and `TonaPlusStore` are
+   `@MainActor @Observable final class`; `TonaAudioEngine`, `LoopCache`,
+   `TonaCommands` and `TonaLiveActivityController` are `@MainActor final
+   class`. `TonaPlusStore.hasAccess()` is `nonisolated static` (it reads only
+   StoreKit and the lock-guarded build environment), so `AccessGate` and the
+   store share it. The
    intents' `perform` is `@MainActor`; the widget extension's providers only
    read `TonaWidgetState` (nonisolated). Screens, widgets and intents call `SoundSession`
    on the main actor. `TonaAudioEngine.hasHeadphones()` and
@@ -609,6 +720,6 @@ so the compiler checks almost none of this. The rules, as M1 follows them:
    `@unchecked Sendable` is on the same line as its declaration and has an
    entry in `Scripts/concurrency_escapes.json` with its status and invariant.
    M1 adds two: `RoomLevelTap` (atomic) and `LoopCache`'s private
-   `DecodedLoop` box (immutable); M2 and M3 add none. Prefer `@MainActor`,
+   `DecodedLoop` box (immutable); M2, M3 and M4 add none. Prefer `@MainActor`,
    `OSAllocatedUnfairLock` or `Synchronization.Atomic` (iOS 18) to a new
    escape.

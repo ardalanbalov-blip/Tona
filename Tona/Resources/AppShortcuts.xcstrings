@@ -30,7 +30,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} pauzeren"
+            "value" : "Pauzeer ${applicationName}"
           }
         }
       }
@@ -64,7 +64,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} afspelen"
+            "value" : "Speel ${applicationName} af"
           }
         }
       }
@@ -98,7 +98,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${mode} in ${applicationName} afspelen"
+            "value" : "Speel ${mode} af in ${applicationName}"
           }
         }
       }
@@ -132,7 +132,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} starten"
+            "value" : "Start ${applicationName}"
           }
         }
       }
@@ -166,7 +166,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${mode} in ${applicationName} starten"
+            "value" : "Start ${mode} in ${applicationName}"
           }
         }
       }
@@ -200,7 +200,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} stoppen"
+            "value" : "Stop ${applicationName}"
           }
         }
       }

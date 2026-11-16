@@ -68,8 +68,9 @@ struct OnboardingView: View {
                 .padding(.bottom, 20)
                 .accessibilityHidden(true)
 
-                // On the microphone page this is the only button, and it only
-                // shows iOS's own question (App Review 5.1.1(iv)): never "Tillåt".
+                // On the microphone page this is the main button (beside
+                // Tillbaka), and it only shows iOS's own question (App Review
+                // 5.1.1(iv)): never "Tillåt".
                 Button(action: advance) {
                     Text(page < lastPage ? String(localized: "Nästa") : String(localized: "Fortsätt"))
                         .font(.headline)
@@ -133,7 +134,7 @@ struct OnboardingView: View {
         pageBody {
             symbol("headphones")
             title("Hörlurar ger bäst matchning",
-                  "Då hör du ljudet tydligt och i rätt öra. Telefonens högtalare går också.")
+                  "Då hör du ljudet tydligt och i rätt öra. Det går också bra med telefonens högtalare.")
             TonaChipLabel(title: headphones ? String(localized: "Hörlurar anslutna") : String(localized: "Inga hörlurar anslutna"),
                           symbol: headphones ? "checkmark.circle.fill" : "headphones",
                           selected: headphones)

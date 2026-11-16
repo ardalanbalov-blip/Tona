@@ -32,18 +32,26 @@ struct SetTonaRunningIntent: SetValueIntent, AudioPlaybackIntent, LiveActivityIn
     @MainActor
     func perform() async throws -> some IntentResult {
         #if !TONA_WIDGET_EXTENSION
+        let commands = TonaCommands.shared
         if value {
-            // As Siri's start: nothing plays before the welcome pages and the
-            // advice about a comfortable level (TonaIntentRefusal, app only).
-            try TonaIntentRefusal.checkFirstRun()
             do {
-                try TonaCommands.shared.start(mode.soundMode)
+                // As Siri's start: nothing plays before the first run is over
+                // or without Tona Plus (AccessGate, app only). The control can
+                // launch Tona in the background, where RootView's lock never runs.
+                try await AccessGate.check()
+                try commands.start(mode.soundMode)
             } catch {
+                // The control already shows on. Writing the state that stands
+                // turns it back; the reload is for a state that did not
+                // change (publish then writes and reloads nothing).
+                commands.publishWidgetState()
+                TonaWidgetState.reloadWidgets()
                 // Said in Tona's words, as Siri's start says it.
                 throw TonaIntentRefusal(error)
             }
         } else {
-            TonaCommands.shared.stop()
+            // A stop is always allowed.
+            commands.stop()
         }
         #endif
         return .result()

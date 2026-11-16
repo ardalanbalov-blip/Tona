@@ -3,8 +3,9 @@ import SwiftUI
 
 @main
 struct TonaApp: App {
-    /// Created at launch so StoreKit transaction updates are heard from the start.
-    @State private var plus = TonaPlusStore()
+    /// Created at launch so StoreKit transaction updates are heard from the start. The one store
+    /// (`TonaPlusStore.shared`), which `AccessGate` also brings up to date.
+    @State private var plus = TonaPlusStore.shared
 
     init() {
         // The sound session, the saved profiles and the diary exist from launch, before any screen, so the

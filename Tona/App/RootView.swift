@@ -5,10 +5,15 @@ import UIKit
 /// The app's root. The first run shows the welcome pages, then the first matching, which ends with Ditt ljud.
 /// After it come the tabs Hem, Ljud, Dagbok and Mer under Tona's full-width tab bar. Each tab has its own
 /// NavigationStack and stays made once it has been chosen, so it keeps its place when another tab is chosen.
+///
+/// Without Tona Plus the paywall covers the tabs and their tab bar (an overlay, as in Misoki), from the end of the
+/// first run: the listener has heard Ditt ljud before it shows, and the first run itself is never locked. While it
+/// is up the sound is locked (`TonaCommands.setLocked`), and anything that starts anyway is stopped.
 struct RootView: View {
     @Environment(\.tona) private var palette
     @Environment(\.scenePhase) private var scenePhase
     @Environment(TonaPlusStore.self) private var plus
+    @Environment(SoundSession.self) private var session
     @AppStorage(FirstRun.key) private var firstRunDone = false
     /// Where the first run is. Not saved: closed before it ends, Tona starts it again from the welcome pages.
     @State private var firstRunStep = FirstRunStep.welcome
@@ -28,6 +33,29 @@ struct RootView: View {
                 firstRun
             }
         }
+        // Under the paywall nothing takes a touch and VoiceOver reads nothing.
+        .allowsHitTesting(!showsPaywall)
+        .accessibilityHidden(showsPaywall)
+        // Over the tabs and their tab bar; it cannot be closed.
+        .overlay {
+            if showsPaywall {
+                PaywallView()
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.3), value: showsPaywall)
+        .onChange(of: showsPaywall, initial: true) { _, locked in
+            TonaCommands.shared.setLocked(locked)
+            // A note being written on Dagbok: the keyboard goes with the screen beneath.
+            if locked {
+                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            }
+        }
+        // Safety net: nothing may play while the paywall is up. The subscription is known only after the first
+        // entitlement check, and sound started before it (or by anything else) stops once the paywall shows.
+        .onChange(of: session.status) { _, status in
+            if showsPaywall, status != .stopped { TonaCommands.shared.stop() }
+        }
         .task(id: scenePhase) {
             // Renewals, expiry and codes redeemed outside the app.
             if scenePhase == .active { await plus.refresh() }
@@ -36,6 +64,10 @@ struct RootView: View {
         // error, the receipt check.
         .task { await ListeningBuildFeatures.resolveEnvironment() }
     }
+
+    /// The paywall: the first run is over (`firstRunDone`) and there is no Tona Plus (`plus.needsPaywall`, false
+    /// until the first entitlement check has answered, so a subscriber never sees it flash).
+    private var showsPaywall: Bool { firstRunDone && plus.needsPaywall }
 
     // MARK: First run
 
@@ -51,7 +83,7 @@ struct RootView: View {
             })
         case .matching:
             MatchingFlowView(isFirstRun: true, onFinish: {
-                // M4: the paywall goes here, between the first matching (which has played Ditt ljud) and the tabs.
+                // Ditt ljud has played. The tabs follow; without Tona Plus the paywall covers them (`showsPaywall`).
                 withAnimation(.easeInOut(duration: 0.3)) { firstRunDone = true }
             })
         }

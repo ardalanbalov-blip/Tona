@@ -121,7 +121,7 @@ EXTENSION_PLIST_KEYS = {"UIBackgroundModes", "NSAppTransportSecurity", "NSBonjou
                         "NSLocalNetworkUsageDescription", "NSMicrophoneUsageDescription", "NSSupportsLiveActivities"}
 # App-only types that Widgets/Shared may name only inside #if !TONA_WIDGET_EXTENSION.
 APP_ONLY_NAMES = {"TonaCommands", "SoundSession", "SoundMode", "ProfileStore", "SleepChoice", "DiaryStore",
-                  "TonaLiveActivityController", "TonaIntentRefusal", "FirstRun", "UIApplication",
+                  "TonaLiveActivityController", "TonaIntentRefusal", "AccessGate", "FirstRun", "UIApplication",
                   "ForegroundContinuableIntent"}
 RESOURCE_EXCLUDES = ['- "Info.plist"', '- "Tona.entitlements"', '- "**/*.md"', '- "**/*.py"', '- "**/*.wav"',
                      '- "**/*.zip"', '- "Soundscapes"', '- "Soundscapes/**"', '- "SoundLab"', '- "SoundLab/**"']
@@ -520,6 +520,13 @@ class BundleGuardTests(unittest.TestCase):
         block = resources_block(self.text)
         for line in RESOURCE_EXCLUDES:
             self.assertIn(line, block)
+
+    def test_store_texts_and_scripts_never_ship(self):
+        # Tona/AppStore (texts pasted into App Store Connect by hand) and Tona/Scripts (these checks) are no
+        # target's source, so nothing in them is compiled or copied into the app or the extension.
+        for target in ("Tona", WIDGET_TARGET, "TonaTests"):
+            for path, _ in la.target_sources(PROJECT, target):
+                self.assertNotIn(path.split("/")[0], {"AppStore", "Scripts", ".", ""}, f"{target}: {path}")
 
     def test_post_build_guard_lists_every_forbidden_pattern(self):
         block = guard_block(self.text)

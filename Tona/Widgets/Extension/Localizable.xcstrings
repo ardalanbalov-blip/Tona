@@ -46,7 +46,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It's ringing now"
+            "value" : "It’s Ringing Now"
           }
         },
         "es" : {
@@ -80,7 +80,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your sound"
+            "value" : "Your Sound"
           }
         },
         "es" : {
@@ -216,7 +216,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fall asleep"
+            "value" : "Fall Asleep"
           }
         },
         "es" : {
@@ -228,7 +228,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S'endormir"
+            "value" : "S’endormir"
           }
         },
         "nl" : {
@@ -312,19 +312,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Startet und stoppt Es pfeift gerade. Der Klang läuft zehn Minuten."
+            "value" : "Startet und stoppt „Es pfeift gerade“. Der Klang läuft zehn Minuten lang."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starts and stops It’s ringing now. The sound plays for ten minutes."
+            "value" : "Starts and stops It’s Ringing Now. The sound plays for ten minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inicia y detiene Me pitan los oídos. El sonido suena diez minutos."
+            "value" : "Inicia y detiene el modo Me pitan los oídos. El sonido dura diez minutos."
           }
         },
         "fr" : {
@@ -346,13 +346,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Startet und stoppt Dein Klang."
+            "value" : "Startet und stoppt deinen Klang."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starts and stops Your sound."
+            "value" : "Starts and stops Your Sound."
           }
         },
         "es" : {
@@ -562,7 +562,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tona activado o desactivado"
+            "value" : "Activar o desactivar Tona"
           }
         },
         "fr" : {

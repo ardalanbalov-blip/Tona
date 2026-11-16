@@ -111,7 +111,7 @@ struct SoundsView: View {
             }
             .padding(.horizontal, TonaSpace.m)
             .tonaCard(padding: 0)
-            note(String(localized: "I Fokus och Det tjuter nu spelas bara jämna ljud, och i Somna bara långa inspelningar. Annars spelar läget sitt standardljud."))
+            note(String(localized: "I Fokus och Det tjuter nu spelas bara jämna ljud, och i Somna bara långa inspelningar. Annars spelar läget sitt eget naturljud."))
         }
     }
 

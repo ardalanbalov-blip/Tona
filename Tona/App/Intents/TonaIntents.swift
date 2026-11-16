@@ -7,13 +7,15 @@ import Foundation
 // (`TonaCommands`), so a start plays in the background. A start from the
 // background plays without the microphone (`SoundSession` starts Följ
 // rummet's meter only in the foreground). As LiveActivityIntents the starts
-// may also begin the Live Activity in the background. Unbuilt and not
-// device-tested.
+// may also begin the Live Activity in the background. Such a start can launch
+// Tona in the background without any screen, so RootView's paywall lock never
+// runs then: every start asks `AccessGate` first (the first run, then Tona
+// Plus). A stop is always allowed. Unbuilt and not device-tested.
 
 /// Starts the sound: Ditt ljud, or the mode asked for.
 struct StartTonaIntent: AudioPlaybackIntent, LiveActivityIntent {
     static let title: LocalizedStringResource = "Starta Tona"
-    static let description: IntentDescription? = IntentDescription("Spelar ditt ljud, eller läget du väljer, utan att öppna appen.")
+    static let description: IntentDescription? = IntentDescription("Spelar Ditt ljud, eller läget du väljer, utan att öppna appen.")
     static let openAppWhenRun: Bool = false
 
     @Parameter(title: LocalizedStringResource("Läge"), default: .yourSound)
@@ -21,7 +23,7 @@ struct StartTonaIntent: AudioPlaybackIntent, LiveActivityIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        try TonaIntentRefusal.checkFirstRun()
+        try await AccessGate.check()
         do {
             try TonaCommands.shared.start(mode.soundMode)
         } catch {
@@ -56,7 +58,13 @@ struct ToggleTonaIntent: AudioPlaybackIntent, LiveActivityIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         let commands = TonaCommands.shared
-        if !commands.isRunning { try TonaIntentRefusal.checkFirstRun() }
+        // Only a start asks AccessGate, by toggleRunning's own rule: a mode
+        // left paused after a call starts again, so it is checked too. A stop
+        // is always allowed and never waits.
+        let waiting = commands.session.mode.map { commands.waitsForStart($0) } ?? false
+        if !TonaCommands.toggleStops(isRunning: commands.isRunning, waitsForStart: waiting) {
+            try await AccessGate.check()
+        }
         do {
             try commands.toggleRunning(mode.soundMode)
         } catch {
@@ -66,12 +74,18 @@ struct ToggleTonaIntent: AudioPlaybackIntent, LiveActivityIntent {
     }
 }
 
-/// Why Siri or Shortcuts could not start the sound, said in Tona's words
-/// instead of iOS's general error. The sound's own problems say what the app
-/// says (`SoundSessionError.errorDescription`).
+/// Why Siri, Shortcuts or a control could not start the sound, said in
+/// Tona's words instead of iOS's general error. The sound's own problems say
+/// what the app says (`SoundSessionError.errorDescription`). `AccessGate`
+/// decides the first two.
 enum TonaIntentRefusal: Error, Equatable, CustomLocalizedStringResourceConvertible {
-    /// The welcome pages and the first matching are not done yet.
+    /// The welcome pages and the first matching are not done yet: the
+    /// listener first meets them, the microphone question and the advice
+    /// about a comfortable level.
     case firstRunUnfinished
+    /// No Tona Plus: no subscription, trial or code gives access now. The
+    /// paywall is in the app, so the listener is sent there.
+    case needsPlus
     case sound(SoundSessionError)
 
     init(_ error: Error) {
@@ -82,17 +96,12 @@ enum TonaIntentRefusal: Error, Equatable, CustomLocalizedStringResourceConvertib
         }
     }
 
-    /// Throws `.firstRunUnfinished` until the first run is over (`FirstRun.key`):
-    /// the listener first meets the welcome pages, the microphone question and
-    /// the advice about a comfortable level.
-    static func checkFirstRun(defaults: UserDefaults = .standard) throws {
-        guard defaults.bool(forKey: FirstRun.key) else { throw TonaIntentRefusal.firstRunUnfinished }
-    }
-
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .firstRunUnfinished:
-            return LocalizedStringResource("Öppna Tona först och hitta ditt ljud.")
+            return LocalizedStringResource("Öppna Tona först och hitta din ton.")
+        case .needsPlus:
+            return LocalizedStringResource("Ljudet ingår i Tona Plus. Öppna Tona för att fortsätta.")
         case .sound(let error):
             // Already in the listener's language. Looked up as a key it gives
             // the same text or nothing, so it is shown as it is.

@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Mer: Matcha om and the earlier matchings, language and appearance, Integritet and Om appen. RootView puts it
-/// in Mer's NavigationStack, where the rows push their pages.
+/// Mer: Matcha om and the earlier matchings, the subscription (Tona Plus), language and appearance, Integritet and
+/// Om appen. RootView puts it in Mer's NavigationStack, where the rows push their pages.
 struct MoreView: View {
     @Environment(ProfileStore.self) private var profileStore
+    @Environment(TonaPlusStore.self) private var plus
     @AppStorage(TonaAppearance.key) private var appearance = TonaAppearance.system
     /// The language chosen in Tona, read each time Mer shows; nil follows the phone.
     @State private var appLanguage: AppLanguage.Choice? = nil
@@ -15,6 +16,7 @@ struct MoreView: View {
         List {
             Group {
                 matchingSection
+                TonaPlusSection()
                 settingsSection
                 aboutSection
             }
@@ -26,6 +28,12 @@ struct MoreView: View {
         // Matcha om adds a new profile and keeps the earlier ones; the flow ends with Ditt ljud.
         .fullScreenCover(isPresented: $rematching) {
             MatchingFlowView(isFirstRun: false, onFinish: { rematching = false })
+        }
+        // A cover sits above RootView's paywall overlay: when Tona Plus ends while Matcha om is open (a refund,
+        // or an expiry seen on return to the front), Matcha om closes so the paywall is what shows. Closing it
+        // stops its sound (`MatchingFlowView`'s onDisappear).
+        .onChange(of: plus.needsPaywall) { _, needs in
+            if needs { rematching = false }
         }
     }
 
@@ -108,5 +116,6 @@ struct MoreView: View {
     NavigationStack { MoreView() }
         .environment(TonaCommands.shared.session)
         .environment(TonaCommands.shared.profiles)
+        .environment(TonaPlusStore())
         .tonaAppearance()
 }

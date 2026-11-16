@@ -1,0 +1,27 @@
+Tona gibt dir Klänge, die das Leben mit Tinnitus leichter machen. Du findest in wenigen Minuten deinen eigenen Ton, und Tona baut einen Klang um ihn herum: einen Naturklang und ein sanftes Rauschband, angepasst daran, wie dein Tinnitus klingt. Tona ist für Ruhe und Wohlbefinden gemacht und keine Behandlung.
+
+Finde deinen Ton: Wähle, ob es wie ein Ton, ein Rauschen oder ein Zischen klingt, stell die Tonhöhe ein und wähle das Ohr – links, rechts oder beide. Der Klang beginnt leise, und du stellst ihn selbst auf den passenden Pegel. Ein Oktavvergleich spielt deine Wahl und je eine Oktave tiefer und höher, damit du wählen kannst, was am ähnlichsten klingt. Du kannst jederzeit neu abgleichen.
+
+Die große Taste unter „Start“ spielt deinen Klang. Darunter gibt es drei Modi:
+
+• Es pfeift gerade: zehn Minuten mit etwas stärkerem Rauschband und einem ruhigen Naturklang. Startet mit einem Tippen, auch vom Sperrbildschirm aus, und lässt sich verlängern.
+• Einschlafen: ein dunklerer Klang für 15, 30, 45 oder 60 Minuten oder die ganze Nacht. Er wird in den letzten fünf Minuten sanft leiser und funktioniert auch über den Lautsprecher des iPhone auf dem Nachttisch.
+• Fokus: gleichmäßige Klänge ohne Vögel oder plötzliche Geräusche, bis du sie stoppst.
+
+Die Bibliothek hat über 80 Klänge, etwa Regen, Bäche, Meer, Wind, Ventilatoren und Kristallklangschalen, sortiert danach, wie gut sie zu deiner Tonlage passen. Die passendsten sind markiert. Unter „Klänge“ stellst du auch die Stärke des Rauschbands und den Pegel des Naturklangs ein.
+
+• Natürlicher Raumklang: In Kopfhörern liegt der Klang um dich herum.
+• Raumanpassung: Der Klang wird langsam lauter, wenn es im Raum ruhiger wird, und leiser, wenn es lauter wird. Das Mikrofon misst nur, wie laut es im Raum ist. Nichts wird aufgenommen, gespeichert oder gesendet. Die Raumanpassung funktioniert mit Kopfhörern, und ohne Mikrofon funktioniert alles andere.
+
+Im Tagebuch verfolgst du, wie es dir mit der Zeit geht: Du hältst fest, wie es heute ist, von 1 bis 5, schreibst eine Notiz, wenn du magst, und siehst den Verlauf über 14 und 90 Tage und die Zahl der Nächte mit Klang.
+
+Starte deinen Klang oder „Es pfeift gerade“ über das Kontrollzentrum, den Sperrbildschirm oder die Aktionstaste. Ein Widget und eine Live-Aktivität auf dem Sperrbildschirm zeigen, was gerade läuft und wie lange noch, und Siri kann Tona starten und stoppen.
+
+Tona hat kein Konto und keinen Server und sendet nichts von deinem iPhone. Dein Ton, deine Einstellungen und das Tagebuch werden auf dem iPhone gespeichert, nie bei uns. Absturzberichte bekommen wir nur über Apple, wenn du dich entschieden hast, sie zu teilen.
+
+Deinen Ton zu finden und deinen Klang zum ersten Mal zu hören, ist kostenlos. Danach braucht Tona das Abo Tona Plus, monatlich oder jährlich. Wer neu abonniert, bekommt einen kostenlosen Probezeitraum. Der Preis wird dir in der App angezeigt, bevor du bestätigst. Das Abo verlängert sich automatisch, wenn du es nicht spätestens 24 Stunden vor Ende des Zeitraums kündigst. Kündigen kannst du unter Einstellungen › dein Name › Abos. Kündigst du spätestens 24 Stunden vor Ende des Probezeitraums, zahlst du nichts.
+
+Tona ersetzt keine medizinische Versorgung und ist kein Medizinprodukt. Neuer, einseitiger oder pulsierender Tinnitus und plötzlicher Hörverlust sollten ärztlich untersucht werden. Halte den Klang auf einem angenehmen Pegel.
+
+Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzerklärung: [INTEGRITETSPOLICY-URL]

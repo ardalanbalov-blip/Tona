@@ -1,0 +1,11 @@
+Tona spelar ett ljud som är anpassat efter hur din tinnitus låter. Startar inte ljudet? Anslut hörlurarna eller slå på Spela i telefonens högtalare under Ljud, kontrollera telefonens volym och tryck på läget igen. Siri och kontrollerna startar ljudet först när du har hittat din ton i appen och har Tona Plus.
+
+Följ rummet behöver mikrofonen och hörlurar, och är av i telefonens högtalare. Mikrofonen mäter bara hur högt det är i rummet. Inget spelas in, sparas eller skickas. Du tillåter mikrofonen under Inställningar › Tona. Utan den fungerar allt utom Följ rummet.
+
+Utan Tona Plus kommer Tona Plus-skärmen efter första starten, och där finns Lös in kod och Återställ köp. Med Tona Plus finns de också under Mer, tillsammans med Hantera abonnemang. Du säger upp abonnemanget under Inställningar › ditt namn › Prenumerationer, senast 24 timmar innan perioden slutar. Under Mer kan du också matcha om din ton och byta språk.
+
+Tona har inget konto och ingen server. Din ton, dina inställningar och dagboken sparas på telefonen, aldrig hos oss, och raderas när du tar bort appen.
+
+Tona ersätter inte vård. Ny, ensidig eller pulserande tinnitus och plötslig hörselnedsättning ska undersökas av vården. Håll ljudet på en bekväm nivå.
+
+Support: [SUPPORT-E-POST]

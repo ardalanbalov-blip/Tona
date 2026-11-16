@@ -207,3 +207,15 @@ filerna kan behöva rättas i den andra appen också.
 | `Misoki/widgets.yml` | `Tona/project.yml` | mönster för målet TonaWidgets och appens tillägg (appgrupp, inbäddning, Live Activities) direkt i project.yml, utan include; filen har Misoki/project.yml:s källrad (M3) |
 | `fastlane/Fastfile` (lane misoki), `.github/workflows/deploy-misoki.yml` | `fastlane/Fastfile`, `.github/workflows/deploy-tona.yml` | mönster för den andra profilen (widgettillägget) per mål; filerna har redan sina källrader (M3) |
 | `MisokiTests/ProtectionLiveActivityTests.swift`, `MisokiTests/LiveActivityStaleTests.swift` | `TonaTests/TonaLiveActivityControllerTests.swift` | mönster, källrad överst (M3) |
+| `Misoki/Features/Paywall/PaywallView.swift` | `Tona/Features/Paywall/PaywallView.swift` | utdrag (betalväggen och `codeRenewalTerms`; pilot, Learning, `PaywallOrb`, `HomeListeningMode`, `MisokiLinks` och `MisokiFlow` borttagna; ny topp, fördelar, provperiodsrad från StoreKit och villkorstext), källrad överst (M4) |
+| `Misoki/Features/Paywall/PaywallView.swift` | `Tona/Features/Paywall/TonaPlusSection.swift` | utdrag (`MisokiPlusSection`: status, Hantera abonnemang, Återställ köp, Lös in kod), källrad överst (M4) |
+| `Misoki/App/RootView.swift` | `Tona/App/RootView.swift` | mönster (betalväggen som overlay och de två låshanterarna, rad 15-42); filen har HomeRootView:s källrad (M4) |
+| `Misoki/Features/Home/AboutMisoki.swift` | `Tona/App/TonaLinks.swift` | mönster (`MisokiLinks`, rad 50-60), ingen kod kopierad, ingen källrad (M4) |
+| `Misoki/Features/Home/MisokiIntents.swift` | `Tona/App/AccessGate.swift`, `Tona/App/Intents/TonaIntents.swift` | mönster för vägran utan Plus (`StartRefusal.needsPlus`, rad 31-40); AccessGate är ny och har ingen källrad, TonaIntents.swift har redan sin (M4) |
+| `Misoki/AppStore/<språk>/description.txt`, `promotional_text.txt`, `support.txt` (sv, en-US, de-DE, nl-NL, es-ES, fr-FR) | `Tona/AppStore/<språk>/` (samma tre filer) | mönster (bara uppbyggnaden), alla meningar nya, utan källrad (text som klistras in i App Store Connect) (M4) |
+| `Misoki/AppStore/review_notes.txt` | `Tona/AppStore/review_notes.txt` | mönster, utan källrad (klistras in hel i App Store Connect) (M4) |
+| `Misoki/AppStore/app_privacy.md` | `Tona/AppStore/app_privacy.md` | mönster, utan källrad (dokument som skrivs om) (M4) |
+| `Misoki/AppStore/subscriptions.md` | `Tona/AppStore/subscriptions.md` | mönster, utan källrad (dokument som skrivs om) (M4) |
+| `Misoki/AppStore/screenshots.md` | `Tona/AppStore/screenshots.md` | mönster, utan källrad (dokument som skrivs om) (M4) |
+| `Misoki/AppStore/release_checklist.md` | `Tona/AppStore/release_checklist.md` | mönster, utan källrad (dokument som skrivs om) (M4) |
+| `docs/go-live-testchecklista.md` | `docs/testchecklista.md` | mönster (bara uppbyggnaden; pilot och utvecklarläge borttagna), utan källrad (dokument som skrivs om) (M4) |

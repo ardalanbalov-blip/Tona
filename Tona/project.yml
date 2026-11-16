@@ -189,9 +189,9 @@ targets:
         LSRequiresIPhoneOS: true
         # The microphone only feeds the room level meter (Följ rummet).
         # Translations: Resources/InfoPlist.xcstrings.
-        NSMicrophoneUsageDescription: "Tona använder mikrofonen bara för att mäta hur högt det är i rummet, så att ljudet kan följa med. Inget spelas in, sparas eller skickas."
+        NSMicrophoneUsageDescription: "Tona använder mikrofonen bara för att mäta ljudnivån i rummet, så att ljudet kan följa den – inget spelas in, sparas eller skickas."
         # Head tracking for the spatial sound (Naturlig rymd) with headphones.
-        NSMotionUsageDescription: "Tona använder hörlurarnas rörelsesensorer för att hålla det rumsliga ljudet stilla när du vrider på huvudet. Inget sparas eller skickas."
+        NSMotionUsageDescription: "Tona använder hörlurarnas rörelsesensorer i Naturlig rymd för att hålla ljudbilden stilla när du vrider på huvudet. Inget sparas eller skickas."
         # The Live Activity and the Dynamic Island while Tona plays
         # (TonaLiveActivityController). Without it Activity.request fails.
         NSSupportsLiveActivities: true
