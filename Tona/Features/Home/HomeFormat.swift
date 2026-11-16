@@ -61,8 +61,16 @@ enum HomeFormat {
         switch mode {
         case .yourSound: return String(localized: "Brusband runt din ton och ett naturljud")
         case .ringingNow: return String(localized: "Lite starkare, i tio minuter")
-        case .sleep: return String(localized: "Mörkare och svagare, tills du stoppar")
+        case .sleep: return String(localized: "Mörkare och svagare, så länge du väljer")
         case .focus: return String(localized: "Jämnt ljud utan plötsliga inslag")
         }
+    }
+
+    /// The timer fades over the whole `SleepTimer.fadeSeconds` (five
+    /// minutes), so Hem may say so under Somna's time left. A short timer
+    /// (for example a Somna resumed with a few minutes left) fades over half
+    /// its length instead.
+    static func fadesOverLastFiveMinutes(_ timer: SleepTimer) -> Bool {
+        timer.fade >= SleepTimer.fadeSeconds
     }
 }

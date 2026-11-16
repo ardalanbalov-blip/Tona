@@ -49,7 +49,12 @@ import UIKit
     }
 
     private(set) var timer: SleepTimer? = nil {
-        didSet { if timer != oldValue { onChange?() } }
+        didSet {
+            // stop() and finish() clear `playback` before the timer, so the
+            // end stays for the Somna session that ends right after.
+            if playback != nil { sleepTimerEnd = timer?.end }
+            if timer != oldValue { onChange?() }
+        }
     }
     /// The room level meter runs and moves the sound.
     private(set) var followRoomActive = false
@@ -104,6 +109,11 @@ import UIKit
     @ObservationIgnored var onChange: (() -> Void)?
     /// A Somna session of at least ten minutes ended (the diary's nights with sound).
     @ObservationIgnored var onSleepSessionEnded: ((_ start: Date, _ duration: TimeInterval) -> Void)?
+    /// A Somna session that is still on has lasted `sleepSessionMinimum`, and
+    /// again every `sleepSessionMinimum` after that, with its length so far.
+    /// The diary saves the night then, so it still counts when iOS ends the
+    /// app, it crashes or the battery runs out before the end is seen.
+    @ObservationIgnored var onSleepSessionProgress: ((_ start: Date, _ duration: TimeInterval) -> Void)?
 
     /// Följ rummet's meter: `roomDB` for the screens.
     let meter: AmbientLevelMeter
@@ -168,6 +178,12 @@ import UIKit
     @ObservationIgnored private var interruptedOnSpeaker = false
     @ObservationIgnored private var restartGuard = HeadphoneReturn.RestartGuard()
     @ObservationIgnored private var sleepStart: Date?
+    /// The end of the playing mode's timer (nil without one), kept after a
+    /// stop: a Somna session is measured up to it at the latest, also when a
+    /// suspended app (paused after a call) sees the end hours late.
+    @ObservationIgnored private var sleepTimerEnd: Date?
+    /// Every `sleepSessionMinimum` while Somna is on (`onSleepSessionProgress`).
+    @ObservationIgnored private var sleepMarkTimer: Timer?
     /// The next matching signal is the first since `startMatching`.
     @ObservationIgnored private var matchingFresh = false
     /// `UIApplication.didBecomeActiveNotification` (`becameActive`).
@@ -1007,13 +1023,55 @@ import UIKit
 
     private func trackSleepSession() {
         if status == .playing(.sleep) || status == .interrupted(.sleep) {
-            if sleepStart == nil { sleepStart = Date() }
+            if sleepStart == nil {
+                let start = Date()
+                sleepStart = start
+                startSleepMark(start)
+            }
             return
         }
+        stopSleepMark()
         guard let start = sleepStart else { return }
         sleepStart = nil
-        let duration = Date().timeIntervalSince(start)
+        // Never past Somna's own end (`sleepTimerEnd`): a session the ticker
+        // could not stop while the app was suspended ended at its timer.
+        let end = min(Date(), sleepTimerEnd ?? .distantFuture)
+        let duration = end.timeIntervalSince(start)
         if duration >= Self.sleepSessionMinimum { onSleepSessionEnded?(start, duration) }
+    }
+
+    /// Reports the Somna session every `sleepSessionMinimum` while it is on
+    /// (`onSleepSessionProgress`). The main run loop runs in the background
+    /// while the sound keeps the app running; a suspended app (paused after a
+    /// call) reports when it runs again.
+    private func startSleepMark(_ start: Date) {
+        stopSleepMark()
+        let next = Timer(timeInterval: Self.sleepSessionMinimum, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.sleepMarkFired(start)
+            }
+        }
+        RunLoop.main.add(next, forMode: .common)
+        sleepMarkTimer = next
+    }
+
+    private func sleepMarkFired(_ start: Date) {
+        guard sleepStart == start else {
+            stopSleepMark()
+            return
+        }
+        let now = Date()
+        // Somna's timer has ended (the app was suspended past it): the ticker
+        // ends the session and saves its length up to that end.
+        if let end = sleepTimerEnd, end <= now { return }
+        // A timer never fires early: the session has run at least the minimum.
+        let duration = max(Self.sleepSessionMinimum, now.timeIntervalSince(start))
+        onSleepSessionProgress?(start, duration)
+    }
+
+    private func stopSleepMark() {
+        sleepMarkTimer?.invalidate()
+        sleepMarkTimer = nil
     }
 
     // MARK: - Texts

@@ -26,6 +26,12 @@
       "type": "[String] (input port UIDs, sorted)",
       "default": "absent: none declined"
     },
+    "tona.sleep.duration": {
+      "kind": "setting",
+      "owner": "SleepChoice.key",
+      "type": "String (SleepDuration.id: minutes.15, minutes.30, minutes.45, minutes.60 or wholeNight)",
+      "default": "absent: minutes.30 (an unknown id, or a length Somna does not offer, also gives 30 minutes)"
+    },
     "tona.sound.v1": {
       "kind": "setting",
       "owner": "SoundSettings.key",
@@ -37,6 +43,12 @@
       "owner": "SpeakerSettings.key",
       "type": "Data (JSON SpeakerSettings: enabled Bool)",
       "default": "absent: enabled (the phone's speaker plays when no headphones are connected)"
+    },
+    "tona.widget.state": {
+      "kind": "setting",
+      "owner": "TonaWidgetState.key",
+      "type": "Data (JSON TonaWidgetState: running Bool; modeID, modeTitle, modeSymbol String?; timerStart, timerEnd, updated Date?) in the App Group's defaults (UserDefaults(suiteName: group.com.enovira.tona)), not .standard",
+      "default": "absent or unreadable: stopped (running false); a missing optional field is nil, unknown fields are ignored. Written only by the app (TonaCommands.publishWidgetState), read by the widget extension; nothing is written without the App Group container"
     }
   },
   "not_settings": {}

@@ -30,7 +30,7 @@ enum TonaAudioError: LocalizedError, Equatable {
         case .microphonePermissionDenied:
             return String(localized: "Tona får inte använda mikrofonen. Du kan tillåta den under Inställningar › Tona.")
         case .noSafeOutput:
-            return String(localized: "Anslut hörlurar, eller tillåt telefonens högtalare under Mer.")
+            return String(localized: "Anslut hörlurar, eller tillåt telefonens högtalare under Ljud.")
         case .audioSession:
             return String(localized: "Ljudet kunde inte starta. Avsluta samtal eller appar som spelar in och försök igen.")
         case .audioGraph:

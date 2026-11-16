@@ -188,3 +188,22 @@ filerna kan behöva rättas i den andra appen också.
 | `MisokiTests/AppLanguageTests.swift` | `TonaTests/AppLanguageTests.swift` | källrad överst |
 | `MisokiTests/HearThroughDynamicsTests.swift` | `TonaTests/PeakLimiterTests.swift` | källrad överst |
 | `MisokiTests/MisokiPlusRulesTests.swift` | `TonaTests/TonaPlusRulesTests.swift` | källrad överst |
+| `Misoki/Widgets/Shared/MisokiWidgetState.swift` | `Tona/Widgets/Shared/TonaWidgetState.swift` | mönster (App Group-tillståndet, valfria fält, laddning som tål trasiga värden), källrad överst (M3) |
+| `Misoki/Widgets/Shared/MisokiActivityAttributes.swift` | `Tona/Widgets/Shared/TonaActivityAttributes.swift` | mönster, källrad överst (M3) |
+| `Misoki/Widgets/Shared/MisokiActivityIntents.swift` | `Tona/Widgets/Shared/TonaActivityIntents.swift` | utdrag: bara Stoppa (Jag talar borttagen), källrad överst (M3) |
+| `Misoki/Widgets/Shared/MisokiControlIntent.swift` | `Tona/Widgets/Shared/TonaControlIntent.swift` | mönster (SetValueIntent i båda målen), källrad överst (M3) |
+| `Misoki/Features/Home/MisokiIntents.swift` | `Tona/Widgets/Shared/TonaModeOption.swift` | mönster (MisokiModeOption som AppEnum med bokstavliga visningsnamn), källrad överst (M3) |
+| `Misoki/Features/Home/MisokiIntents.swift` | `Tona/App/Intents/TonaIntents.swift` | mönster (start-, stopp- och växlingsintenten), källrad överst (M3) |
+| `Misoki/Features/Home/MisokiIntents.swift` | `Tona/App/Intents/TonaShortcuts.swift` | mönster (AppShortcutsProvider), källrad överst (M3) |
+| `Misoki/Features/Home/MisokiIntents.swift` | `Tona/App/TonaCommands.swift` | mönster för `publishWidgetState` (ListeningCommands, rad 241-250); filen är ny sedan M2 och har ingen källrad (M3) |
+| `Misoki/Features/Home/ProtectionLiveActivity.swift` | `Tona/App/TonaLiveActivityController.swift` | mönster (start, uppdatering högst en gång i sekunden, hjärtslag och inaktuellt datum), källrad överst (M3) |
+| `Misoki/Widgets/Extension/MisokiWidgetBundle.swift` | `Tona/Widgets/Extension/TonaWidgetBundle.swift` | mönster, källrad överst (M3) |
+| `Misoki/Widgets/Extension/MisokiControl.swift` | `Tona/Widgets/Extension/TonaControl.swift` | mönster (två kontroller, Ditt ljud och Det tjuter nu), källrad överst (M3) |
+| `Misoki/Widgets/Extension/MisokiLiveActivity.swift` | `Tona/Widgets/Extension/TonaLiveActivity.swift` | mönster (låsskärm och Dynamic Island, nedräkning i stället för antal), källrad överst (M3) |
+| `Misoki/Widgets/Extension/MisokiLockScreenWidget.swift` | `Tona/Widgets/Extension/TonaLockScreenWidget.swift` | mönster, källrad överst (M3) |
+| `Misoki/Widgets/Extension/PrivacyInfo.xcprivacy` | `Tona/Widgets/Extension/PrivacyInfo.xcprivacy` | oförändrad, utan källrad (format utan kommentarer) (M3) |
+| `Misoki/Widgets/Extension/Localizable.xcstrings` | `Tona/Widgets/Extension/Localizable.xcstrings` | bara formatet; Misokis översättningar av Av, Stoppa och Stoppad återanvända, utan källrad (JSON) (M3) |
+| `Misoki/Resources/AppShortcuts.xcstrings` | `Tona/Resources/AppShortcuts.xcstrings` | bara formatet, alla fraser nya, utan källrad (JSON) (M3) |
+| `Misoki/widgets.yml` | `Tona/project.yml` | mönster för målet TonaWidgets och appens tillägg (appgrupp, inbäddning, Live Activities) direkt i project.yml, utan include; filen har Misoki/project.yml:s källrad (M3) |
+| `fastlane/Fastfile` (lane misoki), `.github/workflows/deploy-misoki.yml` | `fastlane/Fastfile`, `.github/workflows/deploy-tona.yml` | mönster för den andra profilen (widgettillägget) per mål; filerna har redan sina källrader (M3) |
+| `MisokiTests/ProtectionLiveActivityTests.swift`, `MisokiTests/LiveActivityStaleTests.swift` | `TonaTests/TonaLiveActivityControllerTests.swift` | mönster, källrad överst (M3) |

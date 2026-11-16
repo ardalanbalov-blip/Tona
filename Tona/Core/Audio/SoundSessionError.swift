@@ -40,7 +40,7 @@ enum SoundSessionError: LocalizedError, Equatable {
         case .engineStart:
             return String(localized: "Ljudet kunde inte starta. Försök igen om en stund.")
         case .noSafeOutput:
-            return String(localized: "Anslut hörlurar, eller tillåt telefonens högtalare under Mer.")
+            return String(localized: "Anslut hörlurar, eller tillåt telefonens högtalare under Ljud.")
         case .soundUnavailable:
             return String(localized: "Ljudet kunde inte läsas. Välj ett annat ljud och försök igen.")
         }

@@ -5,16 +5,23 @@
 # eller pull_request-trigger, med avsikt. Filen måste ligga på standardgrenen
 # innan den kan startas.
 #
-# Före första körningen (bara ägaren): App ID com.enovira.tona i Apple
-# Developer, en App Store-profil för det, och appens post i App Store Connect
-# under Enovira. Utan posten svarar App Store Connect inte om byggnumret och
-# lanen stoppar före bygget.
+# Före första körningen (bara ägaren), i den här ordningen i Apple Developer:
+#   1. Registrera App Group group.com.enovira.tona.
+#   2. App ID com.enovira.tona med App Groups påslaget och gruppen vald, och
+#      en App Store-profil för det (skapa om profilen om App ID:t ändrades).
+#   3. App ID com.enovira.tona.widgets (widgettillägget) med samma grupp, och
+#      en App Store-profil för det.
+#   4. Lägg in båda profilerna som secrets (nedan).
+# Och appens post i App Store Connect under Enovira. Utan posten svarar App
+# Store Connect inte om byggnumret och lanen stoppar före bygget. Saknar en
+# profil gruppen stoppar steget Import code signing, före arkiveringen.
 #
 # GitHub-secrets som Tona-repot behöver (Settings > Secrets and variables >
 # Actions). Tona är ett eget repo, så Misoki-repots secrets gäller inte här:
 # lägg in var och en. Alla behövs.
 #   Nytt för Tona:
-#     TONA_PROVISION_PROFILE_BASE64     App Store-profilen för com.enovira.tona (.mobileprovision, base64)
+#     TONA_PROVISION_PROFILE_BASE64          App Store-profilen för com.enovira.tona (.mobileprovision, base64)
+#     TONA_WIDGETS_PROVISION_PROFILE_BASE64  App Store-profilen för com.enovira.tona.widgets (.mobileprovision, base64)
 #   Samma namn och samma värden som i Misoki (samma Apple-team):
 #     BUILD_CERTIFICATE_BASE64          Apple Distribution-certifikatet (.p12, base64)
 #     P12_PASSWORD                      lösenordet till .p12-filen
@@ -24,8 +31,8 @@
 #     APP_STORE_CONNECT_ISSUER_ID       utfärdarens id (issuer)
 #     APPLE_TEAM_ID                     Apple-teamets id
 # Inget annat: Tona har ingen Sentry, inga talmodeller, inga Git LFS-filer och
-# inga paket att hämta. Widgettillägget (M3) får en egen profil och ett eget
-# secret när det byggs.
+# inga paket att hämta. Profilerna packas upp i runnerns temp-mapp under
+# körningen och ligger aldrig i repot.
 name: Deploy Tona to TestFlight
 
 on:
@@ -134,6 +141,8 @@ jobs:
           BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
           P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
           TONA_PROVISION_PROFILE_BASE64: ${{ secrets.TONA_PROVISION_PROFILE_BASE64 }}
+          # The widget extension's profile (com.enovira.tona.widgets).
+          TONA_WIDGETS_PROVISION_PROFILE_BASE64: ${{ secrets.TONA_WIDGETS_PROVISION_PROFILE_BASE64 }}
           KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
           # Checked here so a missing team id stops the run before the archive.
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -141,13 +150,33 @@ jobs:
           set -euo pipefail
           : "${BUILD_CERTIFICATE_BASE64:?BUILD_CERTIFICATE_BASE64 not set}"
           : "${TONA_PROVISION_PROFILE_BASE64:?TONA_PROVISION_PROFILE_BASE64 not set}"
+          : "${TONA_WIDGETS_PROVISION_PROFILE_BASE64:?TONA_WIDGETS_PROVISION_PROFILE_BASE64 not set}"
           : "${KEYCHAIN_PASSWORD:?KEYCHAIN_PASSWORD not set}"
           : "${APPLE_TEAM_ID:?APPLE_TEAM_ID not set}"
           CERTIFICATE_PATH="$RUNNER_TEMP/build_certificate.p12"
           PP_PATH="$RUNNER_TEMP/build_pp.mobileprovision"
+          WIDGETS_PP_PATH="$RUNNER_TEMP/widgets_pp.mobileprovision"
           KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
           printf '%s' "$BUILD_CERTIFICATE_BASE64" | base64 --decode > "$CERTIFICATE_PATH"
           printf '%s' "$TONA_PROVISION_PROFILE_BASE64" | base64 --decode > "$PP_PATH"
+          printf '%s' "$TONA_WIDGETS_PROVISION_PROFILE_BASE64" | base64 --decode > "$WIDGETS_PP_PATH"
+          # Each profile must be for its own App ID and carry the App Group;
+          # otherwise the archive fails after a long build (stop here instead).
+          check_profile() {
+            local profile_path="$1" bundle_id="$2" decoded app_id
+            decoded="$(security cms -D -i "$profile_path" 2>/dev/null)"
+            app_id="$(printf '%s' "$decoded" | plutil -extract Entitlements.application-identifier raw -o - -)"
+            case "$app_id" in
+              *".$bundle_id") ;;
+              *) echo "::error::The profile for $bundle_id is for $app_id."; exit 1 ;;
+            esac
+            case "$decoded" in
+              *"<string>group.com.enovira.tona</string>"*) ;;
+              *) echo "::error::The profile for $bundle_id lacks the App Group group.com.enovira.tona (register it, enable it on the App ID, regenerate the profile)."; exit 1 ;;
+            esac
+          }
+          check_profile "$PP_PATH" com.enovira.tona
+          check_profile "$WIDGETS_PP_PATH" com.enovira.tona.widgets
           security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
@@ -156,8 +185,11 @@ jobs:
           security list-keychain -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | xargs)
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
           cp "$PP_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/tona.mobileprovision"
+          cp "$WIDGETS_PP_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/tona-widgets.mobileprovision"
           IOS_NAME="$(security cms -D -i "$PP_PATH" 2>/dev/null | plutil -extract Name raw -o - -)"
+          WIDGETS_NAME="$(security cms -D -i "$WIDGETS_PP_PATH" 2>/dev/null | plutil -extract Name raw -o - -)"
           echo "TONA_PROVISIONING_PROFILE_NAME=$IOS_NAME" >> "$GITHUB_ENV"
+          echo "TONA_WIDGETS_PROVISIONING_PROFILE_NAME=$WIDGETS_NAME" >> "$GITHUB_ENV"
 
       - name: Write App Store Connect API key
         env:

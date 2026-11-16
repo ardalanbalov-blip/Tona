@@ -8,14 +8,15 @@ fall asleep (Somna) and to focus (Fokus). A diary follows how the user feels
 over time. Tona Plus is a subscription with a four-day free trial. Nothing
 leaves the phone.
 
-Tona is not a treatment and does not replace care. Status (2026-11-15):
-nothing has been compiled or run on a phone yet; see `Tona/SPEC.md`.
+Tona is not a treatment and does not replace care. Status (2026-11-16):
+M0 to M3 are written; nothing has been compiled or run on a phone yet; see
+`Tona/SPEC.md`.
 
 ## What is where
 
 | Path | What it is |
 | --- | --- |
-| `Tona/` | The iOS app (Swift, SwiftUI, XcodeGen spec `Tona/project.yml`) |
+| `Tona/` | The iOS app (Swift, SwiftUI, XcodeGen spec `Tona/project.yml`) and its widget extension (`Tona/Widgets/`) |
 | `TonaTests/` | The app's unit tests (Swift Testing) |
 | `Tona/Scripts/` | The local checks: texts, saved keys, threading, excluded code |
 | `fastlane/`, `.github/workflows/`, `scripts/`, `Gemfile` | The release chain (TestFlight), started by hand |

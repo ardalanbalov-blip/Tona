@@ -13,6 +13,8 @@ struct HomeView: View {
     /// haptic follows them, not a change of mode made elsewhere (a timer's
     /// end, Matcha om, Siri) while Hem stays mounted under another tab.
     @State private var taps = 0
+    /// The length on Somna's card (`SleepChoice`); read again when Hem appears.
+    @State private var sleepChoice = SleepChoice.load()
     @ScaledMetric(relativeTo: .largeTitle) private var playSize: CGFloat = 132
 
     /// The modes under the large button; Ditt ljud is the button itself.
@@ -42,6 +44,7 @@ struct HomeView: View {
         // RootView puts each tab in a NavigationStack; Hem has its own header and no bar.
         .toolbar(.hidden, for: .navigationBar)
         .sensoryFeedback(.selection, trigger: taps)
+        .onAppear { sleepChoice = SleepChoice.load() }
         .alert("Ljudet kunde inte spelas", isPresented: failureShown, presenting: failure) { _ in
             Button("OK", role: .cancel) {}
         } message: { text in
@@ -154,6 +157,14 @@ struct HomeView: View {
                 }
                 if let timer = session.timer {
                     timerRow(timer)
+                    if session.mode == .sleep {
+                        Text(HomeFormat.fadesOverLastFiveMinutes(timer)
+                             ? String(localized: "Ljudet tonar ned under de sista fem minuterna.")
+                             : String(localized: "Ljudet tonar ned mjukt mot slutet."))
+                            .font(.footnote)
+                            .foregroundStyle(palette.text2)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 if session.followRoomActive {
                     Label("Följer rummet", systemImage: "ear")
@@ -262,54 +273,153 @@ struct HomeView: View {
 
     /// A mode as a card: a tap starts it, or stops it when it is the one
     /// playing. A mode left paused after a call stays marked and starts again.
-    private func modeCard(_ mode: SoundMode) -> some View {
+    /// Somna's card also holds its length (`sleepCard`).
+    @ViewBuilder private func modeCard(_ mode: SoundMode) -> some View {
+        if mode == .sleep {
+            sleepCard
+        } else {
+            plainModeCard(mode)
+        }
+    }
+
+    /// The whole card is the mode's button.
+    private func plainModeCard(_ mode: SoundMode) -> some View {
+        let shape = RoundedRectangle(cornerRadius: TonaRadius.card, style: .continuous)
+        let row = modeRow(mode)
+            .frame(minHeight: 44)
+            .tonaCard()
+            .overlay(shape.strokeBorder(palette.accent, lineWidth: 2).opacity(session.mode == mode ? 1 : 0))
+            .contentShape(shape)
+        return modeButton(mode, label: row)
+    }
+
+    /// Somna: the mode's button and, under it, how long it plays. The length
+    /// can be chosen before Somna starts and while it plays.
+    private var sleepCard: some View {
+        let shape = RoundedRectangle(cornerRadius: TonaRadius.card, style: .continuous)
+        let row = modeRow(.sleep)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        return VStack(alignment: .leading, spacing: TonaSpace.s) {
+            modeButton(.sleep, label: row)
+            Rectangle()
+                .fill(palette.hairline)
+                .frame(height: 0.5)
+                .accessibilityHidden(true)
+            sleepLength
+        }
+        .tonaCard()
+        .overlay(shape.strokeBorder(palette.accent, lineWidth: 2)
+            .opacity(session.mode == .sleep ? 1 : 0)
+            .allowsHitTesting(false))
+        .accessibilityElement(children: .contain)
+    }
+
+    /// A mode's symbol, title, line and state, with play or stop at the end.
+    private func modeRow(_ mode: SoundMode) -> some View {
         let active = session.mode == mode
         let stops = active && !waitsForStart(mode)
         let state = stateText(for: mode)
-        let shape = RoundedRectangle(cornerRadius: TonaRadius.card, style: .continuous)
+        return HStack(spacing: TonaSpace.m) {
+            Image(systemName: mode.symbol)
+                .font(.title3.weight(.medium))
+                .foregroundStyle(active ? palette.onAccent : palette.accentText)
+                .frame(width: 44, height: 44)
+                .background(Circle().fill(active ? palette.accent : palette.accentFaint))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(mode.title)
+                    .font(.headline)
+                    .foregroundStyle(palette.text)
+                Text(HomeFormat.detail(for: mode))
+                    .font(.subheadline)
+                    .foregroundStyle(palette.text2)
+                if let state {
+                    Text(state)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(palette.accentText)
+                }
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: TonaSpace.xs)
+            Image(systemName: stops ? "stop.fill" : "play.fill")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(palette.accentText)
+                .frame(minWidth: 24)
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// The mode's start and stop button around `label`, with its VoiceOver texts.
+    private func modeButton<Content: View>(_ mode: SoundMode, label: Content) -> some View {
+        let active = session.mode == mode
+        let stops = active && !waitsForStart(mode)
         return Button {
             run { try TonaCommands.shared.toggle(mode) }
         } label: {
-            HStack(spacing: TonaSpace.m) {
-                Image(systemName: mode.symbol)
-                    .font(.title3.weight(.medium))
-                    .foregroundStyle(active ? palette.onAccent : palette.accentText)
-                    .frame(width: 44, height: 44)
-                    .background(Circle().fill(active ? palette.accent : palette.accentFaint))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(mode.title)
-                        .font(.headline)
-                        .foregroundStyle(palette.text)
-                    Text(HomeFormat.detail(for: mode))
-                        .font(.subheadline)
-                        .foregroundStyle(palette.text2)
-                    if let state {
-                        Text(state)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(palette.accentText)
-                    }
-                }
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: TonaSpace.xs)
-                Image(systemName: stops ? "stop.fill" : "play.fill")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(palette.accentText)
-                    .frame(minWidth: 24)
-                    .accessibilityHidden(true)
-            }
-            .frame(minHeight: 44)
-            .tonaCard()
-            .overlay(shape.strokeBorder(palette.accent, lineWidth: 2).opacity(active ? 1 : 0))
-            .contentShape(shape)
+            label
         }
         .buttonStyle(HomePressStyle())
         .accessibilityLabel(mode.title)
-        .accessibilityValue(state ?? HomeFormat.detail(for: mode))
+        .accessibilityValue(stateText(for: mode) ?? HomeFormat.detail(for: mode))
         .accessibilityHint(stops ? String(localized: "Stoppar läget.") : String(localized: "Startar läget."))
         .accessibilityAddTraits(active ? .isSelected : [])
         .accessibilityIdentifier("home.mode.\(mode.rawValue)")
+    }
+
+    // MARK: - Somna's length
+
+    /// How long Somna plays (`SleepDuration.sleepChoices`), as a chip that
+    /// opens a menu; under the caption when the row is too narrow (large text).
+    private var sleepLength: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: TonaSpace.s) {
+                sleepLengthCaption
+                Spacer(minLength: TonaSpace.xs)
+                sleepLengthMenu
+            }
+            VStack(alignment: .leading, spacing: TonaSpace.xs) {
+                sleepLengthCaption
+                sleepLengthMenu
+            }
+        }
+    }
+
+    private var sleepLengthCaption: some View {
+        Text("Timer")
+            .font(.subheadline)
+            .foregroundStyle(palette.text2)
+            .accessibilityHidden(true)
+    }
+
+    private var sleepLengthMenu: some View {
+        Menu {
+            Picker("Timer", selection: sleepChoiceBinding) {
+                ForEach(SleepDuration.sleepChoices) { choice in
+                    Text(choice.title).tag(choice)
+                }
+            }
+        } label: {
+            TonaChipLabel(title: sleepChoice.title, symbol: "timer")
+        }
+        .accessibilityLabel(String(localized: "Timer för Somna"))
+        .accessibilityValue(sleepChoice.spokenTitle)
+        .accessibilityHint(String(localized: "Väljer hur länge Somna spelar."))
+        .accessibilityIdentifier("home.sleep.length")
+    }
+
+    private var sleepChoiceBinding: Binding<SleepDuration> {
+        Binding(get: { sleepChoice }, set: { chooseSleepLength($0) })
+    }
+
+    /// Remembers the length for the next start (`SleepChoice`, also Siri and
+    /// the controls). While Somna plays, the new length applies at once and
+    /// counts from now, fading as Somna does (`SoundSession.setTimer`).
+    private func chooseSleepLength(_ choice: SleepDuration) {
+        sleepChoice = choice
+        SleepChoice.save(choice)
+        if session.mode == .sleep { session.setTimer(choice) }
     }
 
     // MARK: - Volume

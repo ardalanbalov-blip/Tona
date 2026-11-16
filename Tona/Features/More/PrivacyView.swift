@@ -2,7 +2,9 @@ import SwiftUI
 import UIKit
 
 /// Mer › Integritet: what Tona keeps and what it never does, in plain words. Nothing leaves the phone: no
-/// account, no server; the microphone only measures how loud the room is.
+/// account, no server; the microphone only measures how loud the room is; the diary (health data in the GDPR
+/// sense) is kept on the phone, never with us, and Tona never sends it. Like the profiles it is part of the
+/// phone's own iCloud backup, so neither row says "bara på telefonen".
 struct PrivacyView: View {
     @Environment(\.tona) private var palette
 
@@ -21,6 +23,7 @@ struct PrivacyView: View {
                     MoreInfoRow(symbol: "mic", text: String(localized: "Mikrofonen mäter bara hur högt det är i rummet, så att Följ rummet kan anpassa ljudet. Inget ljud spelas in, sparas eller skickas."))
                     MoreInfoRow(symbol: "headphones", text: String(localized: "Naturlig rymd använder hörlurarnas rörelsesensorer för att hålla ljudbilden stilla när du vrider på huvudet. Inget sparas eller skickas."))
                     MoreInfoRow(symbol: "lock", text: String(localized: "Dina matchningar och inställningar sparas på telefonen, aldrig hos oss. Tar du bort appen raderas de."))
+                    MoreInfoRow(symbol: "book", text: String(localized: "Dagboken, med dina skattningar, anteckningar och nätter med ljud, sparas på telefonen, aldrig hos oss. Tona skickar den aldrig. Tar du bort appen raderas den."))
                     MoreInfoRow(symbol: "ladybug", text: String(localized: "Kraschrapporter kommer bara via Apple, och bara om du har valt att dela dem med apputvecklare."))
                 }
                 .tonaCard()

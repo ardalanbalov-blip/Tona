@@ -37,6 +37,7 @@ struct SoundsView: View {
                 bandSection
                 natureSection
                 spatialSection
+                speakerSection
                 followRoomSection
             }
             .padding(.horizontal, TonaSpace.m)
@@ -260,6 +261,42 @@ struct SoundsView: View {
         }
     }
 
+    // MARK: - Telefonens högtalare
+
+    /// Speaker mode (`SoundSession.speaker`): without headphones Tona plays
+    /// through the phone's own speaker. Off, a start without headphones shows
+    /// `SoundSessionError.noSafeOutput`, and sound already playing in the
+    /// speaker stops (the session does both).
+    private var speakerSection: some View {
+        VStack(alignment: .leading, spacing: TonaSpace.s) {
+            sectionTitle(String(localized: "Telefonens högtalare"))
+            Toggle(isOn: speakerBinding) {
+                Text("Spela i telefonens högtalare")
+                    .font(.body)
+                    .foregroundStyle(palette.text)
+            }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("sounds.speaker")
+            .tonaCard()
+            note(String(localized: "Utan hörlurar kan Tona spela i telefonens egen högtalare. Det passar Somna på nattduksbordet. Följ rummet är av i högtalaren."))
+            if !session.speaker.enabled {
+                note(String(localized: "Nu spelar Tona bara i hörlurar."))
+            }
+        }
+    }
+
+    /// Copies `session.speaker`, changes `enabled` and assigns it back (the
+    /// session saves it); nothing when it is already so.
+    private var speakerBinding: Binding<Bool> {
+        Binding(get: { session.speaker.enabled },
+                set: { enabled in
+                    var next = session.speaker
+                    guard next.enabled != enabled else { return }
+                    next.enabled = enabled
+                    session.speaker = next
+                })
+    }
+
     // MARK: - Följ rummet
 
     private var followRoomSection: some View {
@@ -296,6 +333,9 @@ struct SoundsView: View {
                         Toggle(mode.title, isOn: followsBinding(mode))
                             .frame(minHeight: 44)
                             .accessibilityIdentifier("sounds.follow-room.\(mode.rawValue)")
+                        if mode == .sleep {
+                            note(String(localized: "I Somna med hörlurar håller Följ rummet mikrofonen igång hela natten. Då syns den orange pricken och telefonen drar mer batteri. Du kan stänga av det för Somna här."))
+                        }
                     }
                 }
                 .disabled(!values.followRoom)

@@ -22,6 +22,14 @@ enum SleepDuration: Hashable, Codable {
         case .wholeNight: return String(localized: "Hela natten")
         }
     }
+
+    /// `title` in whole words, for VoiceOver ("30 minuter", "Hela natten").
+    var spokenTitle: String {
+        switch self {
+        case .minutes(let minutes): return String(localized: "\(Int(minutes)) minuter")
+        case .wholeNight: return String(localized: "Hela natten")
+        }
+    }
 }
 
 extension SleepDuration: Identifiable {
@@ -31,5 +39,17 @@ extension SleepDuration: Identifiable {
         case .minutes(let minutes): return "minutes.\(minutes)"
         case .wholeNight: return "wholeNight"
         }
+    }
+
+    /// The duration an `id` names: "minutes.<n>" with n above zero, or
+    /// "wholeNight". Nil for any other text.
+    init?(id: String) {
+        if id == "wholeNight" {
+            self = .wholeNight
+            return
+        }
+        let prefix = "minutes."
+        guard id.hasPrefix(prefix), let minutes = Int(id.dropFirst(prefix.count)), minutes > 0 else { return nil }
+        self = .minutes(minutes)
     }
 }

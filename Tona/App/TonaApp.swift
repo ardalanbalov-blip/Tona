@@ -7,8 +7,9 @@ struct TonaApp: App {
     @State private var plus = TonaPlusStore()
 
     init() {
-        // The sound session and the saved profiles exist from launch, before any screen, so the sound can be
-        // started without a view (Siri, widgets, the lock screen).
+        // The sound session, the saved profiles and the diary exist from launch, before any screen, so the
+        // sound can be started without a view (Siri, widgets, the lock screen) and a night with sound is
+        // noted even when no screen was opened.
         _ = TonaCommands.shared
     }
 
@@ -17,6 +18,7 @@ struct TonaApp: App {
             RootView()
                 .environment(TonaCommands.shared.session)
                 .environment(TonaCommands.shared.profiles)
+                .environment(TonaCommands.shared.diary)
                 .environment(plus)
                 .tonaAppearance()
         }

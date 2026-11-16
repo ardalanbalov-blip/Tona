@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 
 /// The app's root. The first run shows the welcome pages, then the first matching, which ends with Ditt ljud.
-/// After it come the tabs Hem, Ljud and Mer under Tona's full-width tab bar. Each tab has its own
+/// After it come the tabs Hem, Ljud, Dagbok and Mer under Tona's full-width tab bar. Each tab has its own
 /// NavigationStack and stays made once it has been chosen, so it keeps its place when another tab is chosen.
 struct RootView: View {
     @Environment(\.tona) private var palette
@@ -59,8 +59,10 @@ struct RootView: View {
 
     // MARK: Tabs
 
+    /// The raw values are ids, not positions: the existing tabs keep theirs, and the bar shows the tabs in
+    /// `tabItems` order (Hem, Ljud, Dagbok, Mer).
     private enum RootTab: Int {
-        case home, sounds, more
+        case home = 0, sounds = 1, more = 2, diary = 3
     }
 
     private static let tabItems: [TonaTabBar.Item] = [
@@ -68,6 +70,8 @@ struct RootView: View {
               selectedSymbol: "house.fill", identifier: "root.tab.home"),
         .init(id: RootTab.sounds.rawValue, title: String(localized: "Ljud"), symbol: "waveform",
               selectedSymbol: "waveform", identifier: "root.tab.sounds"),
+        .init(id: RootTab.diary.rawValue, title: String(localized: "Dagbok"), symbol: "book",
+              selectedSymbol: "book.fill", identifier: "root.tab.diary"),
         .init(id: RootTab.more.rawValue, title: String(localized: "Mer"), symbol: "ellipsis.circle",
               selectedSymbol: "ellipsis.circle.fill", identifier: "root.tab.more"),
     ]
@@ -77,6 +81,7 @@ struct RootView: View {
         ZStack {
             tabPage(.home) { HomeView() }
             tabPage(.sounds) { SoundsView() }
+            tabPage(.diary) { DiaryView() }
             tabPage(.more) { MoreView() }
         }
         .background(palette.bg.ignoresSafeArea())
@@ -112,6 +117,7 @@ struct RootView: View {
     RootView()
         .environment(TonaCommands.shared.session)
         .environment(TonaCommands.shared.profiles)
+        .environment(TonaCommands.shared.diary)
         .environment(TonaPlusStore())
         .tonaAppearance()
 }

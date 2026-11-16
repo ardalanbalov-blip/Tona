@@ -83,9 +83,13 @@ fastlane, aldrig via Xcode Archive.
 ### 4. Signering är alltid manuell i Release
 
 Release-konfigurationen i `Tona/project.yml` har `CODE_SIGN_STYLE: Manual`.
-`PROVISIONING_PROFILE_SPECIFIER` skrivs vid byggtillfället av Fastfile till en
-xcconfig-fil (`tona-signing.xcconfig`), och `DEVELOPMENT_TEAM` kommer via
-`xcargs`. Slå aldrig på Automatic signing.
+Varje mål har sin egen profil: appen `PROVISIONING_PROFILE_SPECIFIER =
+$(TONA_APP_PROFILE)` och widgettillägget (`com.enovira.tona.widgets`)
+`$(TONA_WIDGETS_PROFILE)`. Fastfile skriver båda variablerna vid
+byggtillfället till en xcconfig-fil (`tona-signing.xcconfig`), och
+`DEVELOPMENT_TEAM` kommer via `xcargs`. Båda målen har App Group
+`group.com.enovira.tona`, så båda profilerna måste ha gruppen. Slå aldrig på
+Automatic signing.
 
 ### 5. Secrets ligger aldrig på disk
 
@@ -235,7 +239,9 @@ kontrolltester:
 
 Gör aldrig detta själv; det kräver ägarens Apple- och GitHub-konton:
 
-1. Apple Developer: App ID `com.enovira.tona` och App Store-profilen.
+1. Apple Developer: App Group `group.com.enovira.tona`, App ID
+   `com.enovira.tona` och `com.enovira.tona.widgets` med gruppen påslagen,
+   och en App Store-profil för vart och ett (före första arkiveringen).
 2. App Store Connect: appens post under Enovira, prenumerationsgruppen och
    produkterna `com.enovira.tona.plus.monthly` och
    `com.enovira.tona.plus.yearly` med fyra dagars provperiod.

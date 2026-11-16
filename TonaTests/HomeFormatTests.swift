@@ -56,4 +56,16 @@ struct HomeFormatTests {
         let broken = TinnitusProfile(kind: .tone, frequencyHz: .nan, ear: .both, levelDBFS: -50)
         #expect(HomeFormat.profileDetails(broken) == [broken.kind.title, HomeFormat.ear(.both)].joined(separator: " · "))
     }
+
+    @Test func fiveMinuteFadeLineOnlyWhenTheTimerFadesThatLong() {
+        let start = Date(timeIntervalSince1970: 0)
+        for choice in SleepDuration.sleepChoices {
+            guard let seconds = choice.seconds else { continue }
+            let timer = SleepTimer(start: start, duration: seconds, fadeSeconds: SoundMode.sleep.timerFadeSeconds)
+            #expect(HomeFormat.fadesOverLastFiveMinutes(timer), "\(choice.id)")
+        }
+        // A Somna resumed with four minutes left fades over two.
+        let short = SleepTimer(start: start, duration: 240, fadeSeconds: SoundMode.sleep.timerFadeSeconds)
+        #expect(!HomeFormat.fadesOverLastFiveMinutes(short))
+    }
 }

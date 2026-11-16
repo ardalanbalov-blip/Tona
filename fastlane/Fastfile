@@ -27,13 +27,14 @@ platform :ios do
     export_method = options[:export_method]  || "app-store"
     # Optional { "VARIABLE" => profile name } for an app with an extension:
     # each target reads its own PROVISIONING_PROFILE_SPECIFIER from a
-    # variable, so the xcconfig must not force one profile onto every target.
-    # Tona needs it once the widget extension exists (M3).
+    # variable (Tona/project.yml), so the xcconfig must not force one profile
+    # onto every target. Tona passes one for the app and one for its widget
+    # extension.
     profile_variables = options[:profile_variables] || {}
 
-    # Provisioning profiles keyed by bundle ID: the app and, from M3, its
-    # widget extension. `provisioning_profiles` must include every bundle ID
-    # that participates in the archive, the app's first.
+    # Provisioning profiles keyed by bundle ID: the app and its widget
+    # extension. `provisioning_profiles` must include every bundle ID that
+    # participates in the archive, the app's first.
     provisioning_profiles = options[:provisioning_profiles]
     if provisioning_profiles.nil? || provisioning_profiles.empty?
       profile_name = options[:profile_name] or
@@ -204,6 +205,11 @@ platform :ios do
     # name the profile is expected to have in Apple Developer.
     ios_profile = ENV["TONA_PROVISIONING_PROFILE_NAME"].to_s
     ios_profile = "Tona App Store" if ios_profile.empty?
+    # The widget extension's profile (com.enovira.tona.widgets), set the same
+    # way by deploy-tona.yml from the TONA_WIDGETS_PROVISION_PROFILE_BASE64
+    # secret. Both profiles need the App Group group.com.enovira.tona.
+    widgets_profile = ENV["TONA_WIDGETS_PROVISIONING_PROFILE_NAME"].to_s
+    widgets_profile = "Tona Widgets App Store" if widgets_profile.empty?
     # Optional manual build number from deploy-tona.yml; empty means the
     # latest TestFlight build + 1.
     manual_build_number = ENV["TONA_BUILD_NUMBER"].to_s
@@ -213,7 +219,17 @@ platform :ios do
       scheme:       "Tona",
       bundle_id:    "com.enovira.tona",
       project_path: "Tona/Tona.xcodeproj",
-      provisioning_profiles: { "com.enovira.tona" => ios_profile },
+      # The app's profile first.
+      provisioning_profiles: {
+        "com.enovira.tona"         => ios_profile,
+        "com.enovira.tona.widgets" => widgets_profile,
+      },
+      # Each target reads its own PROVISIONING_PROFILE_SPECIFIER from one of
+      # these in Release (Tona/project.yml).
+      profile_variables: {
+        "TONA_APP_PROFILE"     => ios_profile,
+        "TONA_WIDGETS_PROFILE" => widgets_profile,
+      },
       # Tona has no third-party dependencies; neither of these may ever
       # reach the IPA.
       forbidden_embedded_frameworks: ["onnxruntime", "Sentry"],

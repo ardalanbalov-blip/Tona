@@ -9,10 +9,19 @@
     {
       "path": "Tona/Resources/InfoPlist.xcstrings",
       "targets": []
+    },
+    {
+      "path": "Tona/Widgets/Extension/Localizable.xcstrings",
+      "targets": [["Tona/project.yml", "TonaWidgets"]]
     }
   ],
   "developer_paths": [],
-  "plain_literal_allowlist": {},
+  "plain_literal_allowlist": {
+    "Widgets/Extension/TonaControl.swift": {
+      "literals": ["Ditt ljud"],
+      "why": "The control's title (ControlWidgetToggle) and .displayName take a literal key the audit cannot see; the key is in the extension's catalog."
+    }
+  },
   "glossary": {
     "modes": {
       "Ditt ljud / SoundMode.yourSound": {"en": "Your sound", "de": "Dein Klang", "nl": "Jouw geluid", "es": "Tu sonido", "fr": "Votre son"},

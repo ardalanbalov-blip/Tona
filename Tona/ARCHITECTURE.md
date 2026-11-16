@@ -2,8 +2,10 @@
 
 How sound moves through Tona, and how the screens reach it. Written
 2026-11-15 for M0, rewritten for M1 (Ljud) from the code in `Core/Audio` and
-`Core/Domain`, and extended for M2 (Matchning och Hem) with the app layer:
-`App/`, `Core/Domain` and `Features/`. **Everything here is unbuilt:** the
+`Core/Domain`, extended for M2 (Matchning och Hem) with the app layer:
+`App/`, `Core/Domain` and `Features/`, and for M3 (Sömn och dagbok) with the
+diary, the widget extension, the Live Activity and Siri (`Core/Diary`,
+`Features/Diary`, `Widgets/`, `App/Intents`). **Everything here is unbuilt:** the
 code is written but has never been compiled, its unit tests have never run,
 and nothing has played on a phone. When the chain changes, update this page
 in the same commit.
@@ -230,9 +232,19 @@ the monitor's handlers, so `SoundSession` restarts on a later main-actor turn.
   any headphones, never the speaker; on the speaker already: continue if it is
   still allowed. Three quick stops in a row stop the sound
   (`HeadphoneReturn.RestartGuard`).
-- **Diary hook:** a Somna session of at least ten minutes calls
-  `onSleepSessionEnded(start, duration)`; `onChange` follows every status and
-  timer change (widgets, Live Activity in M3).
+- **Diary hook:** a Somna session (playing or paused) that has been on for
+  ten minutes calls `onSleepSessionProgress(start, durationSoFar)` from a
+  repeating main-run-loop timer every ten minutes, and a session of at least
+  ten minutes calls `onSleepSessionEnded(start, duration)` when it ends
+  (`TonaCommands` saves both as the same night with sound, so a process that
+  ends before the end is seen keeps the night). Both measure up to the
+  timer's end at the latest (`sleepTimerEnd`, which the `timer` didSet keeps
+  while a playback exists, so it survives `stop()` and `finish()`), and a
+  mark that fires after that end is skipped: a suspended app that sees the
+  end hours late saves Somna's own length; `onChange` follows every
+  status and timer change, and
+  `TonaCommands` publishes it to the controls, the widget and the Live
+  Activity (see "Widgets, Live Activity and Siri").
 
 ### The microphone
 
@@ -253,16 +265,18 @@ phone speaker, or a line out that may feed speakers in the room, the meter
 would hear Tona's own sound. The offset never waits above the session's
 headroom (`maxOffsetDB`), and a smaller range applies at once.
 
-## App layer (M2)
+## App layer (M2, M3)
 
 ```
  TonaApp.init ─► TonaCommands.shared (created once, never by a view)
                    ├── session: SoundSession
-                   └── profiles: ProfileStore ─► Application Support/Tona/profiles.json
+                   ├── profiles: ProfileStore ─► Application Support/Tona/profiles.json
+                   └── diary: DiaryStore (M3) ─► Application Support/Tona/diary.store (SwiftData)
  WindowGroup: RootView
-   .environment(session) .environment(profiles) .environment(TonaPlusStore)
+   .environment(session) .environment(profiles) .environment(diary) .environment(TonaPlusStore)
    ├── first run (tona.firstrun.done absent): OnboardingView ─► MatchingFlowView(isFirstRun: true)
-   └── tabs: Hem (HomeView) · Ljud (SoundsView) · Mer (MoreView ─► MatchingFlowView in a cover,
+   └── tabs: Hem (HomeView) · Ljud (SoundsView) · Dagbok (DiaryView, M3) ·
+             Mer (MoreView ─► MatchingFlowView in a cover,
              MatchHistoryView, MoreLanguageView, PrivacyView, AboutView)
 ```
 
@@ -274,7 +288,15 @@ headroom (`maxOffsetDB`), and a smaller range applies at once.
   the mode when it is the one playing or interrupted (`isActive`), and
   otherwise starts it, which crossfades from another mode; `stop()`;
   `setLocked(_:)` sets `session.locked` (M4's paywall). `TonaApp.init` touches
-  `shared` so both exist from launch.
+  `shared` so all of them exist from launch. M3 adds `diary`, `isRunning`
+  (`session.isPlaying`: paused by a call counts), `toggleRunning(_:)` (one
+  button for Siri and the Action Button: stops whatever plays, else starts the
+  mode) and `publishWidgetState()`; a start of Somna without a length plays
+  the remembered one (`SleepChoice.load()`, `playLength`). On
+  `UIApplication.willTerminateNotification` (observer with queue nil, so it
+  runs synchronously on main before the process exits) it calls `stop()`
+  when anything plays: the Somna night is saved with its real length and
+  the stopped widget state is written.
 - **`ProfileStore`** (`Core/Domain`, `@MainActor @Observable`) holds the
   saved `TinnitusProfile`s, oldest first, in one JSON file (ISO 8601 dates in
   whole seconds, written `.atomic`, folder created on the first save; tests
@@ -344,10 +366,150 @@ How the screens reach sound:
 - **Onboarding** only reads `TonaAudioEngine.hasHeadphones()` (refreshed on
   route changes) and asks for the microphone with
   `AVAudioApplication.requestRecordPermission`; it starts no sound.
+- **Somna's length (M3).** Hem keeps the chosen length in `SleepChoice`
+  (`tona.sleep.duration`, a `SleepDuration.id`) and, while Somna plays or is
+  paused, calls `session.setTimer(choice)` (a new timer from now, with
+  Somna's five-minute fade). **Speaker (M3).** Ljud's switch copies
+  `session.speaker`, changes `enabled` and assigns it back; the session saves
+  it and stops sound that plays in the speaker when it is turned off.
+
+## Diary (M3)
+
+```
+ SoundSession.onSleepSessionProgress / onSleepSessionEnded ─► TonaCommands ─► DiaryStore.recordNight
+ DiaryView ─► DiaryTodayCard (setRating, entry) · DiaryTrendChart (entries) · nights
+ DiaryStore (@MainActor @Observable) ─► ModelContainer (DiaryEntry, SoundNight)
+            ─► Application Support/Tona/diary.store (+ SQLite -wal/-shm), cloudKitDatabase .none
+```
+
+- **`DiaryEntry`** and **`SoundNight`** are SwiftData `@Model` classes
+  (`Core/Diary`). An entry's `day` is the start of its calendar day
+  (`Calendar.current`) in the time zone of the save, `dayKey` its date as
+  yyyymmdd (`DiaryRules.dayKey`, Gregorian in the calendar's time zone),
+  `rating` 1–5, `note` (trimmed, at most 500 characters, `DiaryRules`),
+  `updated`. Every lookup and the trend's grouping use `dayKey`, never the
+  instant `day`, so a change of time zone neither moves a day nor makes a
+  second entry; the chart plots `DiaryRules.date(ofKey:)` in today's zone.
+  `DiaryTodayCard` remembers the date of its draft (`draftDay`) and reads,
+  rates and saves through `DiaryRules.date(ofKey:)` of it, never through the
+  instant `day` (after a move west that instant is the previous date until
+  `DiaryView` moves it, and the `.inactive` save on the way back comes
+  first). A new time zone on the same date keeps the draft; midnight saves
+  it on its own date, and a draft without a rating moves to the new date
+  (when that date has no entry) to wait for its rating.
+  A night is a Somna session's start and length.
+- **`DiaryStore`** uses the container's `mainContext` on the main actor and
+  saves after every change. `setRating(_:note:on:)` keeps one entry per day
+  (a stray second one is deleted); `entries(lastDays:now:)` returns today and
+  the N − 1 days before it, oldest first, one per day. `recordNight` keeps
+  one row per session: a night whose start matches a saved one (within
+  `DiaryRules.sameStartTolerance`) gets the longer length. `nights(lastDays:now:)`
+  counts nights from noon to noon on the clock, each on the day of its
+  evening (`DiaryRules.nightDay`, `nightStartHour` 12, also on the days the
+  clocks change): it fetches starts from noon of the first day to noon after
+  the last (`DiaryRules.noon`) and counts the distinct night days. The
+  store's reads and `setRating` take a `calendar` (default `.current`) for
+  tests.
+  Views observe `revision`, which every save bumps and every read touches.
+- **Opening.** The folder is created first. A store that cannot be opened is
+  logged (`TonaLog.app`), the diary runs in an in-memory container for that
+  launch (`fellBackToMemory`, shown on Dagbok), and the file is never
+  deleted or replaced. Only an in-memory container that SwiftData rejects
+  (a schema error) stops the app. Tests and previews use `inMemory: true` or
+  their own file.
+- **Charts.** `DiaryTrendChart` draws `LineMark` and `PointMark` per rated
+  day, linear, on a fixed 1…5 y scale and the period ± half a day on x, and
+  states the number of rated days in words.
+
+## Widgets, Live Activity and Siri (M3)
+
+```
+ Siri, Shortcuts, Action Button ─► App/Intents (StartTonaIntent, StopTonaIntent, ToggleTonaIntent)
+ Control (Control Center, lock screen) ─► SetTonaRunningIntent ──┐ all run in the APP's process
+ Live Activity Stoppa ─► StopFromActivityIntent ─────────────────┤ (AudioPlaybackIntent /
+                                                                 ▼  LiveActivityIntent)
+                                                  TonaCommands.shared ─► SoundSession
+                                                         │ onChange, and before start/stop/toggle return
+                          ┌──────────────────────────────┴────────────────────┐
+                          ▼                                                   ▼
+   TonaWidgetState.publish (App Group defaults,               TonaLiveActivityController.refresh
+   tona.widget.state; writes only on a change,                (Activity.request / update / end)
+   then reloads both controls and the widget)
+                          │                                                   │
+                          ▼                                                   ▼
+   widget extension TonaWidgets: TonaYourSoundControl,        TonaLiveActivity (lock screen,
+   TonaRingingNowControl, TonaLockScreenWidget (read only)    Dynamic Island; draws only)
+```
+
+- **Two targets.** `Widgets/Shared` compiles into the app and the extension
+  (`TonaWidgetState`, `TonaActivityAttributes`, `TonaModeOption`,
+  `SetTonaRunningIntent`, `StopFromActivityIntent`); app-only code there
+  (`TonaCommands`, `SoundMode`, `TonaIntentRefusal`) stays inside
+  `#if !TONA_WIDGET_EXTENSION`, which the extension target defines. In the
+  extension the intents' `perform` does nothing: iOS runs them in the app's
+  process. `Widgets/Extension` is the extension only (one `@main`,
+  `TonaWidgetBundle`); `App/Intents` and `TonaLiveActivityController` are the
+  app only. The extension has no audio, microphone or network code and no
+  background mode (`Scripts/test_excluded_subsystems.py`).
+- **Intents run in the app's process** and reach sound only through
+  `TonaCommands.shared`, which exists from `TonaApp.init` (also on a cold
+  launch in the background, when no view is built). `openAppWhenRun` is
+  false for all of them. Starts check `FirstRun.key` first
+  (`TonaIntentRefusal`: nothing plays before the first run is over).
+- **Background starts without the microphone.** A start while the app is not
+  active plays as `.playback` without the meter (`SoundSessionRules.meters`
+  needs a foreground start), so iOS's refusal to start recording in the
+  background cannot stop the sound; Följ rummet starts with the next start in
+  the foreground.
+- **Widget state.** `TonaCommands.publishWidgetState()` is synchronous: it
+  builds `TonaWidgetState` (running, mode id, title, symbol, the timer's
+  start and end; `updated`) and `publish()` writes it to
+  `UserDefaults(suiteName: group.com.enovira.tona)` only when what it shows
+  changed, then reloads the two control kinds and the lock-screen widget.
+  `start`, `stop`, `toggle` and `toggleRunning` publish before they return (a
+  control re-reads its value right after the intent), and `session.onChange`
+  publishes every other change (a timer's end, a call, Hem). Every field but
+  `running` is optional, so an older or newer value still decodes; without
+  the App Group container (an unsigned build) nothing is written. The
+  extension reads it through `showing(at:)`: a timer whose end has passed
+  shows stopped, and the lock-screen timeline holds a second entry at the
+  timer's end, so a suspended or ended app cannot leave Somna or Det tjuter
+  nu showing as playing. `TonaCommands` stops on `willTerminate`; a mode
+  without a timer still shows as playing after a crash or a kill while
+  suspended, until the next launch corrects it.
+- **Live Activity.** `TonaLiveActivityController` (`@MainActor`) is driven
+  from `TonaCommands`, never from a view: at launch, synchronously at the
+  end of `start` and `stop` (inside an intent's perform, where iOS allows a
+  background start), and once per main-actor turn after `onChange` (a
+  queued `Task`, so a switch of mode, which sets the timer before the
+  status, is sent whole and never as the old mode with the new timer). An
+  activity iOS has ended (`.ended`, after eight hours) is ended with
+  `.immediate` and forgotten at the next refresh or heartbeat, so a new one
+  starts while the sound plays; one the listener dismissed stays away.
+  It starts an activity when a mode plays (if activities are enabled; a
+  refusal in the background is logged and retried on the next change or
+  when the app becomes active), sends updates at most once a second (a
+  one-shot main-run-loop timer re-reads the session), ends it at once on a
+  stop, and chains every ActivityKit call on the previous `Task` so they
+  arrive in order. Each update carries a stale date two minutes ahead and a
+  60 s heartbeat keeps it fresh while the app runs; a closed app's activity
+  goes stale ("Stoppad") and the next launch ends it. A paused update gets
+  an hour (`pausedStaleAfter`): during a call nothing plays, iOS suspends
+  the app and the heartbeat stops, and the activity must still say
+  "Pausad". With a timer, no later than its end
+  (`staleDate(now:paused:timerEnd:)`): the session stops there as soon as
+  the app runs, and `TonaWidgetState.showing(at:)` already shows stopped.
+  The countdown is `Text(timerInterval:)`, guarded so the end is
+  after the start, with a fixed width in the Dynamic Island (compact 50 pt;
+  expanded 56 pt with trailing digits, so the status sits flush right).
+- **Signing.** Both targets carry the App Group entitlement; Release signs
+  each with its own profile (`TONA_APP_PROFILE`, `TONA_WIDGETS_PROFILE`, which
+  the Fastfile writes). The owner registers the group before the first
+  archive.
 
 ## What is unbuilt
 
-All of M1 and M2, in particular:
+All of M1, M2 and M3, in particular:
 
 - Nothing has been compiled. The riskiest spots are the Swift Testing
   `@Test(arguments:)` tests, `didSet` on tracked properties of the
@@ -370,6 +532,20 @@ All of M1 and M2, in particular:
 - Not tried on a phone: the first run under three minutes, the octave check
   by ear, VoiceOver order and slider steps, the largest Dynamic Type sizes,
   and the microphone question's flow.
+- M3 (all of it): SwiftData and Swift Charts calls (`ModelConfiguration(schema:url:allowsSave:cloudKitDatabase:)`,
+  the marks' accessibility modifiers), WidgetKit and ActivityKit
+  (`ControlWidgetToggle`, `ControlCenter.reloadControls(ofKind:)`,
+  `ActivityConfiguration` / `DynamicIsland`, `Button(intent:)`,
+  `Text(timerInterval:countsDown:showsHours:)`), the App Intents metadata
+  extraction of `LocalizedStringResource("…")` literals, and an intent that
+  is `SetValueIntent`, `AudioPlaybackIntent` and `LiveActivityIntent` at once
+  have never seen a compiler. Not tried on a phone: a whole night of Somna,
+  the diary after a restart, a start from Siri, a control or the Live
+  Activity with the app in the background (audio and `Activity.request`), the
+  control flipping back, the stale Live Activity, its replacement after
+  iOS's eight-hour end, the stop on `willTerminate` after a swipe in the app
+  switcher, and Dagbok's "Klar" above the keyboard
+  (`ToolbarItemGroup(placement: .keyboard)`).
 
 ## What does not ship
 
@@ -393,9 +569,11 @@ The project builds with Swift 5.10 and `SWIFT_STRICT_CONCURRENCY: minimal`,
 so the compiler checks almost none of this. The rules, as M1 follows them:
 
 1. **Main actor for state.** `SoundSession`, `AmbientLevelMeter`,
-   `ProfileStore` and `MatchingFlowModel` are `@MainActor @Observable final
-   class`; `TonaAudioEngine`, `LoopCache` and `TonaCommands` are
-   `@MainActor final class`. Screens, widgets and intents call `SoundSession`
+   `ProfileStore`, `DiaryStore` and `MatchingFlowModel` are `@MainActor
+   @Observable final class`; `TonaAudioEngine`, `LoopCache`, `TonaCommands`
+   and `TonaLiveActivityController` are `@MainActor final class`. The
+   intents' `perform` is `@MainActor`; the widget extension's providers only
+   read `TonaWidgetState` (nonisolated). Screens, widgets and intents call `SoundSession`
    on the main actor. `TonaAudioEngine.hasHeadphones()` and
    `microphoneAllowed` are `nonisolated` (they only read the audio session).
 2. **Real-time code** is the `AVAudioSourceNode` block
@@ -431,6 +609,6 @@ so the compiler checks almost none of this. The rules, as M1 follows them:
    `@unchecked Sendable` is on the same line as its declaration and has an
    entry in `Scripts/concurrency_escapes.json` with its status and invariant.
    M1 adds two: `RoomLevelTap` (atomic) and `LoopCache`'s private
-   `DecodedLoop` box (immutable); M2 adds none. Prefer `@MainActor`,
+   `DecodedLoop` box (immutable); M2 and M3 add none. Prefer `@MainActor`,
    `OSAllocatedUnfairLock` or `Synchronization.Atomic` (iOS 18) to a new
    escape.

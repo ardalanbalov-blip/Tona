@@ -20,8 +20,12 @@
 #
 # The source lists are written in block form (`      - path: X`, indent 6):
 # Scripts/localization_audit.py reads this file as text and only understands
-# that form. The widget extension (M3) is added to this file as its own
-# target, not through an include.
+# that form. The widget extension (TonaWidgets, M3) is its own target in this
+# file, not an include, and always ships. Its committed
+# Widgets/TonaWidgets-Info.plist and Widgets/TonaWidgets.entitlements, like
+# Resources/Info.plist and Resources/Tona.entitlements, are what XcodeGen
+# writes from the properties below: change both together
+# (Scripts/test_excluded_subsystems.py compares them).
 
 name: Tona
 
@@ -88,6 +92,12 @@ targets:
         excludes: ["**/*.md"]
       - path: Utilities
         excludes: ["**/*.md"]
+      # Compiled into the app AND the widget extension: the App Group state,
+      # the Live Activity's attributes and the intents of the controls and
+      # the Live Activity (they run in the app's process). App-only code
+      # there stays inside #if !TONA_WIDGET_EXTENSION.
+      - path: Widgets/Shared
+        excludes: ["**/*.md"]
       # Exposes Core/Audio/TonaCrashGuard.h (ObjC++ wrappers for the
       # AVAudioEngine calls that can raise an NSException) to Swift.
       - path: Tona-Bridging-Header.h
@@ -121,6 +131,10 @@ targets:
       # CREDITS.txt stay in Soundscapes/Lab.
       - path: Resources/SoundLab
         type: folder
+    dependencies:
+      # Embeds TonaWidgets.appex in PlugIns.
+      - target: TonaWidgets
+        embed: true
     postBuildScripts:
       # Fails the build when tooling or research files reach the top level of
       # the app bundle. It only reads the bundle, never changes it, and does
@@ -178,6 +192,9 @@ targets:
         NSMicrophoneUsageDescription: "Tona använder mikrofonen bara för att mäta hur högt det är i rummet, så att ljudet kan följa med. Inget spelas in, sparas eller skickas."
         # Head tracking for the spatial sound (Naturlig rymd) with headphones.
         NSMotionUsageDescription: "Tona använder hörlurarnas rörelsesensorer för att hålla det rumsliga ljudet stilla när du vrider på huvudet. Inget sparas eller skickas."
+        # The Live Activity and the Dynamic Island while Tona plays
+        # (TonaLiveActivityController). Without it Activity.request fails.
+        NSSupportsLiveActivities: true
         # Sound keeps playing with the screen locked. Nothing else runs in
         # the background.
         UIBackgroundModes: [audio]
@@ -188,6 +205,11 @@ targets:
         # No UIUserInterfaceStyle: the app follows light/dark.
     entitlements:
       path: Resources/Tona.entitlements
+      properties:
+        # Shared with the widget extension: the state the controls and the
+        # lock-screen widget read (TonaWidgetState). The owner registers the
+        # group and enables it on both App IDs before the first archive.
+        com.apple.security.application-groups: [group.com.enovira.tona]
     settings:
       base:
         PRODUCT_NAME: Tona
@@ -208,9 +230,61 @@ targets:
         SWIFT_OBJC_BRIDGING_HEADER: Tona-Bridging-Header.h
         CLANG_CXX_LANGUAGE_STANDARD: "gnu++17"
         CLANG_ENABLE_OBJC_ARC: YES
-        # PROVISIONING_PROFILE_SPECIFIER is written at build time to an
-        # xcconfig file by the Fastfile (with an [sdk=iphoneos*] conditional)
-        # so CI can pick the real profile name.
+      configs:
+        # Debug signs automatically. Release reads its profile from a
+        # variable the Fastfile writes to its xcconfig at build time, one per
+        # target (TONA_APP_PROFILE here, TONA_WIDGETS_PROFILE for the
+        # extension), so CI can pick the real profile names.
+        Release:
+          "PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]": "$(TONA_APP_PROFILE)"
+
+  # The widget extension: the controls Ditt ljud and Det tjuter nu (Control
+  # Center, the lock screen, the Action Button), the lock-screen widget and
+  # the Live Activity. It only reads the App Group state the app writes and
+  # draws; the intents it shows run in the app's process. No microphone, no
+  # background modes, no network (Scripts/test_excluded_subsystems.py).
+  TonaWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets/Extension
+        excludes: ["**/*.md"]
+      - path: Widgets/Shared
+        excludes: ["**/*.md"]
+    info:
+      path: Widgets/TonaWidgets-Info.plist
+      properties:
+        CFBundleDisplayName: Tona
+        CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
+        CFBundleLocalizations: [sv, en, de, nl, es, fr]
+        CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
+        # The same version and build as the app (App Store requirement); the
+        # Fastfile sets CURRENT_PROJECT_VERSION for every target.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widgets/TonaWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.enovira.tona]
+    settings:
+      base:
+        PRODUCT_NAME: TonaWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.enovira.tona.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        # Controls (ControlWidget) need iOS 18.
+        IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        # Widgets/Shared compiles its app-only parts (TonaCommands, SoundMode)
+        # only without this flag; in the extension the intents do nothing,
+        # because iOS runs them in the app's process.
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TONA_WIDGET_EXTENSION"
+      configs:
+        Release:
+          "PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]": "$(TONA_WIDGETS_PROFILE)"
 
   TonaTests:
     type: bundle.unit-test

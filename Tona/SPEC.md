@@ -16,14 +16,14 @@ section gives its status:
   phone.
 - Change a section's status in the same commit that changes the code.
 
-Nothing in Tona has been compiled or run on a phone yet (2026-11-15).
+Nothing in Tona has been compiled or run on a phone yet (2026-11-16).
 
 | Milestone | Content | Status |
 | --- | --- | --- |
 | M0 Grund | Copies from Misoki adapted to compile on their own, an empty app that starts, `project.yml`, the local checks, the release chain, docs | Written, unbuilt |
 | M1 Ljud | Sound engine: generator, noise band, mixer, limiter, nature sounds, sleep-timer logic, microphone level meter, `SoundSession` | Written, unbuilt (untested on a device) |
 | M2 Matchning och Hem | Onboarding, tone matching with octave check, profiles, Hem, Ljud, Mer | Written, unbuilt (untested on a device) |
-| M3 Sömn och dagbok | Somna timer, speaker mode, diary, widget, Live Activity, controls, Siri | Unbuilt |
+| M3 Sömn och dagbok | Somna timer, speaker mode, diary, widget, Live Activity, controls, Siri | Written, unbuilt (untested on a device) |
 | M4 Betalning och butik | Tona Plus, paywall, six languages complete, store texts, privacy label | Unbuilt |
 | M5 Test | TestFlight with 10–20 people who have tinnitus (owner) | Not started |
 
@@ -79,14 +79,19 @@ As written in M2:
 ## Screens
 
 Status: written, unbuilt, untested on a device (M2: `HomeView`, `SoundsView`,
-`MoreView` and its pages); Dagbok unbuilt (M3).
+`MoreView` and its pages; M3: Dagbok, `DiaryView`, Somna's length on Hem and
+the phone's speaker on Ljud).
 
 | Tab | Content |
 | --- | --- |
 | Hem | A large play/pause button for Ditt ljud, the three modes below it (Det tjuter nu, Somna, Fokus) and the volume slider |
-| Ljud | The library, ordered by how well each sound fits the user's pitch range; the noise band's strength (Styrka); natural spatial sound (Naturlig rymd); Följ rummet on or off |
-| Dagbok | How is it today, 1 to 5, an optional note, the trend over 14 and 90 days, and the number of nights with sound (M3) |
+| Ljud | The library, ordered by how well each sound fits the user's pitch range; the noise band's strength (Styrka); natural spatial sound (Naturlig rymd); the phone's speaker; Följ rummet on or off |
+| Dagbok | How is it today, 1 to 5, an optional note, the trend over 14 and 90 days, and the number of nights with sound |
 | Mer | Matcha om, Språk, subscription, Integritet, Om appen |
+
+As written in M3, the tab bar reads Hem, Ljud, Dagbok, Mer (`RootView`; the
+tab ids stay home 0, sounds 1, more 2 and diary 3, and the order comes from
+the bar's item list).
 
 As written in M2 (tabs Hem, Ljud and Mer under Tona's full-width tab bar,
 each in its own navigation stack; a tab's page is kept once it has been
@@ -111,8 +116,8 @@ opened):
   haptic follows the listener's own taps on Hem, not a mode change made
   elsewhere. Volym is the master volume (−30…0 dB) with the note to
   keep the sound at a comfortable level. A failed start shows the session's
-  error in an alert. Somna has no timer choice yet (M3), so it plays until
-  stopped.
+  error in an alert. (M2 had no timer choice for Somna; M3 adds it, see
+  Sleep timer and speaker.)
 - **Ljud.** Bibliotek: the user's pitch range, then "Lägets standard" (each
   mode's own sound) and the sounds in `pitch_fit.json`'s order for that
   range, the best three marked "Passar ditt tonläge". Without a match the
@@ -148,8 +153,9 @@ opened):
 ## Modes
 
 Status: logic written, unbuilt (M1: `SoundMode`, `SoundSession`); Hem's
-mode buttons written, unbuilt (M2: `TonaCommands`, `HomeView`); timer UI and
-the speaker setting unbuilt (M3). Untested on a device.
+mode buttons written, unbuilt (M2: `TonaCommands`, `HomeView`); Somna's
+length and the speaker setting written, unbuilt (M3: `SleepChoice`,
+`HomeView`, `SoundsView`). Untested on a device.
 
 `SoundMode`: Ditt ljud (`yourSound`), Det tjuter nu (`ringingNow`), Somna
 (`sleep`), Fokus (`focus`).
@@ -351,14 +357,21 @@ written, unbuilt (M2: the Ljud screen).
    range takes effect at once. The room gain rises slowly and falls within
    about 10 ms, so a layer raised in the same move never passes the ceiling.
    A line out counts as speakers here (it may feed speakers in the room).
+8. As written in M3: under Somna's own switch on Ljud a note says that with
+   headphones Följ rummet keeps the microphone on all night, that the orange
+   dot shows and the phone uses more battery, and that it can be turned off
+   for Somna there. A Somna started from Siri, a control or the Live
+   Activity (in the background) plays without the microphone (item 7). The
+   battery cost has not been measured (owner, on a phone).
 
 Levels are digital (dBFS), not sound pressure (dB SPL).
 
 ## Sleep timer and speaker
 
 Status: logic written, unbuilt (M1: `SleepTimer`, `SleepDuration`, the
-session's timer, interruption resume and headphone wait); UI and the speaker
-setting unbuilt (M3). Untested on a device.
+session's timer, interruption resume and headphone wait); the length on Hem
+and the speaker setting on Ljud written, unbuilt (M3: `SleepChoice`,
+`HomeView`, `SoundsView`). Untested on a device; no night has been played.
 
 The timer fades the sound over its last five minutes (or half the time, if
 shorter; Det tjuter nu over its last 30 seconds; the 20-second Ditt ljud
@@ -370,22 +383,167 @@ allows; otherwise the mode stays paused with a message, and one tap on it
 starts it again. Headphones removed pause the sound, and it resumes if they
 return within two minutes.
 
+As written in M3:
+
+- **Somna's length.** Somna's card on Hem holds a "Timer" chip that opens a
+  menu: 15, 30, 45 or 60 minutes or Hela natten
+  (`SleepDuration.sleepChoices`). The choice is remembered
+  (`SleepChoice`, `tona.sleep.duration`, `SleepDuration.id`; 30 minutes
+  until the listener chooses, and for a saved value Somna does not offer).
+  It can be chosen before Somna starts and while it plays or is paused: then
+  the new length counts from now and fades as Somna does
+  (`SoundSession.setTimer`). Every start of Somna without a length (Hem's
+  card, Siri, a control, a Shortcut) plays the remembered length
+  (`TonaCommands.start`). Under Somna's time left a line says that the sound
+  fades over the last five minutes (or "mjukt mot slutet" when the timer is
+  too short for that). VoiceOver reads the chip as "Timer för Somna" with the
+  length in words.
+- **Speaker.** Ljud has a section Telefonens högtalare with the switch "Spela
+  i telefonens högtalare" (`SoundSession.speaker`, `tona.speaker.v1`): on,
+  Tona plays through the phone's own speaker without headphones (the note
+  says this suits Somna on the bedside table and that Följ rummet is off
+  there); off, Tona plays only in headphones, a start without them shows
+  "Anslut hörlurar, eller tillåt telefonens högtalare under Ljud.", and sound
+  already playing in the speaker stops.
+
 ## Diary
 
-Status: unbuilt (M3).
+Status: written, unbuilt, untested on a device (M3: `DiaryEntry`,
+`SoundNight`, `DiaryStore`, `DiaryView`, `DiaryTodayCard`,
+`DiaryTrendChart`, `DiaryPeriod`).
 
 A daily rating from 1 to 5 with an optional note, the trend over 14 and
 90 days, and the number of nights with sound (counted from Somna sessions).
 SwiftData and Swift Charts, on the phone only. The diary is health data in
 the GDPR sense even when it stays local.
 
+As written in M3:
+
+- **Storage.** One SwiftData store, `Application Support/Tona/diary.store`
+  (`cloudKitDatabase: .none`; nothing in Tona sends it). One entry per
+  calendar day (`Calendar.current`): the rating (clamped to 1–5), the note
+  (trimmed, at most 500 characters) and when it was changed; choosing again
+  the same day updates that entry. A day is kept by its date (yyyymmdd,
+  `DiaryEntry.dayKey`), so a day rated before a journey to another time zone
+  is still that day after it: no second entry, and the trend shows it on
+  its own date. A store that cannot be opened is never
+  deleted or overwritten: the diary runs in memory for that launch, Dagbok
+  says so, and the file is left for a later version. The diary is not kept
+  out of the phone's own iCloud backup (as `profiles.json`).
+- **Nights with sound.** A Somna session counts once it has been on for ten
+  minutes (paused time included), also when it runs in the background with
+  no screen open. `SoundSession` reports it while it is still on, after ten
+  minutes and every ten minutes after that (`onSleepSessionProgress`), and
+  once more when it ends (`onSleepSessionEnded`); `TonaCommands` saves it
+  through `DiaryStore.recordNight`, which keeps one row per session (the
+  same start gets the longer length). So the night is kept when iOS ends
+  the app, it crashes or the battery runs out after those ten minutes; it
+  then keeps the length of its last save. When iOS ends an app that runs
+  (the listener swipes it away while Somna plays), Tona stops first and
+  saves the real length. A session paused by a call within its first ten
+  minutes and ended by iOS while suspended is not counted. A session's
+  length ends at its timer's end at the latest, also when the app was
+  suspended (paused after a call) and sees that end hours later; a session
+  whose timer ended before ten minutes is then not counted. Dagbok counts
+  nights, not starts: a night runs from noon to noon on the clock (also on
+  the days the clocks change) and belongs to the day of its evening
+  (`DiaryRules.nightDay`), so Somna at 23:30 and again at 03:00 is one
+  night.
+- **Dagbok.** "Hur är det i dag?": five buttons 1–5 (at least 44 pt; the ends
+  read "Mycket svårt" and "Bra"); a tap saves at once. An optional note,
+  saved with Spara, when the field is left, when the app leaves the
+  foreground, or with a rating; a note written before any rating waits for
+  one, and a line says so. A rating, Spara and "Klar" above the keyboard
+  close the keyboard (Return makes a new line). "Trend": 14 or 90 days,
+  each rated day as a point
+  on a 1–5 line (straight lines, no smoothing, no average; days without a
+  rating have no point) and the number of rated days in words; VoiceOver
+  reads each point's date and "N av 5". "Nätter med ljud": N of the last 14
+  or 90 days, following the same choice, with the note that a night counts
+  when Somna "har varit igång" at least ten minutes. The day moves on at
+  midnight and when the app returns on a new day: the note being written is
+  saved on its own date, and one still waiting for a rating keeps waiting,
+  for the new day's (unless a change of time zone lands on a date that
+  already has a rating); a change of time zone on the same date keeps the
+  note being written. The card reads and saves by the date of its note,
+  never by an instant, so a change of time zone never saves on another
+  date. The texts describe how
+  the listener says it is; nothing measures, diagnoses or promises a change.
+- **Privacy.** Mer › Integritet says the diary (ratings, notes and nights
+  with sound) is kept on the phone, "aldrig hos oss" (an iCloud backup of
+  the phone contains it too, as the profiles), that Tona never sends it, and
+  that it is deleted with the app. Dagbok's intro says "sparas på
+  telefonen, aldrig hos oss". Neither says "bara på telefonen".
+- `DiaryStoreTests`: the diary survives a restart (a second store on the same
+  file), one entry per day, clamping, the note limit, the periods, the
+  nights (one night across midnight, one row per session with its longest
+  length, noon on the days the clocks change), a day rated in Stockholm and
+  read in London, a note saved by its date after a move west, and a file
+  that cannot be opened is left as it is. Never run.
+
 ## Widgets, Live Activity and Siri
 
-Status: unbuilt (M3).
+Status: written, unbuilt, untested on a device (M3: the widget extension
+`TonaWidgets`, `Widgets/Shared`, `TonaLiveActivityController`,
+`App/Intents`). Needs the App Group before the first archive (below).
 
 A Live Activity while sound plays, a lock-screen widget, a control, and App
 Intents with App Shortcuts, so Det tjuter nu starts with one tap without
 opening the app. They all go through `SoundSession`.
+
+As written in M3:
+
+- **Controls** (Control Center, the lock screen, the Action Button): Ditt
+  ljud and Det tjuter nu, each on while its mode plays (paused by a call
+  counts). A tap runs `SetTonaRunningIntent` in the app's process, which
+  starts or stops the sound without opening the app; Det tjuter nu plays its
+  ten minutes.
+- **Lock-screen widget** (circular and rectangular): whether Tona plays, the
+  mode, and the time left when a timer runs. A tap opens the app.
+- **When the app ends without a stop.** When iOS ends an app that runs (the
+  listener swipes it away while sound plays in the background), Tona stops
+  first, so the controls and the widget show stopped. A mode with a timer
+  (Somna, Det tjuter nu) shows stopped at the timer's end in the controls
+  and the widget, also when iOS suspended or ended the app before it could
+  say so (`TonaWidgetState.showing(at:)`). A mode without a timer that iOS
+  ends while the app is suspended (paused after a call), or a crash, still
+  shows as playing until the next launch; a tap on the control then stops
+  nothing and a second tap starts.
+- **Live Activity** (lock screen and Dynamic Island) while a mode plays: the
+  mode, the time left when a timer runs, "Pausad" while a call or removed
+  headphones pause it, and Stoppa (in the app's process). It ends at once
+  on a stop. If the app was closed while it showed, it goes stale after two
+  minutes and says "Stoppad"; the next launch ends it. Paused, it stays
+  "Pausad" for up to an hour without the app (during a call nothing plays
+  and iOS suspends Tona), so a call of any length up to an hour shows
+  "Pausad". With a timer (Somna, Det tjuter nu) it stays "Pausad" until the
+  timer's end at the latest and then says "Stoppad", as the controls and
+  the widget do: the sound does not come back after that end. An app ended
+  while paused shows "Stoppad" after that hour (or that end), and the next
+  launch ends it. iOS ends every Live
+  Activity after eight hours: Tona then removes it and starts a new one
+  while the sound plays (iOS may refuse that in the background; then it
+  starts when the app comes to the front). A switch of mode updates it
+  once, with the new mode and its timer together.
+- **Siri and Shortcuts:** Starta Tona (Ditt ljud, or a chosen mode), Stoppa
+  Tona and Starta eller stoppa Tona (for the Action Button). App Shortcuts
+  in all six languages: "Starta/Spela Tona", "Starta/Spela <läge> i Tona",
+  "Stoppa/Pausa Tona" (`Resources/AppShortcuts.xcstrings`). None opens the
+  app. Before the first run is over (welcome pages, matching and the advice
+  about a comfortable level), Siri, Shortcuts and the controls refuse to
+  start and say "Öppna Tona först och hitta ditt ljud." A start that fails
+  (no headphones with the speaker off, say) gives the app's own message in
+  Siri, Shortcuts and the controls alike (`TonaIntentRefusal`).
+- **Background starts** play without the microphone (Följ rummet at offset
+  0) and may start the Live Activity, as App Intents that are
+  `AudioPlaybackIntent` and `LiveActivityIntent`. That iOS really allows
+  both in the background is unverified (owner, on a phone).
+- **Owner, before the first archive:** register the App Group
+  `group.com.enovira.tona`, enable it on App ID `com.enovira.tona` and
+  regenerate that profile, create App ID `com.enovira.tona.widgets` with the
+  group and an App Store profile for it, and add the secret
+  `TONA_WIDGETS_PROVISION_PROFILE_BASE64`. The control kinds and the group id
+  must never change once users have placed a control.
 
 ## Tona Plus
 
@@ -409,9 +567,11 @@ count never leaves the phone (written in M2: `MatchingStats`).
 
 ## Languages
 
-Status: unbuilt (M0 catalogs, complete in M4). Every text in the M0, M1 and
-M2 code has all six languages in `Localizable.xcstrings` (306 keys after
-M2); no translation has been read by a native speaker.
+Status: unbuilt (M0 catalogs, complete in M4). Every text in the M0 to M3
+code has all six languages: `Localizable.xcstrings` (354 keys after M3), the
+widget extension's own catalog (18 keys) and the Siri phrases in
+`AppShortcuts.xcstrings` (6 phrases); no translation has been read by a
+native speaker.
 
 Swedish (source and key), English, German, Dutch, Spanish and French from day
 one. Mer › Språk chooses the app's language (the phone's, or one of the six),
@@ -422,7 +582,9 @@ applied from the next start (`AppLanguage`, copied from Misoki).
 Status: unbuilt (rules apply from M0).
 
 Nothing leaves the phone in 1.0: no account, no server, no analytics and no
-crash SDK. Profiles and the diary are stored on the phone only. The
+crash SDK. Profiles and the diary are stored on the phone, never on a Tona
+server (the phone's own iCloud backup contains them when the user has it
+on). The
 microphone measures the room's sound level; its sound is never played,
 recorded, stored or sent, and no recording or upload code is in the app. The
 App Store privacy label can therefore say Data Not Collected. Crash reports
@@ -438,6 +600,11 @@ uses the headphones' motion sensors and keeps nothing; matchings and
 settings are kept on the phone, "aldrig hos oss" (an iCloud backup of the
 phone contains them too); crash reports only through Apple; and without the
 microphone everything works except Följ rummet, with a button to Settings.
+M3 adds that the diary is kept on the phone, "aldrig hos oss" (the same
+backup note applies), that Tona never sends it, and that it is deleted with
+the app. The widget extension reads only what plays now (mode, title,
+symbol, timer) from the App Group `group.com.enovira.tona`; it has no
+microphone, audio or network code and no background mode.
 
 ## Wording
 
@@ -474,9 +641,12 @@ tests (`ToneGeneratorTests`, `ShapedNoiseLayerTests`, `SoundRendererTests`,
 `SoundSessionRulesTests`). M2 wrote `ProfileStoreTests` (a profile survives
 a restart), `MatchingScaleTests`, `MatchingStatsTests`, `PitchFitTests`,
 `MatchingFlowModelTests` (the flow with recorded sound calls, no audio),
-`HomeFormatTests` and `SoundsScreenRulesTests`.
-None of the Swift tests has run yet; `Scripts/test_pitch_fit.py` runs and
-passes locally.
+`HomeFormatTests` and `SoundsScreenRulesTests`. M3 wrote `DiaryStoreTests`
+(the diary survives a restart), `SleepChoiceTests`, `TonaWidgetStateTests`,
+`TonaCommandsTests` and `TonaLiveActivityControllerTests`, and a HomeFormat
+test for Somna's fade line.
+None of the Swift tests has run yet; `Scripts/test_pitch_fit.py` and
+`Scripts/test_app_shortcuts.py` run and pass locally.
 
 Digital level limits say nothing about the sound pressure at the ear, and
 green tests in a simulator prove neither sound quality nor endurance in the
