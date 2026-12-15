@@ -53,7 +53,7 @@ struct NatureSoundLibraryTests {
         let focus = NatureSoundLibrary.defaultSound(for: .focus)
         #expect(focus.id == "background.lightRain")
         #expect(focus.isSteady)
-        #expect(NatureSoundLibrary.choices(for: .focus).allSatisfy(\.isSteady))
+        #expect(NatureSoundLibrary.choices(for: .focus).allSatisfy { $0.isSteady })
         #expect(NatureSoundLibrary.choices(for: .yourSound).count == NatureSoundLibrary.all.count)
         // A saved choice Fokus does not offer falls back to its default.
         #expect(NatureSoundLibrary.sound(id: "background.jungleRain", for: .focus) == focus)
@@ -62,12 +62,12 @@ struct NatureSoundLibraryTests {
     }
 
     @Test func ringingNowOffersOnlySteadySoundsAndSleepOnlyLongRecordings() throws {
-        #expect(NatureSoundLibrary.choices(for: .ringingNow).allSatisfy(\.isSteady))
+        #expect(NatureSoundLibrary.choices(for: .ringingNow).allSatisfy { $0.isSteady })
         #expect(NatureSoundLibrary.sound(id: "background.jungleRain", for: .ringingNow)
             == NatureSoundLibrary.defaultSound(for: .ringingNow))
         let sleepChoices = NatureSoundLibrary.choices(for: .sleep)
         #expect(!sleepChoices.isEmpty)
-        #expect(sleepChoices.allSatisfy(\.canBeDarker))
+        #expect(sleepChoices.allSatisfy { $0.canBeDarker })
         // Somna makes its sound darker, which only a long recording can be: a
         // chosen loop or lab texture falls back to Somna's default there.
         let found = NatureSoundLibrary.all.first { !$0.canBeDarker }
