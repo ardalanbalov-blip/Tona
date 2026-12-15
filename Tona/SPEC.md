@@ -16,7 +16,12 @@ section gives its status:
   phone.
 - Change a section's status in the same commit that changes the code.
 
-Nothing in Tona has been compiled or run on a phone yet (2026-11-16).
+First compile, 2026-12-15 (GitHub Actions, Xcode 26.6, the test gate
+`tona-tests.yml`): the unsigned Release build for iPhone (app and widget
+extension) compiles, and the unit tests pass in the simulator (222 Swift
+Testing tests and 7 XCTest tests). Nothing has been signed, uploaded or run
+on a phone yet, so every "unbuilt" status below still stands: read it as
+"compiles, unit tests pass, untested on a device".
 
 | Milestone | Content | Status |
 | --- | --- | --- |

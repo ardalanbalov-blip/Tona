@@ -3,8 +3,9 @@
 The only release runbook for Tona, from the first archive to the release of
 1.0. Run the sections in order, for the exact build that is submitted.
 Nothing counts as done until it is done for that build. Written 2026-11-16
-for M4: **nothing in Tona has been compiled, tested or run on a phone yet**,
-and every box below is open.
+for M4. Since 2026-12-15 the unsigned Release build compiles and the unit
+tests pass in the simulator (`tona-tests.yml`), but **nothing has been
+signed, uploaded or run on a phone yet**, and every box below is open.
 
 Only the owner builds, deploys and submits (`Tona/AGENTS.md`, the cost rule):
 no app or TestFlight build and no deploy without the owner's OK in that
