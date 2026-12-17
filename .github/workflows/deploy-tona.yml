@@ -1,0 +1,239 @@
+# Kopierad (utdrag) från Misoki: .github/workflows/deploy-misoki.yml @ 2c4107c7
+#
+# Bygger Tona och laddar upp den till TestFlight. Startas bara för hand, och
+# bara av ägaren (kostnadsregeln i AGENTS.md och Tona/AGENTS.md). Ingen push-
+# eller pull_request-trigger, med avsikt. Filen måste ligga på standardgrenen
+# innan den kan startas.
+#
+# Före första körningen (bara ägaren), i den här ordningen i Apple Developer:
+#   1. Registrera App Group group.com.enovira.tona.
+#   2. App ID com.enovira.tona med App Groups påslaget och gruppen vald, och
+#      en App Store-profil för det (skapa om profilen om App ID:t ändrades).
+#   3. App ID com.enovira.tona.widgets (widgettillägget) med samma grupp, och
+#      en App Store-profil för det.
+#   4. Lägg in båda profilerna som secrets (nedan).
+# Och appens post i App Store Connect under Enovira. Utan posten svarar App
+# Store Connect inte om byggnumret och lanen stoppar före bygget. Saknar en
+# profil gruppen stoppar steget Import code signing, före arkiveringen.
+#
+# GitHub-secrets som Tona-repot behöver (Settings > Secrets and variables >
+# Actions). Tona är ett eget repo, så Misoki-repots secrets gäller inte här:
+# lägg in var och en. Alla behövs.
+#   Nytt för Tona:
+#     TONA_PROVISION_PROFILE_BASE64          App Store-profilen för com.enovira.tona (.mobileprovision, base64)
+#     TONA_WIDGETS_PROVISION_PROFILE_BASE64  App Store-profilen för com.enovira.tona.widgets (.mobileprovision, base64)
+#   Samma namn och samma värden som i Misoki (samma Apple-team):
+#     BUILD_CERTIFICATE_BASE64          Apple Distribution-certifikatet (.p12, base64)
+#     P12_PASSWORD                      lösenordet till .p12-filen
+#     KEYCHAIN_PASSWORD                 lösenord för den tillfälliga nyckelringen (valfritt värde)
+#     APP_STORE_CONNECT_API_KEY_ID      App Store Connect-API-nyckelns id
+#     APP_STORE_CONNECT_API_KEY_BASE64  API-nyckeln (.p8, base64)
+#     APP_STORE_CONNECT_ISSUER_ID       utfärdarens id (issuer)
+#     APPLE_TEAM_ID                     Apple-teamets id
+# Inget annat: Tona har ingen Sentry, inga talmodeller, inga Git LFS-filer och
+# inga paket att hämta. Profilerna packas upp i runnerns temp-mapp under
+# körningen och ligger aldrig i repot.
+name: Deploy Tona to TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: 'Kör tona-tests.yml före deploy (av = bygg och skicka direkt)'
+        type: boolean
+        required: true
+        default: false
+      build_number:
+        description: 'Valfritt: byggnummer om App Store Connect inte svarar. Lämna tomt.'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-tona
+  cancel-in-progress: false
+
+jobs:
+  verify-tona:
+    if: ${{ inputs.run_tests }}
+    uses: ./.github/workflows/tona-tests.yml
+    permissions:
+      contents: read
+
+  build:
+    needs: [verify-tona]
+    # Explicit status function: a skipped verify-tona (run_tests off) lets the
+    # build run, while a failed or cancelled one prevents publishing.
+    if: ${{ !cancelled() && (!inputs.run_tests || needs.verify-tona.result == 'success') }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      APP_NAME: Tona
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          if [ -d /Applications/Xcode_26.app ]; then sudo xcode-select -s /Applications/Xcode_26.app; fi
+          xcodebuild -version
+          SDK_VERSION="$(xcodebuild -showsdks | awk '/iphoneos/ && /-sdk/ {print $(NF)}' | head -1 | sed 's/iphoneos//')"
+          SDK_MAJOR="${SDK_VERSION%%.*}"
+          if [ -z "$SDK_MAJOR" ] || [ "$SDK_MAJOR" -lt 26 ]; then
+            echo "::error::iOS SDK $SDK_VERSION is too old. Tona deploy requires iOS 26 SDK / Xcode 26+."
+            exit 1
+          fi
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      # Without a committed Gemfile.lock, setup-ruby resolves fastlane's gems
+      # anew on every run and writes the lock it used. Keep it so it can be
+      # committed unchanged later.
+      - name: Keep the resolved Gemfile.lock
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemfile-lock-${{ github.run_number }}
+          path: Gemfile.lock
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Pinned instead of `brew install xcodegen`, the same version and SHA-256
+      # as Misoki and tona-tests.yml; keep the two workflows in step. The
+      # SHA-256 is GitHub's digest of the release asset; a different zip stops
+      # the deploy here.
+      - name: Install pinned XcodeGen
+        env:
+          XCODEGEN_VERSION: 2.46.0
+          XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 -o "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          rm -rf "$RUNNER_TEMP/xcodegen-dist"
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen-dist"
+          chmod +x "$RUNNER_TEMP/xcodegen-dist/xcodegen/bin/xcodegen"
+          echo "$RUNNER_TEMP/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Show the XcodeGen version
+        run: |
+          set -euo pipefail
+          command -v xcodegen
+          xcodegen --version
+
+      - name: Generate Xcode project
+        run: python3 scripts/gen_pbxproj.py --app "$APP_NAME"
+
+      - name: Import code signing
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          TONA_PROVISION_PROFILE_BASE64: ${{ secrets.TONA_PROVISION_PROFILE_BASE64 }}
+          # The widget extension's profile (com.enovira.tona.widgets).
+          TONA_WIDGETS_PROVISION_PROFILE_BASE64: ${{ secrets.TONA_WIDGETS_PROVISION_PROFILE_BASE64 }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+          # Checked here so a missing team id stops the run before the archive.
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          : "${BUILD_CERTIFICATE_BASE64:?BUILD_CERTIFICATE_BASE64 not set}"
+          : "${TONA_PROVISION_PROFILE_BASE64:?TONA_PROVISION_PROFILE_BASE64 not set}"
+          : "${TONA_WIDGETS_PROVISION_PROFILE_BASE64:?TONA_WIDGETS_PROVISION_PROFILE_BASE64 not set}"
+          : "${KEYCHAIN_PASSWORD:?KEYCHAIN_PASSWORD not set}"
+          : "${APPLE_TEAM_ID:?APPLE_TEAM_ID not set}"
+          CERTIFICATE_PATH="$RUNNER_TEMP/build_certificate.p12"
+          PP_PATH="$RUNNER_TEMP/build_pp.mobileprovision"
+          WIDGETS_PP_PATH="$RUNNER_TEMP/widgets_pp.mobileprovision"
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          printf '%s' "$BUILD_CERTIFICATE_BASE64" | base64 --decode > "$CERTIFICATE_PATH"
+          printf '%s' "$TONA_PROVISION_PROFILE_BASE64" | base64 --decode > "$PP_PATH"
+          printf '%s' "$TONA_WIDGETS_PROVISION_PROFILE_BASE64" | base64 --decode > "$WIDGETS_PP_PATH"
+          # Each profile must be for its own App ID and carry the App Group;
+          # otherwise the archive fails after a long build (stop here instead).
+          check_profile() {
+            local profile_path="$1" bundle_id="$2" decoded app_id
+            decoded="$(security cms -D -i "$profile_path" 2>/dev/null)"
+            app_id="$(printf '%s' "$decoded" | plutil -extract Entitlements.application-identifier raw -o - -)"
+            case "$app_id" in
+              *".$bundle_id") ;;
+              *) echo "::error::The profile for $bundle_id is for $app_id."; exit 1 ;;
+            esac
+            case "$decoded" in
+              *"<string>group.com.enovira.tona</string>"*) ;;
+              *) echo "::error::The profile for $bundle_id lacks the App Group group.com.enovira.tona (register it, enable it on the App ID, regenerate the profile)."; exit 1 ;;
+            esac
+          }
+          check_profile "$PP_PATH" com.enovira.tona
+          check_profile "$WIDGETS_PP_PATH" com.enovira.tona.widgets
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$CERTIFICATE_PATH" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | xargs)
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$PP_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/tona.mobileprovision"
+          cp "$WIDGETS_PP_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/tona-widgets.mobileprovision"
+          IOS_NAME="$(security cms -D -i "$PP_PATH" 2>/dev/null | plutil -extract Name raw -o - -)"
+          WIDGETS_NAME="$(security cms -D -i "$WIDGETS_PP_PATH" 2>/dev/null | plutil -extract Name raw -o - -)"
+          echo "TONA_PROVISIONING_PROFILE_NAME=$IOS_NAME" >> "$GITHUB_ENV"
+          echo "TONA_WIDGETS_PROVISIONING_PROFILE_NAME=$WIDGETS_NAME" >> "$GITHUB_ENV"
+
+      - name: Write App Store Connect API key
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          : "${APP_STORE_CONNECT_API_KEY_ID:?APP_STORE_CONNECT_API_KEY_ID not set}"
+          : "${APP_STORE_CONNECT_API_KEY_BASE64:?APP_STORE_CONNECT_API_KEY_BASE64 not set}"
+          : "${APP_STORE_CONNECT_ISSUER_ID:?APP_STORE_CONNECT_ISSUER_ID not set}"
+          API_KEY_DIR="$RUNNER_TEMP/private_keys"
+          API_KEY_PATH="$API_KEY_DIR/AuthKey_${APP_STORE_CONNECT_API_KEY_ID}.p8"
+          mkdir -p "$API_KEY_DIR"
+          echo "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > "$API_KEY_PATH"
+          echo "ASC_KEY_FILEPATH=$API_KEY_PATH" >> "$GITHUB_ENV"
+
+      - name: Build & upload to TestFlight
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # Optional manual build number; empty means latest TestFlight build + 1
+          # (the first Tona build is 1).
+          TONA_BUILD_NUMBER: ${{ inputs.build_number }}
+        run: bundle exec fastlane ios tona
+
+      # Keeps this build's dSYMs for symbolicating a crash report by hand.
+      # Tona sends no crash reports of its own; Apple's reports (which users
+      # choose to share) show up in App Store Connect.
+      - name: Keep the dSYMs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tona-dsyms-${{ github.run_number }}
+          path: |
+            build/Tona/*.dSYM.zip
+            fastlane/build/Tona/*.dSYM.zip
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Cleanup keychain
+        if: always()
+        env:
+          KEYCHAIN_PATH: ${{ runner.temp }}/app-signing.keychain-db
+        run: security delete-keychain "$KEYCHAIN_PATH" || true

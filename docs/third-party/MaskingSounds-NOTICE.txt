@@ -1,0 +1,43 @@
+# Kopierad från Misoki: docs/misoki/third-party/MaskingSounds-NOTICE.txt @ 2c4107c7
+Tona sound library: sources and licences
+
+Every sound in Tona's library comes from Misoki (Enovira AB), commit
+2c4107c7, copied byte for byte. This notice says where the recordings come
+from and under which licence Tona uses them.
+
+MASK SOUNDS (Tona/Resources/Soundscapes/Masks)
+18 six-second loops made from six field recordings on Freesound, all marked
+CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Processing:
+90 Hz high-pass, soft 3-6.5 kHz low-pass, one-second loop crossfade and a
+static level of -30 dBFS RMS. Names are kept for traceability only.
+
+- Mjukt regn / Soft rain: "Soft Rain Loop" by _lynks
+  https://freesound.org/people/_lynks/sounds/595717/
+- Regn vid öppet fönster / Rain by an open window: "Rain_Ambience.WAV" by VanEngelen
+  https://freesound.org/people/VanEngelen/sounds/704579/
+- Bäck / Stream: "Stream.wav" by sterferny
+  https://freesound.org/people/sterferny/sounds/382322/
+- Vattenfall / Waterfall: "big_waterfall.wav" by A.Deathy
+  https://freesound.org/people/A.Deathy/sounds/44880/
+- Lövsus / Rustling leaves: "Wind and Leaves.wav" by ecfike
+  https://freesound.org/people/ecfike/sounds/183496/
+- Strandvatten / Waves on the shore: "Waves lapping on rocks" by dan.pugsley
+  https://freesound.org/people/dan.pugsley/sounds/457956/
+
+SOUND LAB SOUNDS (Tona/Resources/SoundLab)
+77 loops and short gestures from Misoki's sound lab, all from Freesound and
+all marked CC0 1.0, kept unchanged in Tona/Resources/SoundLab. All 77 ship
+inside the app; Tona's library offers the 60 loops (textures), not the 17
+short gestures (events). Every sound's title, author and link is in
+Tona/Resources/Soundscapes/Lab/CREDITS.txt, which ships in the app with their
+catalogue.
+
+BACKGROUND SOUNDS (Tona/Resources/Soundscapes/Background)
+Seven long field recordings from Mixkit (https://mixkit.co), used under the
+Mixkit Sound Effects Free License (https://mixkit.co/license/#sfxFree):
+light rain loop, rain long loop, heavy rain drops, windy sea loop, forest
+rain loop, jungle rain and birds, night forest with insects.
+
+To confirm before release: the owner must check that the Mixkit Sound Effects
+Free License allows Tona's use of these seven recordings (bundled in a paid
+iPhone app) before Tona ships.

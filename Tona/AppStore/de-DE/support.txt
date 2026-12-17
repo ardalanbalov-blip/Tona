@@ -1,0 +1,11 @@
+Tona spielt einen Klang, der daran angepasst ist, wie dein Tinnitus klingt. Startet der Klang nicht? Schließ Kopfhörer an oder schalte unter „Klänge“ die Option „Über den iPhone-Lautsprecher spielen“ ein, prüf die Lautstärke des iPhone und tippe noch einmal auf den Modus. Siri und die Steuerelemente starten den Klang erst, wenn du in der App deinen Ton gefunden hast und Tona Plus aktiv ist.
+
+Die Raumanpassung braucht das Mikrofon und Kopfhörer und ist über den iPhone-Lautsprecher aus. Das Mikrofon misst nur, wie laut es im Raum ist. Nichts wird aufgenommen, gespeichert oder gesendet. Du erlaubst das Mikrofon unter Einstellungen › Tona. Ohne Mikrofon funktioniert alles außer der Raumanpassung.
+
+Ohne Tona Plus erscheint nach der Einrichtung der Tona-Plus-Bildschirm mit „Code einlösen“ und „Käufe wiederherstellen“. Mit Tona Plus findest du beides auch unter „Mehr“, zusammen mit „Abo verwalten“. Kündigen kannst du das Abo unter Einstellungen › dein Name › Abos, spätestens 24 Stunden vor Ende des Zeitraums. Unter „Mehr“ kannst du auch deinen Ton neu abgleichen und die Sprache ändern.
+
+Tona hat kein Konto und keinen Server. Dein Ton, deine Einstellungen und das Tagebuch werden auf deinem iPhone gespeichert, nie bei uns, und sind weg, wenn du die App löschst.
+
+Tona ersetzt keine medizinische Versorgung. Neuer, einseitiger oder pulsierender Tinnitus und plötzlicher Hörverlust sollten ärztlich untersucht werden. Halte den Klang auf einem angenehmen Pegel.
+
+Support: [SUPPORT-E-POST]

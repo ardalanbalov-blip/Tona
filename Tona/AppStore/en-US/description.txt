@@ -1,0 +1,27 @@
+Tona gives you sound that makes tinnitus easier to live with. You find your own tone in a couple of minutes, and Tona builds a sound around it: a nature sound and a soft noise band, tailored to how your tinnitus sounds. Tona is made for calm and well-being; it is not a treatment.
+
+Find your tone: choose whether it sounds like a tone, a noise or a hiss, move the slider to your pitch and pick the ear (left, right or both). The sound starts quietly and you raise it yourself to the right level. An octave check plays your choice and one octave below and above, so you can pick the one that sounds closest. You can match again whenever you like.
+
+The big button on Home plays Your Sound. Below it are three modes:
+
+• It’s Ringing Now: ten minutes with the noise band a little stronger and a calm nature sound. Starts with one tap, even from the Lock Screen, and can be extended.
+• Fall Asleep: a darker sound for 15, 30, 45 or 60 minutes or all night. It fades out gently over the last five minutes and also works through the iPhone’s own speaker, with the phone on your bedside table.
+• Focus: steady sounds without birds or sudden noises, until you stop.
+
+The library has more than 80 sounds, such as rain, streams, the sea, wind, fans and crystal singing bowls, sorted by how well they suit your pitch. The best fits are marked. Under Sounds you can also set the strength of the noise band and the level of the nature sound.
+
+• Natural Space places the sound around you in your headphones.
+• Follow the Room slowly raises the sound when the room gets quieter and lowers it when it gets noisier. The microphone only measures how loud the room is. Nothing is recorded, saved or sent. Follow the Room works with headphones. Without the microphone, everything else still works.
+
+In the Diary you can follow how you feel over time: rate how you are today from 1 to 5, add a note if you like, and see the trend over 14 and 90 days and the number of nights with sound.
+
+Start Your Sound or It’s Ringing Now from Control Center, the Lock Screen or the Action button. A widget and a Live Activity on the Lock Screen show what is playing and how much time is left, and Siri can start and stop Tona.
+
+Tona has no account and no server, and it sends nothing from your phone. Your tone, your settings and the diary are saved on your iPhone, never with us. We only get crash reports through Apple, if you have chosen to share them.
+
+Finding your tone and hearing your sound for the first time is free. After that, Tona requires the Tona Plus subscription, monthly or yearly. New subscribers get a free trial. The price is shown in the app before you confirm. The subscription renews automatically until you cancel it under Settings › your name › Subscriptions, at least 24 hours before the period ends. Cancel the trial at least 24 hours before it ends and you pay nothing.
+
+Tona does not replace healthcare and is not a medical device. New, one-sided or pulsing tinnitus and sudden hearing loss should be checked by a healthcare professional. Keep the sound at a comfortable level.
+
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: [INTEGRITETSPOLICY-URL]

@@ -1,0 +1,11 @@
+Tona plays a sound tailored to how your tinnitus sounds. Sound not starting? Connect your headphones or turn on Play through the phone’s speaker under Sounds, check the phone’s volume and tap the mode again. Siri and the controls only start the sound once you have found your tone in the app and have Tona Plus.
+
+Follow the Room needs the microphone and headphones, and it is off on the phone’s speaker. The microphone only measures how loud the room is. Nothing is recorded, saved or sent. You can allow the microphone under Settings › Tona. Without it, everything works except Follow the Room.
+
+Without Tona Plus, the Tona Plus screen appears after setup, with Redeem code and Restore purchases. With Tona Plus, they are also under More, together with Manage subscription. Cancel the subscription under Settings › your name › Subscriptions, at least 24 hours before the period ends. Under More you can also match your tone again and change the language.
+
+Tona has no account and no server. Your tone, your settings and the diary are saved on your iPhone, never with us, and are erased when you delete the app.
+
+Tona does not replace healthcare. New, one-sided or pulsing tinnitus and sudden hearing loss should be checked by a healthcare professional. Keep the sound at a comfortable level.
+
+Support: [SUPPORT-E-POST]

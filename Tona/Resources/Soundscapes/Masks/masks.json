@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "pack": "2026-09-29",
+  "variants": [
+    {
+      "id": "sniff_01_soft_rain",
+      "trigger": 0,
+      "rank": 1,
+      "source": "soft_rain",
+      "label_sv": "Mjukt regn",
+      "label_en": "Soft rain",
+      "file": "sniff_01_soft_rain.m4a"
+    },
+    {
+      "id": "sniff_02_leaves",
+      "trigger": 0,
+      "rank": 2,
+      "source": "leaves",
+      "label_sv": "Lövsus",
+      "label_en": "Rustling leaves",
+      "file": "sniff_02_leaves.m4a"
+    },
+    {
+      "id": "sniff_03_window_rain",
+      "trigger": 0,
+      "rank": 3,
+      "source": "window_rain",
+      "label_sv": "Regn vid öppet fönster",
+      "label_en": "Rain by an open window",
+      "file": "sniff_03_window_rain.m4a"
+    },
+    {
+      "id": "cough_01_waterfall",
+      "trigger": 1,
+      "rank": 1,
+      "source": "waterfall",
+      "label_sv": "Vattenfall",
+      "label_en": "Waterfall",
+      "file": "cough_01_waterfall.m4a"
+    },
+    {
+      "id": "cough_02_stream",
+      "trigger": 1,
+      "rank": 2,
+      "source": "stream",
+      "label_sv": "Bäck",
+      "label_en": "Stream",
+      "file": "cough_02_stream.m4a"
+    },
+    {
+      "id": "cough_03_window_rain",
+      "trigger": 1,
+      "rank": 3,
+      "source": "window_rain",
+      "label_sv": "Regn vid öppet fönster",
+      "label_en": "Rain by an open window",
+      "file": "cough_03_window_rain.m4a"
+    },
+    {
+      "id": "sneeze_01_soft_rain",
+      "trigger": 2,
+      "rank": 1,
+      "source": "soft_rain",
+      "label_sv": "Mjukt regn",
+      "label_en": "Soft rain",
+      "file": "sneeze_01_soft_rain.m4a"
+    },
+    {
+      "id": "sneeze_02_waterfall",
+      "trigger": 2,
+      "rank": 2,
+      "source": "waterfall",
+      "label_sv": "Vattenfall",
+      "label_en": "Waterfall",
+      "file": "sneeze_02_waterfall.m4a"
+    },
+    {
+      "id": "sneeze_03_window_rain",
+      "trigger": 2,
+      "rank": 3,
+      "source": "window_rain",
+      "label_sv": "Regn vid öppet fönster",
+      "label_en": "Rain by an open window",
+      "file": "sneeze_03_window_rain.m4a"
+    },
+    {
+      "id": "breath_01_leaves",
+      "trigger": 3,
+      "rank": 1,
+      "source": "leaves",
+      "label_sv": "Lövsus",
+      "label_en": "Rustling leaves",
+      "file": "breath_01_leaves.m4a"
+    },
+    {
+      "id": "breath_02_shore",
+      "trigger": 3,
+      "rank": 2,
+      "source": "shore",
+      "label_sv": "Strandvatten",
+      "label_en": "Waves on the shore",
+      "file": "breath_02_shore.m4a"
+    },
+    {
+      "id": "breath_03_soft_rain",
+      "trigger": 3,
+      "rank": 3,
+      "source": "soft_rain",
+      "label_sv": "Mjukt regn",
+      "label_en": "Soft rain",
+      "file": "breath_03_soft_rain.m4a"
+    },
+    {
+      "id": "throat_clear_01_stream",
+      "trigger": 4,
+      "rank": 1,
+      "source": "stream",
+      "label_sv": "Bäck",
+      "label_en": "Stream",
+      "file": "throat_clear_01_stream.m4a"
+    },
+    {
+      "id": "throat_clear_02_waterfall",
+      "trigger": 4,
+      "rank": 2,
+      "source": "waterfall",
+      "label_sv": "Vattenfall",
+      "label_en": "Waterfall",
+      "file": "throat_clear_02_waterfall.m4a"
+    },
+    {
+      "id": "throat_clear_03_window_rain",
+      "trigger": 4,
+      "rank": 3,
+      "source": "window_rain",
+      "label_sv": "Regn vid öppet fönster",
+      "label_en": "Rain by an open window",
+      "file": "throat_clear_03_window_rain.m4a"
+    },
+    {
+      "id": "chew_01_soft_rain",
+      "trigger": 5,
+      "rank": 1,
+      "source": "soft_rain",
+      "label_sv": "Mjukt regn",
+      "label_en": "Soft rain",
+      "file": "chew_01_soft_rain.m4a"
+    },
+    {
+      "id": "chew_02_stream",
+      "trigger": 5,
+      "rank": 2,
+      "source": "stream",
+      "label_sv": "Bäck",
+      "label_en": "Stream",
+      "file": "chew_02_stream.m4a"
+    },
+    {
+      "id": "chew_03_leaves",
+      "trigger": 5,
+      "rank": 3,
+      "source": "leaves",
+      "label_sv": "Lövsus",
+      "label_en": "Rustling leaves",
+      "file": "chew_03_leaves.m4a"
+    }
+  ]
+}

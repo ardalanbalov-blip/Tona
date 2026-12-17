@@ -1,0 +1,27 @@
+Tona vous offre du son pour vivre plus facilement avec les acouphènes. Vous trouvez votre propre tonalité en quelques minutes, et Tona construit un son autour d’elle : un son de la nature et une douce bande de bruit, adaptés à la façon dont sonnent vos acouphènes. Tona vise le calme et le bien-être ; ce n’est pas un traitement.
+
+Trouvez votre tonalité : choisissez si cela ressemble à un son pur, à un bruit ou à un souffle, réglez la hauteur et choisissez l’oreille, gauche, droite ou les deux. Le son démarre doucement et vous le montez vous-même jusqu’au bon niveau. Une vérification d’octave joue votre choix ainsi qu’une octave en dessous et au-dessus, pour que vous choisissiez le plus ressemblant. Vous pouvez refaire l’ajustement quand vous le souhaitez.
+
+Le grand bouton de l’écran Accueil joue Votre son. En dessous, trois modes :
+
+• Ça siffle maintenant : dix minutes avec la bande de bruit un peu plus forte et un son de la nature apaisant. Se lance d’un simple toucher, même depuis l’écran verrouillé, et peut être prolongé.
+• S’endormir : un son plus sombre pendant 15, 30, 45 ou 60 minutes ou toute la nuit. Il diminue en douceur pendant les cinq dernières minutes et fonctionne avec le haut-parleur de l’iPhone sur la table de chevet.
+• Concentration : des sons réguliers sans oiseaux ni bruits soudains, jusqu’à ce que vous l’arrêtiez.
+
+La bibliothèque compte plus de 80 sons, comme la pluie, des ruisseaux, la mer, le vent, des ventilateurs et des bols chantants en cristal, triés selon leur adéquation avec votre tonalité. Les mieux adaptés sont signalés. Dans Sons, vous réglez aussi l’intensité de la bande de bruit et le niveau du son de la nature.
+
+• La spatialisation naturelle place le son autour de vous dans vos écouteurs.
+• Suivre la pièce augmente doucement le son quand la pièce devient plus calme et le baisse quand elle devient plus bruyante. Le micro mesure seulement le niveau de bruit de la pièce. Rien n’est enregistré, conservé ni envoyé. Suivre la pièce fonctionne avec des écouteurs, et sans le micro tout le reste fonctionne.
+
+Dans le journal, vous suivez votre ressenti au fil du temps : comment ça va aujourd’hui, de 1 à 5, un commentaire si vous le souhaitez, la tendance sur 14 et 90 jours et le nombre de nuits avec du son.
+
+Lancez Votre son ou Ça siffle maintenant depuis le centre de contrôle, l’écran verrouillé ou le bouton Action. Un widget et une activité en direct sur l’écran verrouillé indiquent ce qui joue et le temps restant, et Siri peut lancer et arrêter Tona.
+
+Tona n’a ni compte ni serveur et n’envoie rien depuis votre téléphone. Votre tonalité, vos réglages et le journal sont conservés sur votre iPhone, jamais chez nous. Nous ne recevons des rapports de plantage que par Apple, si vous avez choisi de les partager.
+
+Trouver votre tonalité et écouter votre son la première fois est gratuit. Ensuite, Tona nécessite l’abonnement Tona Plus, mensuel ou annuel. Les nouveaux abonnés bénéficient d’un essai gratuit. Le prix est affiché dans l’app avant que vous confirmiez. L’abonnement se renouvelle automatiquement jusqu’à ce que vous le résiliiez dans Réglages › votre nom › Abonnements. Résiliez au moins 24 heures avant la fin de la période. Si vous résiliez l’essai au moins 24 heures avant sa fin, vous ne payez rien.
+
+Tona ne remplace pas un suivi médical et n’est pas un dispositif médical. Des acouphènes nouveaux, d’un seul côté ou pulsatiles et une perte auditive soudaine doivent être examinés par un médecin. Gardez le son à un niveau confortable.
+
+Conditions d’utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Politique de confidentialité : [INTEGRITETSPOLICY-URL]

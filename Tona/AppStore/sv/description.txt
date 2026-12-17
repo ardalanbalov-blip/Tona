@@ -1,0 +1,27 @@
+Tona ger dig ljud som gör tinnitus lättare att leva med. Du hittar din egen ton på ett par minuter, och Tona bygger ett ljud runt den, anpassat efter hur din tinnitus låter: ett naturljud och ett mjukt brusband. Tona är gjord för lugn och välbefinnande och är ingen behandling.
+
+Hitta din ton: välj om det låter som en ton, ett brus eller ett sus, dra reglaget till din tonhöjd och välj vänster öra, höger öra eller båda. Ljudet börjar tyst och du höjer det själv till rätt nivå. En oktavkontroll spelar ditt val och en oktav under och över, så att du kan välja det som liknar mest. Du kan matcha om när du vill.
+
+Den stora knappen på Hem spelar Ditt ljud. Under den finns tre lägen:
+
+• Det tjuter nu: tio minuter med brusbandet lite starkare och ett lugnt naturljud. Startar med ett tryck, även från låsskärmen, och går att förlänga.
+• Somna: ett mörkare ljud i 15, 30, 45 eller 60 minuter, eller hela natten. Det tonar mjukt ned de sista fem minuterna och fungerar i telefonens högtalare på nattduksbordet.
+• Fokus: jämna ljud utan fåglar eller plötsliga inslag, tills du stoppar.
+
+Biblioteket har över 80 ljud, som regn, bäckar, hav, vind, fläktar och kristallskålar, sorterade efter hur väl de passar ditt tonläge. De som passar bäst är märkta. Under Ljud ställer du också brusbandets styrka och naturljudets nivå.
+
+• Naturlig rymd lägger ljudet runt dig i hörlurarna.
+• Följ rummet höjer ljudet långsamt när det blir tyst omkring dig och sänker det när det blir bullrigt. Mikrofonen mäter bara hur högt det är i rummet. Inget spelas in, sparas eller skickas. Följ rummet används med hörlurar, och utan mikrofonen fungerar allt annat.
+
+I Dagbok följer du hur du mår över tid: hur det är i dag, från 1 till 5, en anteckning om du vill, trenden för 14 och 90 dagar och antalet nätter med ljud.
+
+Starta Ditt ljud eller Det tjuter nu från Kontrollcenter, låsskärmen eller Åtgärdsknappen. En widget och en Live-aktivitet på låsskärmen visar vad som spelar och hur lång tid som är kvar, och Siri kan starta och stoppa Tona.
+
+Tona har inget konto och ingen server och skickar ingenting från telefonen. Din ton, dina inställningar och dagboken sparas på telefonen, aldrig hos oss. Kraschrapporter får vi bara genom Apple, om du har valt att dela dem.
+
+Att hitta din ton och höra ditt ljud första gången kostar ingenting. Sedan kräver Tona abonnemanget Tona Plus, per månad eller per år. Nya prenumeranter får en gratis provperiod. Priset visas i appen innan du bekräftar. Abonnemanget förnyas automatiskt tills du säger upp det under Inställningar › ditt namn › Prenumerationer, senast 24 timmar innan perioden slutar. Säger du upp provperioden senast 24 timmar innan den slutar, betalar du ingenting.
+
+Tona ersätter inte vård och är ingen medicinteknisk produkt. Ny, ensidig eller pulserande tinnitus och plötslig hörselnedsättning ska undersökas av vården. Håll ljudet på en bekväm nivå.
+
+Användarvillkor: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Integritetspolicy: [INTEGRITETSPOLICY-URL]

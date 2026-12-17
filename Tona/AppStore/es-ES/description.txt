@@ -1,0 +1,27 @@
+Tona te ofrece sonidos que hacen más llevaderos los acúfenos. Encuentras tu propio tono en un par de minutos y Tona crea un sonido a su alrededor: un sonido de la naturaleza y una suave banda de ruido, adaptados a cómo suenan tus acúfenos. Tona está pensada para la calma y el bienestar, y no es un tratamiento.
+
+Encuentra tu tono: elige si se parece a un tono puro, a un ruido o a un siseo, mueve el control hasta la altura que oyes y elige el oído (izquierdo, derecho o ambos). El sonido empieza bajo y tú lo subes hasta el nivel adecuado. Una comprobación de octava reproduce tu elección, una octava más grave y otra más aguda, para que elijas la que más se parezca. Puedes volver a ajustar tu tono cuando quieras.
+
+El botón grande de Inicio reproduce Tu sonido. Debajo hay tres modos:
+
+• Me pitan los oídos: diez minutos con la banda de ruido algo más fuerte y un tranquilo sonido de la naturaleza. Se inicia con un toque, incluso desde la pantalla bloqueada, y se puede alargar.
+• Dormir: un sonido más oscuro durante 15, 30, 45 o 60 minutos o toda la noche. Baja suavemente en los últimos cinco minutos y funciona con el altavoz del iPhone en la mesilla de noche.
+• Concentración: sonidos uniformes, sin pájaros ni ruidos repentinos. Suena hasta que lo detengas.
+
+La biblioteca tiene más de 80 sonidos, como lluvia, arroyos, mar, viento, ventiladores y cuencos de cuarzo, ordenados según lo bien que encajan con tu tono. Los que mejor encajan están marcados. En Sonidos también ajustas la intensidad de la banda de ruido y el nivel del sonido de la naturaleza.
+
+• Espacio natural coloca el sonido a tu alrededor en los auriculares.
+• Seguir el ambiente sube el sonido poco a poco cuando hay menos ruido a tu alrededor y lo baja cuando hay más. El micrófono solo mide ese nivel de ruido. No se graba, guarda ni envía nada. Seguir el ambiente funciona solo con auriculares; sin el micrófono, todo lo demás funciona igual.
+
+En el diario sigues cómo te sientes con el tiempo: cómo estás hoy, del 1 al 5, una nota si quieres, la tendencia de 14 y 90 días y el número de noches con sonido.
+
+Inicia Tu sonido o el modo Me pitan los oídos desde el centro de control, la pantalla bloqueada o el botón de acción. Un widget y una actividad en directo en la pantalla bloqueada muestran lo que suena y cuánto tiempo queda, y Siri puede iniciar y detener Tona.
+
+Tona no tiene cuenta ni servidor y no envía nada desde tu teléfono. Tu tono, tus preferencias y el diario se guardan en tu iPhone y nunca nos llegan. Solo recibimos informes de fallos a través de Apple, si has decidido compartirlos.
+
+Encontrar tu tono y escuchar tu sonido por primera vez es gratis. Después, Tona requiere la suscripción Tona Plus, mensual o anual. Los nuevos suscriptores tienen un periodo de prueba gratuito. El precio se muestra en la app antes de que confirmes. La suscripción se renueva automáticamente hasta que la canceles en Ajustes › tu nombre › Suscripciones, al menos 24 horas antes de que termine el periodo. Si cancelas la prueba al menos 24 horas antes de que termine, no pagas nada.
+
+Tona no sustituye la atención sanitaria y no es un producto sanitario. Los acúfenos nuevos, de un solo lado o pulsátiles y la pérdida auditiva repentina deben revisarse con un profesional sanitario. Mantén el sonido a un nivel cómodo.
+
+Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privacidad: [INTEGRITETSPOLICY-URL]

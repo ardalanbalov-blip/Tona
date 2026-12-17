@@ -1,0 +1,27 @@
+# Kopierad (utdrag) från Misoki: .gitattributes @ 2c4107c7
+# Radslut. Git avgör per fil om den är text och lagrar textfiler med LF.
+# Ingen global eol, så utcheckningar följer core.autocrlf.
+* text=auto
+# Skalskript körs på macOS- och Linux-runners och måste behålla LF.
+*.sh text eol=lf
+# Binära typer, så att Git aldrig behandlar en av dem som text. JSON
+# (lab.json, masks.json, Contents.json) och .xcstrings är text.
+*.m4a -text
+*.mp3 -text
+*.wav -text
+*.caf -text
+*.aif -text
+*.aiff -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.gif -text
+*.webp -text
+*.heic -text
+*.pdf -text
+*.zip -text
+*.gz -text
+*.pyc -text
+# Ingen Git LFS: ingen fil i Tona behöver det, och deploy-tona.yml hämtar
+# inga LFS-objekt (en LFS-fil skulle komma med som pekare). Fråga ägaren
+# innan en LFS-regel läggs till.

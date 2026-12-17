@@ -1,0 +1,11 @@
+Tona joue un son adapté à la façon dont sonnent vos acouphènes. Le son ne démarre pas ? Connectez vos écouteurs ou activez « Jouer sur le haut-parleur du téléphone » dans Sons, vérifiez le volume du téléphone et touchez à nouveau le mode. Siri et les commandes ne lancent le son qu’une fois que vous avez trouvé votre tonalité dans l’app et que vous avez Tona Plus.
+
+Suivre la pièce a besoin du micro et d’écouteurs, et il est désactivé sur le haut-parleur du téléphone. Le micro mesure seulement le niveau de bruit de la pièce. Rien n’est enregistré, conservé ni envoyé. Vous autorisez le micro dans Réglages › Tona. Sans lui, tout fonctionne sauf Suivre la pièce.
+
+Sans Tona Plus, l’écran Tona Plus s’affiche après la configuration initiale, avec « Utiliser un code » et « Restaurer les achats ». Avec Tona Plus, ils se trouvent aussi dans l’onglet Plus, à côté de « Gérer l’abonnement ». Vous résiliez l’abonnement dans Réglages › votre nom › Abonnements, au moins 24 heures avant la fin de la période. Dans l’onglet Plus, vous pouvez aussi refaire l’ajustement de votre tonalité et changer de langue.
+
+Tona n’a ni compte ni serveur. Votre tonalité, vos réglages et le journal sont conservés sur votre iPhone, jamais chez nous, et sont effacés quand vous supprimez l’app.
+
+Tona ne remplace pas un suivi médical. Des acouphènes nouveaux, d’un seul côté ou pulsatiles et une perte auditive soudaine doivent être examinés par un médecin. Gardez le son à un niveau confortable.
+
+Assistance : [SUPPORT-E-POST]

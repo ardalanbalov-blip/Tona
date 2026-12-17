@@ -1,0 +1,37 @@
+Tona is an iPhone app with sound that makes tinnitus easier to live with. The user matches how their tinnitus sounds (tone, noise or hiss; pitch, ear and level), and Tona plays a nature sound with a soft noise band around that pitch: Your Sound, It’s Ringing Now (ten minutes), Fall Asleep (with a sleep timer) and Focus.
+
+TESTING ON A DEVICE
+Please use a physical iPhone with headphones. Tona can also play through the iPhone speaker (Sounds > Phone speaker, on by default). No account or sign-in. No ads.
+
+FIRST RUN (ABOUT TWO MINUTES)
+1. Welcome: two pages, then one about the microphone. Its main button, Continue (beside Back), shows the iOS microphone prompt; either answer continues.
+2. Find your tone: choose Tone, Noise or Hiss, the pitch, the ear and the level, then Next; pick A, B or C in the octave check, then Next; set the level once more and tap "This sounds like mine". To test without a match, tap Skip: Tona then uses a broad standard sound.
+3. Your Sound plays for 20 seconds. Continue appears when it ends.
+4. The Tona Plus subscription screen follows. It cannot be closed: after the first run, all sound is part of Tona Plus.
+
+SUBSCRIPTION (TONA PLUS)
+Auto-renewable, yearly (preselected) or monthly, in its own subscription group. Both plans have a free trial as an introductory offer. The app reads the trial from StoreKit and shows it only when the Apple Account is eligible. The screen shows price, period and renewal terms, Redeem code, Restore purchases, the Terms of Use (Apple's standard EULA) and the in-app privacy page. If the products cannot load, it says so and offers Try again.
+To test, subscribe with a sandbox account. Restore purchases finds an active subscription on the same Apple Account. Redeem code opens Apple's offer code sheet after the renewal terms. Under More, the subscription section shows the Tona Plus status, Manage subscription, Restore purchases and Redeem code.
+
+HOW TO TEST
+1. Home: the large button plays or stops Your Sound; Volume below.
+2. It’s Ringing Now plays ten minutes (+5 min extends). Fall Asleep: the Timer chip picks 15 to 60 minutes or All night; the sound fades out at the end. Focus plays until stopped.
+3. Sounds: the library (ordered by the matched pitch), Strength, Natural Space (headphones), Phone speaker, Follow the Room.
+4. Diary: a daily rating from 1 to 5, an optional note, a trend.
+
+MICROPHONE
+Optional, used only for Follow the Room: the room's sound level becomes a number every 10 ms, so the sound rises slowly when the room gets quiet and falls when it gets loud. Nothing is recorded, saved, played or sent. The microphone is on only while Follow the Room runs with headphones in a mode started with the app open. Without permission, everything works except Follow the Room.
+
+BACKGROUND AUDIO
+UIBackgroundModes contains only "audio". Fall Asleep plays up to a whole night with the screen locked, and Siri, the controls and the Live Activity start or stop the sound without opening the app. Nothing else runs in the background.
+
+LIVE ACTIVITY, CONTROLS AND SIRI
+While a mode plays, a Live Activity shows the mode, the time left and Stop. Two controls (Your Sound, It’s Ringing Now) and a lock-screen widget. App Shortcuts: "Start Tona", "Start Fall Asleep in Tona", "Stop Tona". They start sound only after the first run and with Tona Plus; Stop always works.
+
+PRIVACY
+Nothing leaves the phone: no account, no server, no analytics, no third-party SDKs, no network code. Matches, settings and the diary stay on the device. Purchases go through Apple. Crash reports come only through Apple, from users who share them. App Privacy: Data Not Collected.
+
+HEALTH WORDING
+Tona is sold as a sound and well-being app, not as a medical device. It makes no medical claims, does not test hearing and does not replace care. The app says that new, one-sided or pulsing tinnitus and sudden hearing loss should be checked by healthcare, and to keep the sound at a comfortable level.
+
+Contact: Enovira AB, [SUPPORT-E-POST]

@@ -1,0 +1,50 @@
+# Mönster från Misoki: .gitignore @ 2c4107c7
+
+# Det genererade Xcode-projektet. XcodeGen skriver det från Tona/project.yml
+# (scripts/gen_pbxproj.py); det redigeras aldrig för hand (AGENTS.md).
+Tona/Tona.xcodeproj/
+xcuserdata/
+*.xcworkspace
+
+# Byggprodukter
+build/
+DerivedData/
+*.ipa
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+
+# fastlane: lokala utdata (Fastfile och Appfile checkas in)
+fastlane/report.xml
+fastlane/README.md
+fastlane/test_output/
+fastlane/build/
+
+# Ruby bundler
+.bundle/
+vendor/bundle/
+
+# Hemligheter: certifikat, profiler, nycklar och .env-filer checkas aldrig in
+# (AGENTS.md). I CI ligger de base64-kodade i GitHub-secrets.
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+.ios-signing/
+
+# Python
+__pycache__/
+*.pyc
+
+# Verktyg och system
+.DS_Store
+.idea/
+*.iml
+.claude/worktrees/
+.claude/settings.local.json
+
+# Arkiv, papper och sessionsloggar hör inte hemma i repots rot
+/*.zip
+/*.pdf

@@ -1,0 +1,26 @@
+{
+  "about": "Every nonisolated(unsafe) and @unchecked Sendable in the Tona app target, with the rule that makes it safe. The compiler checks none of them (SWIFT_STRICT_CONCURRENCY minimal). status: locked (a lock guards the state), atomic, queue (one serial queue), immutable (nothing mutable after init), timing (safe only because of when it is written, for example a value swapped while the audio graph is stopped). The escape must be on the same line as its var/let or class/struct declaration. test_concurrency_escapes.py fails on an escape that is not listed here or a listed one that is gone. Add a new escape only with its invariant, and prefer a lock, an Atomic or the main actor.",
+  "escapes": [
+    {
+      "file": "Core/Audio/LoopCache.swift",
+      "kind": "@unchecked Sendable",
+      "symbol": "DecodedLoop",
+      "status": "immutable",
+      "invariant": "A private box with one let RecordedMaskLoop, created at the end of the detached decode task and read once on the main actor from the task's result. The decode task never touches the loop again; after the hand-over the loop is used only on main (LoopCache, SoundSession) and by SoundRenderer under its own lock."
+    },
+    {
+      "file": "Core/Audio/RoomLevelTap.swift",
+      "kind": "@unchecked Sendable",
+      "symbol": "RoomLevelTap",
+      "status": "atomic",
+      "invariant": "Filter, block and write-index state is set by prepare on main only while no sink callback can run (before the sink is connected, or after AVAudioEngine.stop()), and is otherwise touched only by process on the audio thread. The ring is a fixed UnsafeMutablePointer allocated in init and freed in deinit. The written-block count is an Atomic<Int>: the audio thread writes a ring slot, then stores the count (releasing); main loads the count (acquiring) and reads only slots below it, leaving a 64-block margin to the writer."
+    },
+    {
+      "file": "Core/Purchases/ListeningBuildFeatures.swift",
+      "kind": "@unchecked Sendable",
+      "symbol": "SignedEnvironment",
+      "status": "locked",
+      "invariant": "The cached environment is behind an NSLock."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+# Mönster från Misoki: .github/workflows/safe-audio-concealment.yml @ 2c4107c7
+#
+# Tonas testgrind. Startas för hand, eller av deploy-tona.yml när run_tests är
+# på. Ingen push- eller pull_request-trigger, med avsikt: macOS-jobbet bygger
+# appen, så det kräver ägarens OK precis som en deploy (Tona/AGENTS.md).
+# Ingenting signeras och ingenting laddas upp.
+#
+#   python-checks    de lokala kontrollerna (texter, sparade nycklar,
+#                    trådsäkerhet, uteslutna delar), samma som i AGENTS.md
+#   build-and-test   XcodeGen, Release-bygge för iPhone utan signering (samma
+#                    SDK som TestFlight) och enhetstesterna i simulatorn
+name: Tona tests
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  python-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      # The checks need only the standard library. With PyYAML,
+      # test_excluded_subsystems also confirms that its own reader of
+      # project.yml reads it as PyYAML does (it skips only that test without it).
+      - name: Install PyYAML
+        run: python -m pip install PyYAML==6.0.2
+      - name: Texts in all six languages
+        run: python Tona/Scripts/localization_audit.py check
+      - name: Check scripts (texts, saved keys, threading, excluded code)
+        run: python -m unittest discover -s Tona/Scripts -p "test_*.py" -v
+
+  build-and-test:
+    needs: python-checks
+    # Same runner, Xcode and iOS SDK as the TestFlight build in
+    # deploy-tona.yml. Tests still run on a simulator.
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          if [ -d /Applications/Xcode_26.app ]; then sudo xcode-select -s /Applications/Xcode_26.app; fi
+          xcodebuild -version
+          SDK_VERSION="$(xcodebuild -showsdks | awk '/iphoneos/ && /-sdk/ {print $(NF)}' | head -1 | sed 's/iphoneos//')"
+          SDK_MAJOR="${SDK_VERSION%%.*}"
+          if [ -z "$SDK_MAJOR" ] || [ "$SDK_MAJOR" -lt 26 ]; then
+            echo "::error::iOS SDK $SDK_VERSION is too old. Tona requires iOS 26 SDK / Xcode 26+."
+            exit 1
+          fi
+      # Same pinned XcodeGen as deploy-tona.yml; keep the two in step.
+      - name: Install pinned XcodeGen
+        env:
+          XCODEGEN_VERSION: 2.46.0
+          XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 -o "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          rm -rf "$RUNNER_TEMP/xcodegen-dist"
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen-dist"
+          chmod +x "$RUNNER_TEMP/xcodegen-dist/xcodegen/bin/xcodegen"
+          echo "$RUNNER_TEMP/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Show the XcodeGen version
+        run: |
+          set -euo pipefail
+          command -v xcodegen
+          xcodegen --version
+      - name: Generate Xcode project
+        run: xcodegen generate --spec Tona/project.yml --project Tona
+      - name: Compile Tona Release for iPhone (unsigned, same SDK as TestFlight)
+        run: xcodebuild -project Tona/Tona.xcodeproj -scheme Tona -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/TonaReleaseDevice" CODE_SIGNING_ALLOWED=NO build
+      - name: Select a concrete iPhone simulator for tests
+        id: simulator
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json,subprocess,sys
+          def phone():
+              devices=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','--json']))['devices']
+              return next((d for values in devices.values() for d in values if d.get('isAvailable') and d['name'].startswith('iPhone')),None)
+          found=phone()
+          if found is None:
+              # Only stdout goes to GITHUB_OUTPUT, so progress goes to stderr.
+              print('No iPhone simulator is available; downloading the iOS platform once.',file=sys.stderr)
+              subprocess.run(['xcodebuild','-downloadPlatform','iOS'],check=True,stdout=sys.stderr)
+              found=phone()
+          if found is None:
+              sys.exit('No iPhone simulator is available, even after downloading the iOS platform.')
+          print('id='+found['udid'])
+          PY
+      # The Tona scheme's test action runs TonaTests (Tona/project.yml).
+      - name: Run the unit tests in the simulator
+        run: |
+          xcodebuild -project Tona/Tona.xcodeproj -scheme Tona -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO test \
+            -derivedDataPath "$RUNNER_TEMP/TonaTests" \
+            -destination 'platform=iOS Simulator,id=${{ steps.simulator.outputs.id }}'

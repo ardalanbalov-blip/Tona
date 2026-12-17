@@ -1,0 +1,55 @@
+{
+  "about": "Every persisted key (UserDefaults) and key prefix the Tona app spells as a string literal starting with tona., with its owner, type and default. The only other key is AppleLanguages (AppLanguage), which iOS requires and the pattern does not match. Kinds: setting (a value the app reads), marker (a one-time flag), legacy (only removed or migrated from; may disappear from the code). \"prefix\": the literal is completed at run time. \"optional\": may be absent from the sources. not_settings lists matching literals that are not stored values. The pattern also matches misoki., miso. and hearing., so a key left behind in code copied from Misoki fails the check; every entry here starts with tona.. Checked by test_settings_keys.py; a new persisted key needs an entry here and, when it replaces one, a migration with a fallback and a test.",
+  "pattern": "^(?:tona|misoki|miso|hearing)\\.[A-Za-z0-9_.-]*$",
+  "keys": {
+    "tona.appearance": {
+      "kind": "setting",
+      "owner": "TonaAppearance.key (@AppStorage)",
+      "type": "String (TonaAppearance raw value)",
+      "default": "system"
+    },
+    "tona.firstrun.done": {
+      "kind": "marker",
+      "owner": "FirstRun.key (@AppStorage in RootView)",
+      "type": "Bool",
+      "default": "absent: false (RootView shows the first run: onboarding, then the first matching)"
+    },
+    "tona.matching.stats.v1": {
+      "kind": "setting",
+      "owner": "MatchingStats.key",
+      "type": "Data (JSON MatchingStats: started, completed, skipped Int)",
+      "default": "absent: all zero (a missing or broken field is zero; negative counts become zero)"
+    },
+    "tona.microphone.declined": {
+      "kind": "setting",
+      "owner": "AutomaticMicrophone.declinedKey",
+      "type": "[String] (input port UIDs, sorted)",
+      "default": "absent: none declined"
+    },
+    "tona.sleep.duration": {
+      "kind": "setting",
+      "owner": "SleepChoice.key",
+      "type": "String (SleepDuration.id: minutes.15, minutes.30, minutes.45, minutes.60 or wholeNight)",
+      "default": "absent: minutes.30 (an unknown id, or a length Somna does not offer, also gives 30 minutes)"
+    },
+    "tona.sound.v1": {
+      "kind": "setting",
+      "owner": "SoundSettings.key",
+      "type": "Data (JSON SoundSettings: natureSoundID String?, natureLevelDB, bandOffsetDB, bandWidthOctaves, volumeDB, spatial, followRoom, followRoomRangeDB, followRoomOffModes [String])",
+      "default": "absent: defaults (each missing field takes its default; values are sanitized on load and save)"
+    },
+    "tona.speaker.v1": {
+      "kind": "setting",
+      "owner": "SpeakerSettings.key",
+      "type": "Data (JSON SpeakerSettings: enabled Bool)",
+      "default": "absent: enabled (the phone's speaker plays when no headphones are connected)"
+    },
+    "tona.widget.state": {
+      "kind": "setting",
+      "owner": "TonaWidgetState.key",
+      "type": "Data (JSON TonaWidgetState: running Bool; modeID, modeTitle, modeSymbol String?; timerStart, timerEnd, updated Date?) in the App Group's defaults (UserDefaults(suiteName: group.com.enovira.tona)), not .standard",
+      "default": "absent or unreadable: stopped (running false); a missing optional field is nil, unknown fields are ignored. Written only by the app (TonaCommands.publishWidgetState), read by the widget extension; nothing is written without the App Group container"
+    }
+  },
+  "not_settings": {}
+}
